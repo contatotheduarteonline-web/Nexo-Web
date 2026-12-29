@@ -29,33 +29,28 @@ export const TodayScheduleSection: React.FC<TodayScheduleSectionProps> = ({
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   return (
-    <section
-      id="section-planejamento-hoje"
-      className="nx-card p-5 sm:p-6"
-    >
-      {/* Cabeçalho Limpo sem textos explicativos redundantes */}
-      <div className="flex items-center justify-between pb-4 border-b border-[#263447]">
-        <div className="flex items-center gap-2.5">
-          <h2 className="font-condensed text-[15px] font-bold text-white">
-            PLANEJAMENTO
-          </h2>
-        </div>
+    <section id="section-planejamento-hoje" className="nx-card p-5 sm:p-6">
+      {/* Cabeçalho */}
+      <div className="flex items-center justify-between gap-4 pb-4 border-b border-line">
+        <h2 className="font-condensed text-[15px] font-bold tracking-wide text-body">
+          PLANEJAMENTO
+        </h2>
 
         <button
           type="button"
           id="btn-gerenciar-planejamento"
           onClick={onNavigateToPlanning}
-          className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#F4B544] hover:text-[#D97706] hover:underline cursor-pointer transition-colors duration-200"
+          className="group inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold text-warning transition-colors duration-200 hover:text-warning/80 hover:underline cursor-pointer"
         >
           <span>Gerenciar</span>
-          <ArrowUpRight className="h-3.5 w-3.5" />
+          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </button>
       </div>
 
       <div className="mt-4">
         {plannedBlocks.length === 0 ? (
-          <div className="nx-deep border-dashed p-7 text-center">
-            <p className="text-[14px] font-semibold text-white">
+          <div className="rounded-xl border border-dashed border-line bg-surface-input px-4 py-8 text-center">
+            <p className="text-[13px] font-medium text-subtle">
               Nenhum bloco agendado para hoje
             </p>
             <button
@@ -69,8 +64,8 @@ export const TodayScheduleSection: React.FC<TodayScheduleSectionProps> = ({
             </button>
           </div>
         ) : (
-          <div className="space-y-3">
-            {plannedBlocks.map((block, idx) => {
+          <div className="space-y-2.5">
+            {plannedBlocks.map((block) => {
               const studied = block.studiedMinutes || 0;
               const progress = Math.min(
                 100,
@@ -83,45 +78,47 @@ export const TodayScheduleSection: React.FC<TodayScheduleSectionProps> = ({
                 <div
                   key={block.id}
                   id={`planned-block-${block.id}`}
-                  className={`nx-deep group relative overflow-hidden p-4 pl-5 touch-manipulation cursor-pointer nx-deep-hover transition-colors duration-200 ${
-                    isExpanded ? "border-[#F4B544]/40" : "hover:border-[#F4B544]/40"
+                  className={`group relative overflow-hidden rounded-xl border bg-surface-input py-3.5 pl-5 pr-4 touch-manipulation cursor-pointer transition-colors duration-200 ${
+                    isExpanded
+                      ? "border-warning/40"
+                      : "border-transparent hover:border-line-strong"
                   }`}
                   onClick={() => setExpandedId(isExpanded ? null : block.id)}
                 >
                   {/* Indicador vertical da disciplina */}
                   <span
-                    className="absolute left-0 top-0 bottom-0 w-1.5"
+                    className="absolute inset-y-0 left-0 w-[3px]"
                     style={{ backgroundColor: color }}
                   />
 
-                  {/* Cabeçalho: disciplina + tempo */}
+                  {/* Disciplina + tempo */}
                   <div className="flex items-center justify-between gap-3">
-                    <h3 className="text-[14px] font-semibold text-white truncate">
+                    <h3 className="truncate text-[12px] font-bold uppercase tracking-wide text-body">
                       {block.disciplineName}
                     </h3>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 text-[12px] font-medium text-white">
-                      <Clock className="h-3.5 w-3.5" />
-                      <span className="num-condensed font-bold">
-                        {studied}min / {formatMinutes(block.targetMinutes)}
+                    <span className="inline-flex shrink-0 items-center gap-1.5 text-[12px]">
+                      <Clock className="h-3.5 w-3.5 text-muted" />
+                      <span className="num-condensed font-bold text-body">
+                        {studied}min
                       </span>
+                      <span className="text-muted">/ {formatMinutes(block.targetMinutes)}</span>
                     </span>
                   </div>
 
                   {/* Barra de progresso */}
-                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#111B2D]">
+                  <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-line">
                     <div
                       className="h-full rounded-full transition-all duration-500"
                       style={{ width: `${progress}%`, backgroundColor: color }}
                     />
                   </div>
 
-                  {/* Ações: aparecem ao clicar na linha, como no exemplo. */}
+                  {/* Ações: aparecem ao clicar na linha */}
                   <div
                     className={`flex flex-wrap items-center gap-2.5 ${
                       isExpanded ? "mt-4" : "hidden"
                     }`}
                   >
-
                     <button
                       type="button"
                       id={`btn-estudar-bloco-${block.id}`}
@@ -131,7 +128,7 @@ export const TodayScheduleSection: React.FC<TodayScheduleSectionProps> = ({
                       }}
                       className="nx-btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 text-[13px] cursor-pointer touch-manipulation"
                     >
-                      <Play className="h-3.5 w-3.5 fill-[#101827]" />
+                      <Play className="h-3.5 w-3.5" />
                       <span>Iniciar Estudo</span>
                     </button>
                     <button
@@ -141,7 +138,7 @@ export const TodayScheduleSection: React.FC<TodayScheduleSectionProps> = ({
                         e.stopPropagation();
                         onOpenManualStudy();
                       }}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#263447] bg-[#111B2D] px-4 py-2 text-[13px] font-semibold text-white hover:border-[#F4B544]/40 hover:text-[#F4B544] cursor-pointer transition-colors duration-200 touch-manipulation"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-surface px-4 py-2 text-[13px] font-semibold text-body transition-colors duration-200 hover:border-warning/40 hover:text-warning cursor-pointer touch-manipulation"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Adicionar Estudo Manualmente</span>
