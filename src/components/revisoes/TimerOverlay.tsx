@@ -112,7 +112,7 @@ export const TimerOverlay: React.FC<TimerOverlayProps> = ({
 
   // Tela cheia flutuante sobre o app.
   return (
-    <div className="nx-timer-overlay fixed inset-0 z-[70] overflow-y-auto bg-[#0B1120]/[0.7] backdrop-blur-sm">
+    <div className="nx-timer-overlay fixed inset-0 z-[70] overflow-y-auto bg-[#0B1120]/[0.7] backdrop-blur-sm backdrop-brightness-[0.45]">
       <div className="flex justify-end gap-3 p-5">
         <button
           type="button"
@@ -137,7 +137,7 @@ export const TimerOverlay: React.FC<TimerOverlayProps> = ({
           <Logo variant="full" size="md" />
         </div>
 
-        <p className="mt-6 text-center text-[13px] font-medium text-[#93A2B7]">Você está estudando</p>
+        <p className="mt-6 text-center text-[13px] font-medium text-[#AEBACB]">Você está estudando</p>
 
         {/* Disciplina + assunto + tempo planejado */}
         <div className="mt-7">
@@ -147,12 +147,12 @@ export const TimerOverlay: React.FC<TimerOverlayProps> = ({
                 <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: disciplineColor }} />
                 <span className="truncate text-[15px] font-bold text-[#F2F5FA]">{disciplineName || "—"}</span>
               </div>
-              {topicName && <p className="mt-1 truncate text-[12px] text-[#93A2B7]">{topicName}</p>}
+              {topicName && <p className="mt-1 truncate text-[12px] text-[#AEBACB]">{topicName}</p>}
             </div>
             <span className="shrink-0 text-[12px] font-semibold text-[#C4CEDB]">
               {targetSeconds > 0 ? (
                 <>
-                  {formatHoursMinutes(sec)} <span className="text-[#93A2B7]">de {formatHoursMinutes(targetSeconds)}</span>
+                  {formatHoursMinutes(sec)} <span className="text-[#AEBACB]">de {formatHoursMinutes(targetSeconds)}</span>
                 </>
               ) : (
                 formatHoursMinutes(sec)
@@ -193,11 +193,11 @@ export const TimerOverlay: React.FC<TimerOverlayProps> = ({
               type="button"
               onClick={handleReset}
               title="Zerar contagem"
-              className="flex h-14 w-14 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#C4CEDB] transition hover:bg-white/10 hover:text-[#F2F5FA]"
+              className="flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#E6ECF5] transition hover:bg-white/20 hover:text-[#FFFFFF]"
             >
               <RotateCcw className="h-5 w-5" />
             </button>
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#93A2B7]">Zerar</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C4CEDB]">Zerar</span>
           </div>
 
           <div className="flex flex-col items-center gap-2">
@@ -213,7 +213,7 @@ export const TimerOverlay: React.FC<TimerOverlayProps> = ({
                 <Play className="h-7 w-7 fill-current" />
               )}
             </button>
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#93A2B7]">
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C4CEDB]">
               {timer.isRunning ? "Pausar" : "Iniciar"}
             </span>
           </div>
@@ -223,11 +223,11 @@ export const TimerOverlay: React.FC<TimerOverlayProps> = ({
               type="button"
               onClick={handleStop}
               title="Salvar"
-              className="flex h-14 w-14 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#C4CEDB] transition hover:bg-white/10 hover:text-[#F2F5FA]"
+              className="flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#E6ECF5] transition hover:bg-white/20 hover:text-[#FFFFFF]"
             >
               <ClipboardCheck className="h-5 w-5" />
             </button>
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#93A2B7]">Salvar</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C4CEDB]">Salvar</span>
           </div>
         </div>
       </div>

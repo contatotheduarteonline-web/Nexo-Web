@@ -225,4 +225,7 @@ html.light [class~="text-white"][class~="bg-black/20"] { color: #ffffff; }
 html.light .nx-timer-overlay [class~="text-white"],
 html.light .nx-timer-overlay [class~="hover:text-white"]:hover { color: #f2f5fa; }
 
+html.light .nx-timer-overlay [class~="text-[#93A2B7]"] { color: #aebacb; }
+html.light .nx-timer-overlay [class~="text-[#C4CEDB]"] { color: #c4cedb; }
+
 html.light .nx-timer-overlay img[alt="NEXO"] { filter: none; }
