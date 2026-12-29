@@ -336,7 +336,7 @@ export const RevisoesView: React.FC = () => {
                 }`}
               >
                 <span>{tab.label}</span>
-                {count > 0 && (
+                {count > 0 && tab.key !== "concluidas" && (
                   <span
                     className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
                       isActive ? "bg-white/25 text-white" : "bg-[#223149] text-[#F4B544]"
