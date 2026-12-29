@@ -51,6 +51,8 @@
 - `src/lib/storage.ts` — Supabase storage with local fallback.
 - `src/context/AuthContext.tsx` — client-side auth context.
 - `src/context/StudyContext.tsx` — main study data context (large, ~3000 lines).
+- `src/components/planejamento/PlanejamentoWizard.tsx` (+ `wizard/`) — modal "Criar planejamento" em duas colunas: etapas (formato, disciplinas, rotina, conhecimento, peso na prova, período), resumo "Seu planejamento" e tela "Montando seu planejamento". A grade vem de `src/lib/planScheduler.ts`; a etapa Rotina só define dias, horas e o mínimo/máximo de sessão.
+- `src/components/planejamento/PlanejamentoView.tsx` — quadro semanal mostra por dia o tempo planejado sobre o disponível (`1h30min/1h30min`) e cada bloco com duração e primeiro assunto da disciplina.
 
 ## Color System (official palette)
 - **Source of truth**: `src/index.css` — `:root` holds the dark palette (default identity) and `html.light` holds the light palette; both use the same semantic tokens (surfaces, texts, brand blue, amber accent, states, data/chart colors).
