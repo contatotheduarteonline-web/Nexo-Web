@@ -85,24 +85,22 @@ export const WeeklyGoalsSection: React.FC<WeeklyGoalsSectionProps> = ({
         </div>
       </div>
 
-      <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div className="mt-5 space-y-4">
         {/* Metas: Barras de progresso numéricas */}
-        <div className="lg:col-span-6 space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Meta 1: Tempo de Estudo */}
           <div className="rounded-xl border border-line bg-surface-input p-3.5">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-[12px] font-medium text-muted">Horas de estudo</span>
-              <div className="flex items-center gap-2">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="num-condensed text-[14px] font-bold text-body">
-                    {weeklyChartData.totalWeekHoursFormatted}
-                  </span>
-                  <span className="num-condensed text-[12px] text-muted">/ {weeklyGoalHours}h</span>
-                </div>
-                <span className="num-condensed rounded-full border border-warning/30 bg-warning/10 px-2 py-0.5 text-[11px] font-bold text-warning">
-                  {timeProgressPercent}%
-                </span>
-              </div>
+              <span className="num-condensed rounded-full border border-warning/30 bg-warning/10 px-2 py-0.5 text-[11px] font-bold text-warning">
+                {timeProgressPercent}%
+              </span>
+            </div>
+            <div className="mt-1 flex items-baseline gap-1.5">
+              <span className="num-condensed text-[15px] font-bold text-body">
+                {weeklyChartData.totalWeekHoursFormatted}
+              </span>
+              <span className="num-condensed text-[12px] text-muted">/ {weeklyGoalHours}h</span>
             </div>
             <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-surface-hover">
               <div
@@ -114,19 +112,17 @@ export const WeeklyGoalsSection: React.FC<WeeklyGoalsSectionProps> = ({
 
           {/* Meta 2: Questões Resolvidas */}
           <div className="rounded-xl border border-line bg-surface-input p-3.5">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-[12px] font-medium text-muted">Questões resolvidas</span>
-              <div className="flex items-center gap-2">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="num-condensed text-[14px] font-bold text-body">
-                    {weeklyChartData.totalWeekQuestions}
-                  </span>
-                  <span className="num-condensed text-[12px] text-muted">/ {weeklyGoalQuestions}</span>
-                </div>
-                <span className="num-condensed rounded-full border border-brand/30 bg-brand/10 px-2 py-0.5 text-[11px] font-bold text-brand">
-                  {questionsProgressPercent}%
-                </span>
-              </div>
+              <span className="num-condensed rounded-full border border-brand/30 bg-brand/10 px-2 py-0.5 text-[11px] font-bold text-brand">
+                {questionsProgressPercent}%
+              </span>
+            </div>
+            <div className="mt-1 flex items-baseline gap-1.5">
+              <span className="num-condensed text-[15px] font-bold text-body">
+                {weeklyChartData.totalWeekQuestions}
+              </span>
+              <span className="num-condensed text-[12px] text-muted">/ {weeklyGoalQuestions}</span>
             </div>
             <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-surface-hover">
               <div
@@ -138,7 +134,7 @@ export const WeeklyGoalsSection: React.FC<WeeklyGoalsSectionProps> = ({
         </div>
 
         {/* Gráfico de Barras dos 7 Dias */}
-        <div className="lg:col-span-6 rounded-xl border border-line bg-surface-input p-4">
+        <div className="rounded-xl border border-line bg-surface-input p-4">
           <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted mb-3">
             Distribuição diária
           </div>

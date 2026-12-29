@@ -432,35 +432,33 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenManualStudy 
       />
 
       {/* ========================================================================= */}
-      {/* 7. META DA SEMANA                                                         */}
+      {/* 7 E 8. GRID: META DA SEMANA E ÚLTIMAS ATIVIDADES                         */}
       {/* ========================================================================= */}
-      <WeeklyGoalsSection
-        weeklyChartData={weeklyChartData}
-        weeklyGoalHours={userSettings?.weeklyGoalHours || 20}
-        weeklyGoalQuestions={userSettings?.weeklyGoalQuestions || 100}
-        weekOffset={weekOffset}
-        onPrevWeek={() => setWeekOffset((prev) => prev - 1)}
-        onNextWeek={() => setWeekOffset((prev) => Math.min(0, prev + 1))}
-        onOpenEdit={() => setActiveTab("metas")}
-      />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <WeeklyGoalsSection
+          weeklyChartData={weeklyChartData}
+          weeklyGoalHours={userSettings?.weeklyGoalHours || 20}
+          weeklyGoalQuestions={userSettings?.weeklyGoalQuestions || 100}
+          weekOffset={weekOffset}
+          onPrevWeek={() => setWeekOffset((prev) => prev - 1)}
+          onNextWeek={() => setWeekOffset((prev) => Math.min(0, prev + 1))}
+          onOpenEdit={() => setActiveTab("metas")}
+        />
 
-      {/* ========================================================================= */}
-      {/* 8 E 9. GRID: ÚLTIMAS ATIVIDADES E LEMBRETES                              */}
-      {/* ========================================================================= */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* 10. Últimas atividades */}
         <RecentActivitiesSection
           activities={recentActivities}
           onNavigateToHistory={() => setActiveTab("historico")}
         />
-
-        {/* 11. Lembretes */}
-        <RemindersSection
-          reminders={reminders}
-          onToggleReminder={toggleReminder}
-          onAddReminder={handleAddReminder}
-        />
       </div>
+
+      {/* ========================================================================= */}
+      {/* 9. LEMBRETES                                                              */}
+      {/* ========================================================================= */}
+      <RemindersSection
+        reminders={reminders}
+        onToggleReminder={toggleReminder}
+        onAddReminder={handleAddReminder}
+      />
 
       {/* Modal compacto "Registro de Estudo" */}
       {selectedReviewForModal && (
