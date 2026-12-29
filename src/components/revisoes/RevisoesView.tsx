@@ -331,11 +331,11 @@ export const RevisoesView: React.FC = () => {
         </div>
 
         {/* Área principal: grupos cronológicos */}
-        <div className="mt-4 max-h-[72vh] overflow-y-auto rounded-xl border border-[#263447] bg-[#1D2B40] px-6 py-4 shadow-sm">
+        <div className="mt-4 max-h-[72vh] overflow-y-auto rounded-xl border border-line bg-surface p-3 shadow-sm sm:p-4">
           {filteredReviews.length === 0 ? (
             <div className="flex flex-col items-center py-10 text-center">
-              <Inbox className="h-8 w-8 text-[#C4CEDB]" />
-              <p className="mt-2 text-xs font-semibold text-[#93A2B7]">
+              <Inbox className="h-8 w-8 text-muted" />
+              <p className="mt-2 text-xs font-semibold text-muted">
                 {activeSubTab === "atrasadas"
                   ? "Nenhuma revisão atrasada — tudo em dia!"
                   : activeSubTab === "ignoradas"
@@ -346,22 +346,29 @@ export const RevisoesView: React.FC = () => {
               </p>
             </div>
           ) : (
-            <div className="space-y-6">
+            <div className="space-y-3">
               {groupedReviews.map(([dateKey, reviews]) => {
                 const parts = getDateParts(dateKey);
                 const isToday = dateKey === todayStr;
                 return (
-                  <div key={dateKey}>
-                    {/* Cabeçalho do grupo: data à esquerda + linha verde-água */}
+                  <div key={dateKey} className="rounded-xl border border-line bg-surface-input p-3 sm:p-3.5">
+                    {/* Cabeçalho do grupo: data em destaque + contagem */}
                     <div className="flex items-center gap-3">
                       {isToday ? (
-                        <span className="text-lg font-extrabold uppercase tracking-wide text-white">
-                          Hoje
-                        </span>
+                        <div className="flex shrink-0 items-baseline gap-2">
+                          <span className="rounded-md bg-brand px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-on-brand">
+                            Hoje
+                          </span>
+                          <span className="num-condensed text-[12px] font-bold text-body">
+                            {parts.day}/{parts.month}
+                          </span>
+                        </div>
                       ) : (
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-2xl font-bold leading-none text-white">{parts.day}</span>
-                          <span className="flex flex-col text-[9px] font-bold uppercase leading-tight text-[#93A2B7]">
+                        <div className="flex shrink-0 items-baseline gap-2">
+                          <span className="num-condensed text-[22px] font-bold leading-none text-body">
+                            {parts.day}
+                          </span>
+                          <span className="flex flex-col text-[9px] font-bold uppercase leading-tight text-muted">
                             <span>
                               {parts.month}/{parts.year}
                             </span>
@@ -369,18 +376,21 @@ export const RevisoesView: React.FC = () => {
                           </span>
                         </div>
                       )}
-                      <div className="h-0.5 flex-1 rounded bg-[#527DFF]/40" />
+                      <div className="h-px flex-1 bg-line" />
+                      <span className="shrink-0 text-[11px] font-semibold text-muted">
+                        {reviews.length} {reviews.length === 1 ? "revisão" : "revisões"}
+                      </span>
                     </div>
 
                     {/* Linhas de revisão */}
-                    <div className="mt-3 space-y-3">
+                    <div className="mt-2.5 space-y-2">
                       {reviews.map((rev) => {
                         const relatedSessions = sessionsByReview.get(rev.id) || [];
                         return (
-                          <div key={rev.id} className="space-y-1.5">
+                          <div key={rev.id} className="rounded-lg border border-line bg-surface px-3 py-2.5">
                             {/* Linha compacta da revisão */}
-                            <div className="flex items-center gap-2">
-                              <span className="rounded-lg border border-[#F4B544]/30 bg-[#527DFF]/10 px-3 py-1 text-[12px] font-semibold text-[#F4B544]">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="shrink-0 rounded-md border border-warning/30 bg-warning/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-warning">
                                 {getIntervalLabel(rev.stage)}
                               </span>
 
@@ -392,7 +402,7 @@ export const RevisoesView: React.FC = () => {
                                     onClick={() =>
                                       launchStudySessionForTopic(rev.disciplineId, rev.topicId, "Revisão", rev.id)
                                     }
-                                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#527DFF] text-white shadow-xs transition hover:bg-[#416CEB]"
+                                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-on-brand transition hover:bg-brand-hover"
                                   >
                                     <Play className="h-3 w-3 fill-current" />
                                   </button>
@@ -401,7 +411,7 @@ export const RevisoesView: React.FC = () => {
                                     type="button"
                                     title="Registrar estudo"
                                     onClick={() => openRegistro(rev)}
-                                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#527DFF] text-white shadow-xs transition hover:bg-[#416CEB]"
+                                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-brand transition hover:border-brand/40 hover:bg-brand/10"
                                   >
                                     <Plus className="h-3.5 w-3.5" />
                                   </button>
@@ -410,7 +420,7 @@ export const RevisoesView: React.FC = () => {
                                     type="button"
                                     title="Ignorar revisão"
                                     onClick={() => handleIgnore(rev)}
-                                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F16D75] text-white shadow-xs transition hover:bg-[#F16D75]"
+                                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-muted transition hover:border-error/40 hover:bg-error/10 hover:text-error"
                                   >
                                     <X className="h-3.5 w-3.5" />
                                   </button>
@@ -422,7 +432,7 @@ export const RevisoesView: React.FC = () => {
                                   type="button"
                                   title="Reativar revisão"
                                   onClick={() => handleReactivate(rev)}
-                                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#223149] text-white shadow-xs transition hover:bg-[#1B3154]"
+                                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-body transition hover:bg-surface-hover"
                                 >
                                   <RotateCcw className="h-3.5 w-3.5" />
                                 </button>
@@ -431,13 +441,13 @@ export const RevisoesView: React.FC = () => {
                               {reviewIsCompleted(rev) && (
                                 <span
                                   title="Concluída"
-                                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#527DFF] text-white shadow-xs"
+                                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-success text-white"
                                 >
                                   <Check className="h-3.5 w-3.5" />
                                 </span>
                               )}
 
-                              <span className="truncate text-[12px] font-bold uppercase tracking-wide text-white">
+                              <span className="min-w-0 truncate text-[12px] font-bold uppercase tracking-wide text-body">
                                 {rev.disciplineName}
                               </span>
 
@@ -451,7 +461,7 @@ export const RevisoesView: React.FC = () => {
                                     setRescheduleDate(rev.dueDate);
                                     setConfirmingDeleteId(null);
                                   }}
-                                  className="flex h-7 w-7 items-center justify-center rounded-full text-[#93A2B7] transition hover:bg-[#223149] hover:text-white"
+                                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-muted transition hover:bg-surface-hover hover:text-body"
                                 >
                                   <CalendarClock className="h-4 w-4" />
                                 </button>
@@ -515,10 +525,9 @@ export const RevisoesView: React.FC = () => {
                                 ))}
                               </div>
                             ) : (
-                              <div className="rounded-lg bg-[#111B2D] px-4 py-2 text-[12px] text-[#93A2B7]">
-                                <span className="font-medium text-[#C4CEDB]">{rev.topicName}</span>
-
-                              </div>
+                              <p className="mt-1.5 border-l-2 border-line pl-2.5 text-[12px] leading-snug text-muted">
+                                {rev.topicName}
+                              </p>
                             )}
                           </div>
                         );
