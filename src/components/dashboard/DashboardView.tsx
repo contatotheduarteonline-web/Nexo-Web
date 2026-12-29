@@ -454,11 +454,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenManualStudy 
       {/* ========================================================================= */}
       {/* 9. LEMBRETES                                                              */}
       {/* ========================================================================= */}
-      <RemindersSection
-        reminders={reminders}
-        onToggleReminder={toggleReminder}
-        onAddReminder={handleAddReminder}
-      />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <RemindersSection
+          reminders={reminders}
+          onToggleReminder={toggleReminder}
+          onAddReminder={handleAddReminder}
+        />
+      </div>
 
       {/* Modal compacto "Registro de Estudo" */}
       {selectedReviewForModal && (
