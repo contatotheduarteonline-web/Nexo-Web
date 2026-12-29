@@ -188,16 +188,6 @@ export const RevisoesView: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editalReviews, selectedDiscipline, searchQuery, activeSubTab, todayStr, reviewSessionAssociations]);
 
-  const counts = useMemo(
-    () => ({
-      programadas: editalReviews.filter((r) => reviewIsPending(r) && getReviewDueYmd(r) >= todayStr).length,
-      atrasadas: editalReviews.filter((r) => reviewIsPending(r) && getReviewDueYmd(r) < todayStr).length,
-      ignoradas: editalReviews.filter((r) => !reviewIsCompleted(r) && r.status === "Ignorada").length,
-      concluidas: editalReviews.filter((r) => reviewIsCompleted(r)).length,
-    }),
-    [editalReviews, todayStr, reviewSessionAssociations]
-  );
-
 
   const groupedReviews = useMemo(() => groupReviewsByDate(filteredReviews), [filteredReviews]);
 
@@ -326,7 +316,6 @@ export const RevisoesView: React.FC = () => {
         <div className="mt-4 flex flex-wrap items-center gap-1.5">
           {tabs.map((tab) => {
             const isActive = activeSubTab === tab.key;
-            const count = counts[tab.key];
             return (
               <button
                 key={tab.key}
@@ -336,15 +325,6 @@ export const RevisoesView: React.FC = () => {
                 }`}
               >
                 <span>{tab.label}</span>
-                {count > 0 && tab.key !== "concluidas" && (
-                  <span
-                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                      isActive ? "bg-white/25 text-white" : "bg-[#223149] text-[#F4B544]"
-                    }`}
-                  >
-                    {count}
-                  </span>
-                )}
               </button>
             );
           })}
