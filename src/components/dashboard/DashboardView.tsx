@@ -6,6 +6,7 @@ import { RegistroEstudoModal } from "../revisoes/RegistroEstudoModal";
 import { FloatingTimerWidget } from "./FloatingTimerWidget";
 import { ScheduledReview } from "../../types";
 import { getReviewSessionAssociations } from "../revisoes/reviewHelpers";
+import { isDateInPlanPeriod } from "../../lib/planPeriod";
 
 import { StatCardsRow } from "./StatCardsRow";
 import { EditalProgressCard } from "./EditalProgressCard";
@@ -161,6 +162,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenManualStudy 
   // Planned blocks for today (completely generic, derived from activePlan or activeEdital)
   const todayPlannedBlocks: PlannedBlockItem[] = useMemo(() => {
     let list: PlannedBlockItem[] = [];
+
+    // Fora do período do plano (antes do início ou depois do término) hoje não
+    // tem matéria planejada — a grade semanal segue a mesma regra.
+    if (activePlan && !isDateInPlanPeriod(activePlan, getTodayLocalYmd())) return list;
 
     if (activePlan) {
       const isWeekly = activePlan.organizationType === "semanal";
