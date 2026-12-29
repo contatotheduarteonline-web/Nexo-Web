@@ -103,7 +103,7 @@ export const PlanImageUploader: React.FC<PlanImageUploaderProps> = ({
               
               {/* Only show 'Definida' after write to Firestore has completed */}
               {hasSavedImage && !previewUrl && (
-                <span className="inline-flex items-center gap-0.5 rounded-md bg-[#15382F] border border-[#2BBF8A]/30 px-1.5 py-0.5 text-[9px] font-bold text-[#2BBF8A] dark:bg-[#2BBF8A]/15 dark:text-[#2BBF8A]">
+                <span className="inline-flex items-center gap-0.5 rounded-md bg-[#10331F] border border-[#22C55E]/30 px-1.5 py-0.5 text-[9px] font-bold text-[#22C55E] dark:bg-[#22C55E]/15 dark:text-[#22C55E]">
                   <Check className="h-2.5 w-2.5" />
                   Definida
                 </span>
@@ -111,7 +111,7 @@ export const PlanImageUploader: React.FC<PlanImageUploaderProps> = ({
 
               {/* Local unsaved preview badge */}
               {previewUrl && !isRemoved && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-[#342B1C] border border-[#F4B544]/30 px-1.5 py-0.5 text-[9px] font-bold text-[#F4B544] dark:bg-[#527DFF]/15 dark:text-[#F4B544]">
+                <span className="inline-flex items-center gap-1 rounded-md bg-[#342B1C] border border-[#F4B544]/30 px-1.5 py-0.5 text-[9px] font-bold text-[#F4B544] dark:bg-[#2ED3A6]/15 dark:text-[#F4B544]">
                   <Clock className="h-2.5 w-2.5" />
                   Prévia selecionada (salve para persistir)
                 </span>

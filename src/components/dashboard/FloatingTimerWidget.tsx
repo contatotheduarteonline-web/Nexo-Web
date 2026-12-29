@@ -26,8 +26,8 @@ export const FloatingTimerWidget: React.FC = () => {
         title="Abrir Registro de Estudos em tela cheia"
         className={`relative flex h-12 w-12 items-center justify-center rounded-2xl cursor-pointer select-none transition-colors duration-200 border ${
           timer.isRunning
-            ? "border-[#527DFF]/40 bg-[#527DFF] text-white shadow-[0_10px_28px_-8px_rgba(82,125,255,0.5)]"
-            : "border-[#527DFF]/40 bg-[#527DFF] text-white shadow-[0_10px_28px_-8px_rgba(82,125,255,0.5)] hover:bg-[#416CEB]"
+            ? "border-[#2ED3A6]/40 bg-[#2ED3A6] text-white shadow-[0_10px_28px_-8px_rgba(82,125,255,0.5)]"
+            : "border-[#2ED3A6]/40 bg-[#2ED3A6] text-white shadow-[0_10px_28px_-8px_rgba(82,125,255,0.5)] hover:bg-[#17B287]"
         }`}
       >
         <div className="relative flex items-center justify-center">

@@ -143,7 +143,7 @@ export const DiagnosticoView: React.FC = () => {
 
       {/* AI Error Notification */}
       {aiError && (
-        <div className="rounded-xl border border-[#F4B544]/30 bg-[#527DFF]/10 p-4 text-xs text-[#F4B544] dark:text-[#F4B544] flex items-start gap-2.5">
+        <div className="rounded-xl border border-[#F4B544]/30 bg-[#2ED3A6]/10 p-4 text-xs text-[#F4B544] dark:text-[#F4B544] flex items-start gap-2.5">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-[#F4B544]" />
           <div>
             <p className="font-bold">{aiError}</p>
@@ -156,7 +156,7 @@ export const DiagnosticoView: React.FC = () => {
 
       {/* AI Diagnostic Coach Box if loaded */}
       {aiAnalysis && (
-        <div className="rounded-2xl border border-[#F4B544]/30 bg-[#F4B544]/60 p-6 dark:border-[#F4B544]/30 dark:bg-[#527DFF]/10">
+        <div className="rounded-2xl border border-[#F4B544]/30 bg-[#F4B544]/60 p-6 dark:border-[#F4B544]/30 dark:bg-[#2ED3A6]/10">
           <div className="flex items-center gap-2 text-[#F4B544] dark:text-[#F4B544]">
             <BrainCircuit className="h-5 w-5" />
             <h3 className="text-base font-bold">
@@ -244,7 +244,7 @@ export const DiagnosticoView: React.FC = () => {
                     </span>
                     <button
                       onClick={() => launchStudySessionForTopic(d.discipline.id, undefined, "Questões")}
-                      className="rounded-lg bg-[#527DFF] px-3 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#416CEB]"
+                      className="rounded-lg bg-[#2ED3A6] px-3 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#17B287]"
                     >
                       Treinar
                     </button>
@@ -299,7 +299,7 @@ export const DiagnosticoView: React.FC = () => {
                     </button>
                     <button
                       onClick={() => launchStudySessionForTopic(item.disciplineId, item.topicId, "Questões")}
-                      className="flex items-center gap-1 rounded-lg bg-[#527DFF] px-3 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#416CEB]"
+                      className="flex items-center gap-1 rounded-lg bg-[#2ED3A6] px-3 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#17B287]"
                     >
                       <Play className="h-3 w-3 fill-white" />
                       Estudar
@@ -384,7 +384,7 @@ export const DiagnosticoView: React.FC = () => {
           <div className="mt-6 flex justify-end gap-3">
             <button
               onClick={() => setShowExplanations(!showExplanations)}
-              className="rounded-xl bg-[#527DFF] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#416CEB]"
+              className="rounded-xl bg-[#2ED3A6] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#17B287]"
             >
               {showExplanations ? "Ocultar Gabarito" : "Verificar Respostas e Gabarito Comentado"}
             </button>

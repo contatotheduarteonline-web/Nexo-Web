@@ -9,7 +9,7 @@ interface RecentActivitiesSectionProps {
 }
 
 const PASTEL_FALLBACK = [
-  "#58A6FF", "#2BBF8A", "#8B5CF6", "#EC4899", "#F4B544",
+  "#58A6FF", "#22C55E", "#8B5CF6", "#EC4899", "#F4B544",
   "#06B6D4", "#6366F1", "#D946EF", "#F16D75", "#84CC16",
 ];
 

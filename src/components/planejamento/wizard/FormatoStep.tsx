@@ -10,7 +10,7 @@ interface FormatoStepProps {
 
 const CycleIllustration: React.FC = () => (
   <svg viewBox="0 0 64 64" className="h-14 w-14" aria-hidden>
-    <circle cx="32" cy="32" r="20" fill="none" stroke="#527DFF" strokeWidth="10" strokeDasharray="42 84" />
+    <circle cx="32" cy="32" r="20" fill="none" stroke="#2ED3A6" strokeWidth="10" strokeDasharray="42 84" />
     <circle
       cx="32"
       cy="32"
@@ -26,7 +26,7 @@ const CycleIllustration: React.FC = () => (
       cy="32"
       r="20"
       fill="none"
-      stroke="#2BBF8A"
+      stroke="#22C55E"
       strokeWidth="10"
       strokeDasharray="26 100"
       strokeDashoffset="-68"
@@ -35,7 +35,7 @@ const CycleIllustration: React.FC = () => (
 );
 
 const WeekIllustration: React.FC = () => {
-  const colors = ["#F16D75", "#527DFF", "#2BBF8A", "#F4B544", "#C4B5FD", "#58A6FF"];
+  const colors = ["#F16D75", "#2ED3A6", "#22C55E", "#F4B544", "#C4B5FD", "#58A6FF"];
   return (
     <div className="grid h-14 w-14 grid-cols-4 grid-rows-3 gap-1" aria-hidden>
       {Array.from({ length: 12 }).map((_, index) => (

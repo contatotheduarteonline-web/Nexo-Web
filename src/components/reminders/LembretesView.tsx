@@ -65,7 +65,7 @@ export const LembretesView: React.FC = () => {
       case "PROVAS":
         return "bg-[#342B1C] text-[#F4B544] border-[#725629] dark:bg-[#F4B544]/40 dark:text-[#F4B544] dark:border-[#725629]";
       case "PAGAMENTOS":
-        return "bg-[#15382F] text-[#2BBF8A] border-[#24634F] dark:bg-[#2BBF8A]/40 dark:text-[#2BBF8A] dark:border-[#24634F]";
+        return "bg-[#10331F] text-[#22C55E] border-[#1D6B3C] dark:bg-[#22C55E]/40 dark:text-[#22C55E] dark:border-[#1D6B3C]";
       default:
         return "bg-slate-50 text-white border-slate-200 dark:bg-[#172235] dark:text-white dark:bg-[#172235]";
     }
@@ -83,7 +83,7 @@ export const LembretesView: React.FC = () => {
 
         <button
           onClick={() => setIsAdding(true)}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#527DFF] px-4 py-2 text-[13px] font-semibold text-white shadow-xs transition hover:bg-[#416CEB] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#2ED3A6] px-4 py-2 text-[13px] font-semibold text-white shadow-xs transition hover:bg-[#17B287] cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           Novo Lembrete
@@ -101,7 +101,7 @@ export const LembretesView: React.FC = () => {
           <div className="mt-1 text-2xl font-extrabold text-white dark:text-white">{stats.pending}</div>
         </div>
         <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_3px_rgba(0,0,0,0.02)] dark:border-[#263447] dark:bg-[#1D2B40]">
-          <div className="text-[10px] font-bold text-[#2BBF8A] dark:text-[#2BBF8A] uppercase">Concluídos</div>
+          <div className="text-[10px] font-bold text-[#22C55E] dark:text-[#22C55E] uppercase">Concluídos</div>
           <div className="mt-1 text-2xl font-extrabold text-white dark:text-white">{stats.completed}</div>
         </div>
       </div>
@@ -127,7 +127,7 @@ export const LembretesView: React.FC = () => {
                 placeholder="Ex: Último dia para pagamento da taxa de inscrição..."
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
               />
             </div>
 
@@ -138,7 +138,7 @@ export const LembretesView: React.FC = () => {
               <select
                 value={category}
                 onChange={(e: any) => setCategory(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
               >
                 <option value="INSCRICOES">Inscrições</option>
                 <option value="PROVAS">Provas</option>
@@ -154,7 +154,7 @@ export const LembretesView: React.FC = () => {
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
               />
             </div>
 

@@ -171,7 +171,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
         {/* Modal Header */}
         <div className="flex items-center justify-between border-b border-slate-100 p-5 dark:border-[#263447]">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#527DFF] text-white shadow-sm">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2ED3A6] text-white shadow-sm">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
@@ -219,7 +219,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
         {/* Modal Body */}
         <div className="max-h-[calc(92vh-140px)] overflow-y-auto p-6 space-y-4">
           {aiError && (
-            <div className="rounded-xl border border-[#F4B544]/30 bg-[#527DFF]/10 p-3 text-xs text-[#F4B544] dark:text-[#F4B544] flex items-start gap-2.5">
+            <div className="rounded-xl border border-[#F4B544]/30 bg-[#2ED3A6]/10 p-3 text-xs text-[#F4B544] dark:text-[#F4B544] flex items-start gap-2.5">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-[#F4B544]" />
               <div className="flex-1">
                 <p className="font-bold">{aiError}</p>
@@ -275,7 +275,7 @@ DIREITO CONSTITUCIONAL: 1 Direitos e deveres fundamentais: direitos e deveres in
                   value={rawEditalText}
                   onChange={(e) => setRawEditalText(e.target.value)}
                   placeholder="Ex: NOÇÕES DE DIREITO ADMINISTRATIVO: 1 Estado, governo e administração pública. 2 Princípios fundamentais. 3 Poderes da administração pública: poder hierárquico, poder disciplinar, poder regulamentar, poder de polícia..."
-                  className="mt-1.5 w-full rounded-xl border border-slate-200 p-3 text-xs text-[#0B1120] focus:border-[#7DA2FF] dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 p-3 text-xs text-[#0B1120] focus:border-[#4AE3B8] dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
                 />
               </div>
 
@@ -283,7 +283,7 @@ DIREITO CONSTITUCIONAL: 1 Direitos e deveres fundamentais: direitos e deveres in
                 <button
                   onClick={handleVerticalize}
                   disabled={isLoading}
-                  className="flex items-center gap-2 rounded-xl bg-[#527DFF] hover:bg-[#416CEB] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition disabled:opacity-50"
+                  className="flex items-center gap-2 rounded-xl bg-[#2ED3A6] hover:bg-[#17B287] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition disabled:opacity-50"
                 >
                   <Sparkles className="h-4 w-4" />
                   {isLoading ? "Verticalizando com IA..." : "Estruturar e Verticalizar com IA"}
@@ -292,14 +292,14 @@ DIREITO CONSTITUCIONAL: 1 Direitos e deveres fundamentais: direitos e deveres in
 
               {/* Result Preview */}
               {verticalizedResult && (
-                <div className="mt-4 rounded-xl border border-[#F4B544]/40 bg-[#F4B544]/60 p-4 dark:border-[#F4B544]/40 dark:bg-[#527DFF]/10">
+                <div className="mt-4 rounded-xl border border-[#F4B544]/40 bg-[#F4B544]/60 p-4 dark:border-[#F4B544]/40 dark:bg-[#2ED3A6]/10">
                   <div className="flex items-center justify-between">
                     <h4 className="text-xs font-bold text-[#F4B544] dark:text-[#F4B544]">
                       ✅ Edital Estruturado ({verticalizedResult.disciplines?.length || 0} Disciplinas extraídas)
                     </h4>
                     <button
                       onClick={handleApplyVerticalizedEdital}
-                      className="rounded-lg bg-[#527DFF] hover:bg-[#416CEB] px-4 py-2 text-xs font-bold text-white shadow-xs"
+                      className="rounded-lg bg-[#2ED3A6] hover:bg-[#17B287] px-4 py-2 text-xs font-bold text-white shadow-xs"
                     >
                       Importar para meu Painel
                     </button>
@@ -312,7 +312,7 @@ DIREITO CONSTITUCIONAL: 1 Direitos e deveres fundamentais: direitos e deveres in
                         <ul className="mt-1 space-y-1 text-[#718096] dark:text-[#C4CEDB]">
                           {disc.topics?.map((top: any, tIdx: number) => (
                             <li key={tIdx} className="flex items-center gap-2 text-[11px]">
-                              <span className="h-1.5 w-1.5 rounded-full bg-[#527DFF]" />
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#2ED3A6]" />
                               <span>{top.name}</span>
                             </li>
                           ))}
@@ -353,7 +353,7 @@ DIREITO CONSTITUCIONAL: 1 Direitos e deveres fundamentais: direitos e deveres in
                 <button
                   onClick={handleGenerateQuestions}
                   disabled={isLoading}
-                  className="flex items-center gap-2 rounded-xl bg-[#527DFF] hover:bg-[#416CEB] px-5 py-2.5 text-xs font-bold text-white shadow-xs disabled:opacity-50"
+                  className="flex items-center gap-2 rounded-xl bg-[#2ED3A6] hover:bg-[#17B287] px-5 py-2.5 text-xs font-bold text-white shadow-xs disabled:opacity-50"
                 >
                   <Sparkles className="h-4 w-4" />
                   {isLoading ? "Gerando Questões..." : "Gerar Questões com IA"}
@@ -375,7 +375,7 @@ DIREITO CONSTITUCIONAL: 1 Direitos e deveres fundamentais: direitos e deveres in
                             key={oIdx}
                             className={`rounded-lg border p-2 text-[11px] ${
                               q.correctIndex === oIdx
-                                ? "border-[#725629] bg-[#342B1C] text-[#F4B544] font-bold dark:bg-[#527DFF]/20 dark:text-[#F4B544]"
+                                ? "border-[#725629] bg-[#342B1C] text-[#F4B544] font-bold dark:bg-[#2ED3A6]/20 dark:text-[#F4B544]"
                                 : "border-slate-200 bg-white dark:bg-[#172235] dark:bg-[#0B1120]"
                             }`}
                           >
@@ -384,7 +384,7 @@ DIREITO CONSTITUCIONAL: 1 Direitos e deveres fundamentais: direitos e deveres in
                         ))}
                       </div>
 
-                      <div className="mt-2 rounded-md bg-[#342B1C] border border-[#725629] p-2 text-[11px] text-[#172235] dark:bg-[#527DFF]/20 dark:border-[#F4B544]/30 dark:text-[#F4B544]">
+                      <div className="mt-2 rounded-md bg-[#342B1C] border border-[#725629] p-2 text-[11px] text-[#172235] dark:bg-[#2ED3A6]/20 dark:border-[#F4B544]/30 dark:text-[#F4B544]">
                         <strong className="text-[#F4B544] dark:text-[#F4B544]">Gabarito Comentado:</strong> {q.explanation}
                       </div>
                     </div>

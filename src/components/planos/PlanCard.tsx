@@ -104,7 +104,7 @@ export const PlanCard: React.FC<PlanCardProps> = ({
                   {plan.name}
                 </h3>
                 {isArchived && (
-                  <span className="shrink-0 rounded-md bg-[#527DFF]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#F4B544] dark:text-[#F4B544]">
+                  <span className="shrink-0 rounded-md bg-[#2ED3A6]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#F4B544] dark:text-[#F4B544]">
                     Arquivado
                   </span>
                 )}

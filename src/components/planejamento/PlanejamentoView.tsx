@@ -353,7 +353,7 @@ export const PlanejamentoViewContent: React.FC = () => {
         </p>
         <button
           onClick={() => setActiveTab("planos")}
-          className="mt-6 rounded-xl bg-[#527DFF] px-6 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#416CEB] cursor-pointer"
+          className="mt-6 rounded-xl bg-[#2ED3A6] px-6 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#17B287] cursor-pointer"
         >
           Criar Plano
         </button>
@@ -408,14 +408,14 @@ export const PlanejamentoViewContent: React.FC = () => {
             <>
               <button
                 onClick={handleRestartCycle}
-                className="flex items-center gap-2 rounded-xl border border-[#F4B544] px-4 py-2.5 text-xs font-bold text-[#F4B544] transition hover:bg-[#527DFF]/10 cursor-pointer"
+                className="flex items-center gap-2 rounded-xl border border-[#F4B544] px-4 py-2.5 text-xs font-bold text-[#F4B544] transition hover:bg-[#2ED3A6]/10 cursor-pointer"
               >
                 <RotateCw className="h-4 w-4" />
                 <span>Recomeçar Ciclo</span>
               </button>
               <button
                 onClick={() => setIsEditingWizard(true)}
-                className="flex items-center gap-2 rounded-xl bg-[#527DFF] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#416CEB] cursor-pointer"
+                className="flex items-center gap-2 rounded-xl bg-[#2ED3A6] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#17B287] cursor-pointer"
               >
                 <Sliders className="h-4 w-4" />
                 <span>Editar Planejamento</span>
@@ -425,14 +425,14 @@ export const PlanejamentoViewContent: React.FC = () => {
             <>
               <button
                 onClick={handleClearWeeklySchedule}
-                className="flex items-center gap-2 rounded-xl bg-[#527DFF] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#416CEB] cursor-pointer"
+                className="flex items-center gap-2 rounded-xl bg-[#2ED3A6] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#17B287] cursor-pointer"
               >
                 <Trash2 className="h-4 w-4" />
                 <span>Remover</span>
               </button>
               <button
                 onClick={() => setIsEditingWizard(true)}
-                className="flex items-center gap-2 rounded-xl bg-[#527DFF] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#416CEB] cursor-pointer"
+                className="flex items-center gap-2 rounded-xl bg-[#2ED3A6] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#17B287] cursor-pointer"
               >
                 <RefreshCw className="h-4 w-4" />
                 <span>Replanejamento</span>
@@ -474,7 +474,7 @@ export const PlanejamentoViewContent: React.FC = () => {
               <div className="h-3 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-[#101827]">
                 <div
                   style={{ width: `${cycleProgressPercentage}%` }}
-                  className="h-full rounded-full bg-[#527DFF] transition-all duration-300"
+                  className="h-full rounded-full bg-[#2ED3A6] transition-all duration-300"
                 />
               </div>
             </div>
@@ -523,7 +523,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                         key={step.id || `step-${idx}`}
                         className={`relative flex items-center justify-between rounded-xl border p-3 transition ${
                           isCurrent
-                            ? "border-[#F4B544] bg-[#527DFF]/10 dark:bg-[#527DFF]/10"
+                            ? "border-[#F4B544] bg-[#2ED3A6]/10 dark:bg-[#2ED3A6]/10"
                             : "border-slate-100 bg-slate-50 dark:bg-[#172235] dark:bg-[#111B2D]"
                         }`}
                       >
@@ -550,7 +550,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                           {isCurrent && (
                             <button
                               onClick={() => handleStartStepStudy(step.disciplineId)}
-                              className="flex items-center gap-1 rounded-lg bg-[#527DFF] px-2.5 py-1 text-[10px] font-bold text-white transition hover:bg-[#416CEB] cursor-pointer"
+                              className="flex items-center gap-1 rounded-lg bg-[#2ED3A6] px-2.5 py-1 text-[10px] font-bold text-white transition hover:bg-[#17B287] cursor-pointer"
                               title="Iniciar estudo agora no cronômetro"
                             >
                               <Play className="h-3 w-3 fill-current" />
@@ -694,11 +694,11 @@ export const PlanejamentoViewContent: React.FC = () => {
                         }}
                         className={`mx-auto flex h-7 w-7 items-center justify-center rounded-md num-condensed text-xs font-medium transition ${
                           item.isToday
-                            ? "bg-[#527DFF] font-bold text-white"
+                            ? "bg-[#2ED3A6] font-bold text-white"
                             : item.isSelected
                             ? "bg-[#172235] text-white dark:bg-white dark:text-[#0B1120]"
                             : item.inWeek
-                            ? "bg-[#527DFF]/20 text-[#0B1120] dark:text-white"
+                            ? "bg-[#2ED3A6]/20 text-[#0B1120] dark:text-white"
                             : "text-[#718096] hover:bg-slate-100 dark:text-[#93A2B7] dark:hover:bg-[#172235]"
                         }`}
                       >
@@ -717,7 +717,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                   </h4>
                   <div className="mt-3 space-y-2">
                     {[
-                      { label: "REVISÕES", state: showRevisoes, set: setShowRevisoes, dot: "bg-[#2BBF8A]" },
+                      { label: "REVISÕES", state: showRevisoes, set: setShowRevisoes, dot: "bg-[#22C55E]" },
                       { label: "HISTÓRICO", state: showHistorico, set: setShowHistorico, dot: "bg-[#58A6FF]" },
                       { label: "PLANEJAMENTO", state: showPlanejamento, set: setShowPlanejamento, dot: "bg-[#F4B544]" },
                     ].map((item) => (
@@ -819,7 +819,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                     <div className="h-2 w-20 overflow-hidden rounded-full bg-slate-200 dark:bg-[#101827]">
                       <div
                         style={{ width: `${weekProgressPercentage}%` }}
-                        className="h-full rounded-full bg-[#2BBF8A] transition-all duration-300"
+                        className="h-full rounded-full bg-[#22C55E] transition-all duration-300"
                       />
                     </div>
                     <div className="leading-tight">
@@ -904,7 +904,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                         }}
                         className={`flex min-h-[420px] flex-col rounded-2xl border p-1.5 transition ${
                           dragOverDay === day.key && draggingBlockId
-                            ? "border-[#527DFF] ring-2 ring-[#527DFF]/40"
+                            ? "border-[#2ED3A6] ring-2 ring-[#2ED3A6]/40"
                             : day.isToday
                             ? "border-[#F4B544]/60 bg-white dark:bg-[#1D2B40]"
                             : "border-slate-200/80 bg-white dark:border-[#263447] dark:bg-[#1E2430]"
@@ -914,7 +914,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                         <div
                           className={`mb-2 rounded-xl px-1 py-2 text-center ${
                             day.isToday
-                              ? "bg-[#527DFF]/15"
+                              ? "bg-[#2ED3A6]/15"
                               : "bg-slate-50 dark:bg-[#101827]"
                           }`}
                         >
@@ -1077,7 +1077,7 @@ export const PlanejamentoViewContent: React.FC = () => {
           <button
             type="button"
             onClick={() => openAddBlockModal("seg")}
-            className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#527DFF] text-white shadow-lg shadow-amber-500/20 transition hover:bg-[#416CEB] active:scale-95"
+            className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#2ED3A6] text-white shadow-lg shadow-amber-500/20 transition hover:bg-[#17B287] active:scale-95"
             title="Adicionar bloco à agenda"
           >
             <Clock className="h-5 w-5" />
@@ -1113,7 +1113,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                   value={editDisciplineId}
                   onChange={(e) => setEditDisciplineId(e.target.value)}
                   required
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-bold text-[#0B1120] focus:border-[#7DA2FF] focus:outline-none dark:bg-[#172235] dark:bg-[#111B2D] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-bold text-[#0B1120] focus:border-[#4AE3B8] focus:outline-none dark:bg-[#172235] dark:bg-[#111B2D] dark:text-white"
                 >
                   {(disciplines || []).map((d) => (
                     <option key={d.id} value={d.id}>
@@ -1135,7 +1135,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                       onClick={() => setEditDurationMinutes(mins)}
                       className={`rounded-xl border py-2 text-xs font-bold transition ${
                         editDurationMinutes === mins
-                          ? "border-[#F4B544] bg-[#527DFF] text-white"
+                          ? "border-[#F4B544] bg-[#2ED3A6] text-white"
                           : "border-slate-200 bg-slate-50 text-[#718096] hover:bg-slate-100 dark:bg-[#172235] dark:bg-[#111B2D] dark:text-[#C4CEDB]"
                       }`}
                     >
@@ -1164,7 +1164,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                   </button>
                   <button
                     type="submit"
-                    className="rounded-xl bg-[#527DFF] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#416CEB]"
+                    className="rounded-xl bg-[#2ED3A6] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#17B287]"
                   >
                     Salvar
                   </button>
@@ -1211,7 +1211,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                 <select
                   value={addDay}
                   onChange={(e) => setAddDay(e.target.value as any)}
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-bold text-[#0B1120] focus:border-[#7DA2FF] focus:outline-none dark:bg-[#172235] dark:bg-[#111B2D] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-bold text-[#0B1120] focus:border-[#4AE3B8] focus:outline-none dark:bg-[#172235] dark:bg-[#111B2D] dark:text-white"
                 >
                   <option value="dom">Domingo (DOM)</option>
                   <option value="seg">Segunda-feira (SEG)</option>
@@ -1231,7 +1231,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                   value={addDisciplineId}
                   onChange={(e) => setAddDisciplineId(e.target.value)}
                   required
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-bold text-[#0B1120] focus:border-[#7DA2FF] focus:outline-none dark:bg-[#172235] dark:bg-[#111B2D] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-bold text-[#0B1120] focus:border-[#4AE3B8] focus:outline-none dark:bg-[#172235] dark:bg-[#111B2D] dark:text-white"
                 >
                   <option value="">Selecione uma disciplina...</option>
                   {(disciplines || []).map((d) => (
@@ -1254,7 +1254,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                       onClick={() => setAddDurationMinutes(mins)}
                       className={`rounded-xl border py-2 text-xs font-bold transition ${
                         addDurationMinutes === mins
-                          ? "border-[#F4B544] bg-[#527DFF] text-white"
+                          ? "border-[#F4B544] bg-[#2ED3A6] text-white"
                           : "border-slate-200 bg-slate-50 text-[#718096] hover:bg-slate-100 dark:bg-[#172235] dark:bg-[#111B2D] dark:text-[#C4CEDB]"
                       }`}
                     >
@@ -1274,7 +1274,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#527DFF] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#416CEB]"
+                  className="rounded-xl bg-[#2ED3A6] px-5 py-2 text-xs font-bold text-white transition hover:bg-[#17B287]"
                 >
                   Salvar Bloco
                 </button>

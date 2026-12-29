@@ -5,12 +5,12 @@
 
 // Paleta curada de alta distinção e contraste (32 cores exclusivas)
 export const DISTINCT_DISCIPLINE_COLORS = [
-  "#2BBF8A", // Nexo Verde Esmeralda / Teal
+  "#22C55E", // Nexo Verde Esmeralda / Teal
   "#58A6FF", // Azul Vibrante
   "#8B5CF6", // Roxo Violeta
   "#EC4899", // Rosa Intenso
   "#F4B544", // Âmbar / Dourado
-  "#2BBF8A", // Verde Menta
+  "#22C55E", // Verde Menta
   "#06B6D4", // Ciano / Turquesa
   "#F4B544", // Laranja Quente
   "#6366F1", // Índigo
@@ -43,7 +43,7 @@ export const DISTINCT_DISCIPLINE_COLORS = [
  * Normaliza uma string de cor em formato hexadecimal de 6 dígitos em minúsculo
  */
 export function normalizeHex(hex: string): string {
-  if (!hex) return "#2BBF8A";
+  if (!hex) return "#22C55E";
   let clean = hex.trim().toLowerCase();
   if (!clean.startsWith("#")) clean = `#${clean}`;
   if (clean.length === 4) {
@@ -106,7 +106,7 @@ export function getNextAvailableDisciplineColor(usedColors: string[]): string {
     }
   }
 
-  return "#2BBF8A";
+  return "#22C55E";
 }
 
 /**

@@ -35,7 +35,7 @@ type ReviewTab = "programadas" | "atrasadas" | "ignoradas" | "concluidas";
 /** Badge roxo da categoria do estudo (QUESTÕES / TEORIA / ...). */
 const modalityBadgeClasses: Record<string, string> = {
   Teoria: "bg-violet-600 text-white",
-  "Questões": "bg-[#2BBF8A] text-white",
+  "Questões": "bg-[#22C55E] text-white",
   "Revisão": "bg-violet-600 text-white",
   "Videoaula": "bg-[#58A6FF] text-white",
   "Lei Seca": "bg-[#223149] text-white",
@@ -70,12 +70,12 @@ const StudyRecordRow: React.FC<{ session: StudySession }> = ({ session }) => {
 
         {qDone > 0 && (
           <>
-            <span className="font-semibold text-[#2BBF8A]">{qCorrect}</span>
+            <span className="font-semibold text-[#22C55E]">{qCorrect}</span>
             {errors > 0 && <span className="font-semibold text-[#F16D75]">{errors}</span>}
             {accuracy !== null && (
               <span
                 className={`rounded px-1.5 py-0.5 text-[10px] font-bold text-white ${
-                  accuracy >= 75 ? "bg-[#2BBF8A]" : accuracy >= 50 ? "bg-[#416CEB]" : "bg-[#F16D75]"
+                  accuracy >= 75 ? "bg-[#22C55E]" : accuracy >= 50 ? "bg-[#17B287]" : "bg-[#F16D75]"
                 }`}
               >
                 {accuracy}
@@ -238,7 +238,7 @@ export const RevisoesView: React.FC = () => {
             <button
               id="btn-adicionar-estudo"
               onClick={() => openRegistro(null)}
-              className="flex items-center gap-1.5 rounded-lg bg-[#527DFF] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#416CEB]"
+              className="flex items-center gap-1.5 rounded-lg bg-[#2ED3A6] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#17B287]"
             >
               <Plus className="h-4 w-4" />
               Adicionar Estudo
@@ -273,7 +273,7 @@ export const RevisoesView: React.FC = () => {
                 onClick={() => setShowFilters((prev) => !prev)}
                 className={`flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold shadow-xs transition ${
                   showFilters
-                    ? "border-[#F4B544]/40 bg-[#527DFF]/10 text-[#F4B544]"
+                    ? "border-[#F4B544]/40 bg-[#2ED3A6]/10 text-[#F4B544]"
                     : "border-[#263447] bg-[#111B2D] text-[#C4CEDB] hover:bg-[#223149]"
                 }`}
               >
@@ -291,13 +291,13 @@ export const RevisoesView: React.FC = () => {
                       placeholder="Buscar por tópico ou disciplina..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full rounded-lg border border-[#263447] bg-[#111B2D] py-2 pl-9 pr-3 text-xs text-white placeholder:text-[#718096] focus:border-[#7DA2FF] focus:outline-none"
+                      className="w-full rounded-lg border border-[#263447] bg-[#111B2D] py-2 pl-9 pr-3 text-xs text-white placeholder:text-[#718096] focus:border-[#4AE3B8] focus:outline-none"
                     />
                   </div>
                   <select
                     value={selectedDiscipline}
                     onChange={(e) => setSelectedDiscipline(e.target.value)}
-                    className="mt-2 w-full rounded-lg border border-[#263447] bg-[#111B2D] px-3 py-2 text-xs font-medium text-white focus:border-[#7DA2FF] focus:outline-none"
+                    className="mt-2 w-full rounded-lg border border-[#263447] bg-[#111B2D] px-3 py-2 text-xs font-medium text-white focus:border-[#4AE3B8] focus:outline-none"
                   >
                     <option value="all">Todas as Disciplinas</option>
                     {activeEdital?.disciplines.map((d) => (
@@ -321,7 +321,7 @@ export const RevisoesView: React.FC = () => {
                 key={tab.key}
                 onClick={() => setActiveSubTab(tab.key)}
                 className={`flex items-center gap-2 rounded-md px-4 py-2 text-[11px] font-bold uppercase tracking-wide transition ${
-                  isActive ? "bg-[#527DFF] text-white" : "bg-[#111B2D] text-[#93A2B7] hover:bg-[#223149]"
+                  isActive ? "bg-[#2ED3A6] text-white" : "bg-[#111B2D] text-[#93A2B7] hover:bg-[#223149]"
                 }`}
               >
                 <span>{tab.label}</span>
@@ -476,12 +476,12 @@ export const RevisoesView: React.FC = () => {
                                         type="date"
                                         value={rescheduleDate}
                                         onChange={(e) => setRescheduleDate(e.target.value)}
-                                        className="w-full rounded-lg border border-[#263447] bg-[#111B2D] px-2 py-1.5 text-xs text-white focus:border-[#7DA2FF] focus:outline-none"
+                                        className="w-full rounded-lg border border-[#263447] bg-[#111B2D] px-2 py-1.5 text-xs text-white focus:border-[#4AE3B8] focus:outline-none"
                                       />
                                       <button
                                         type="button"
                                         onClick={() => handleReschedule(rev)}
-                                        className="shrink-0 rounded-lg bg-[#527DFF] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#416CEB]"
+                                        className="shrink-0 rounded-lg bg-[#2ED3A6] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#17B287]"
                                       >
                                         Mover
                                       </button>

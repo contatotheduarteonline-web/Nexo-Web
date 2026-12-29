@@ -71,7 +71,7 @@ export const EstatisticasView: React.FC = () => {
     };
   }).filter((m) => m.value > 0);
 
-  const MODALITY_COLORS = ["#527DFF", "#F4B544", "#2BBF8A", "#0B1120", "#39475C"];
+  const MODALITY_COLORS = ["#2ED3A6", "#F4B544", "#22C55E", "#0B1120", "#39475C"];
 
   return (
     <div className="space-y-6">
@@ -89,7 +89,7 @@ export const EstatisticasView: React.FC = () => {
             onClick={() => setTimeRange("7d")}
             className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
               timeRange === "7d"
-                ? "bg-[#527DFF] text-white shadow-xs"
+                ? "bg-[#2ED3A6] text-white shadow-xs"
                 : "text-white hover:text-white dark:text-white"
             }`}
           >
@@ -99,7 +99,7 @@ export const EstatisticasView: React.FC = () => {
             onClick={() => setTimeRange("30d")}
             className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
               timeRange === "30d"
-                ? "bg-[#527DFF] text-white shadow-xs"
+                ? "bg-[#2ED3A6] text-white shadow-xs"
                 : "text-white hover:text-white dark:text-white"
             }`}
           >
@@ -109,7 +109,7 @@ export const EstatisticasView: React.FC = () => {
             onClick={() => setTimeRange("all")}
             className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
               timeRange === "all"
-                ? "bg-[#527DFF] text-white shadow-xs"
+                ? "bg-[#2ED3A6] text-white shadow-xs"
                 : "text-white hover:text-white dark:text-white"
             }`}
           >
@@ -174,7 +174,7 @@ export const EstatisticasView: React.FC = () => {
                   contentStyle={{ backgroundColor: "#172235", borderRadius: "8px", border: "none", color: "#FFF" }}
                   formatter={(value: any) => [`${value}h`, "Horas Estudadas"]}
                 />
-                <Bar dataKey="horas" fill="#527DFF" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="horas" fill="#2ED3A6" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -263,7 +263,7 @@ export const EstatisticasView: React.FC = () => {
                       <span
                         className={`rounded-md px-2 py-0.5 text-[11px] ${
                           item.accuracy >= 80
-                            ? "bg-[#15382F] text-[#2BBF8A] dark:bg-[#15382F] dark:text-[#2BBF8A]"
+                            ? "bg-[#10331F] text-[#22C55E] dark:bg-[#10331F] dark:text-[#22C55E]"
                             : item.accuracy >= 65
                             ? "bg-[#342B1C] text-[#F4B544] dark:bg-[#342B1C] dark:text-[#F4B544]"
                             : "bg-[#3B2029] text-[#F16D75] dark:bg-[#3B2029] dark:text-[#F16D75]"
@@ -277,7 +277,7 @@ export const EstatisticasView: React.FC = () => {
                   </td>
                   <td className="px-4 py-3">
                     {item.accuracy >= 80 ? (
-                      <span className="text-[#2BBF8A] font-medium">🟢 Excelente domínio</span>
+                      <span className="text-[#22C55E] font-medium">🟢 Excelente domínio</span>
                     ) : item.accuracy >= 65 ? (
                       <span className="text-[#F4B544] font-medium">🟡 Bom / Reforçar</span>
                     ) : (

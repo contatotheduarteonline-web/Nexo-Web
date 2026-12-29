@@ -104,7 +104,7 @@ export const StudyStreakCard: React.FC = () => {
 
             let bgColor = "bg-slate-50 border-slate-200 text-white dark:bg-[#172235]/40 dark:border-[#263447]";
             if (hasStudied) {
-              bgColor = "bg-[#2BBF8A] border-[#2BBF8A] text-white font-bold shadow-2xs";
+              bgColor = "bg-[#22C55E] border-[#22C55E] text-white font-bold shadow-2xs";
             } else if (isToday) {
               bgColor = "border-2 border-dashed border-[#725629] bg-[#342B1C] text-[#F4B544] font-bold dark:bg-[#F4B544]/40 dark:text-[#F4B544]";
             } else if (isFuture) {
@@ -148,7 +148,7 @@ export const StudyStreakCard: React.FC = () => {
       <div className="mt-4 flex flex-wrap items-center justify-between border-t border-slate-100 pt-3 text-xs text-white dark:border-[#263447] dark:text-white">
         <div className="flex items-center gap-4">
           <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#2BBF8A]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#22C55E]" />
             {streakData.daysWithStudyCount} dias estudados no mês
           </span>
           <span className="flex items-center gap-1.5">

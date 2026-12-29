@@ -96,7 +96,7 @@ export const PlanSelector: React.FC<PlanSelectorProps> = ({
             >
               <PlanLogo imageUrl={item.imageUrl} alt={item.title} className="h-4 w-4" />
               <span className="min-w-0 flex-1 truncate">{item.title}</span>
-              {item.id === activeId && <Check className="h-4 w-4 shrink-0 text-[#2BBF8A]" />}
+              {item.id === activeId && <Check className="h-4 w-4 shrink-0 text-[#22C55E]" />}
             </button>
           ))}
           {items.length === 0 && (

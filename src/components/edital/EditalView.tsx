@@ -150,7 +150,7 @@ export const EditalView: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             onClick={() => setManualStudyTopic({ discId: disciplines[0]?.id || "", topicId: "" })}
-            className="flex items-center gap-1.5 rounded-xl bg-[#527DFF] hover:bg-[#416CEB] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition active:scale-98"
+            className="flex items-center gap-1.5 rounded-xl bg-[#2ED3A6] hover:bg-[#17B287] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition active:scale-98"
           >
             <Plus className="h-4 w-4" />
             <span>Adicionar Estudo</span>
@@ -193,7 +193,7 @@ export const EditalView: React.FC = () => {
             </p>
             <button
               onClick={() => setIsAddContentOpen(true)}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#527DFF] hover:bg-[#416CEB] px-4 py-2 text-xs font-bold text-white"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#2ED3A6] hover:bg-[#17B287] px-4 py-2 text-xs font-bold text-white"
             >
               <Plus className="h-4 w-4" />
               Adicionar Matéria / Tópicos
@@ -220,7 +220,7 @@ export const EditalView: React.FC = () => {
                 key={discipline.id}
                 className={`overflow-hidden rounded-2xl border bg-white shadow-2xs dark:bg-[#1D2B40] transition ${
                   isDisciplineFullyCompleted
-                    ? "border-[#2BBF8A]/80 dark:border-[#2BBF8A]/60"
+                    ? "border-[#22C55E]/80 dark:border-[#22C55E]/60"
                     : "border-[#E2E8F0] dark:border-[#263447]"
                 }`}
               >
@@ -241,7 +241,7 @@ export const EditalView: React.FC = () => {
 
                     {/* Selo Gamificado de Disciplina Zerada */}
                     {isDisciplineFullyCompleted && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#15382F] dark:bg-[#2BBF8A]/60 border border-[#24634F] dark:border-[#24634F] px-2.5 py-0.5 text-[10px] font-black text-[#2BBF8A] dark:text-[#2BBF8A] shadow-2xs">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#10331F] dark:bg-[#22C55E]/60 border border-[#1D6B3C] dark:border-[#1D6B3C] px-2.5 py-0.5 text-[10px] font-black text-[#22C55E] dark:text-[#22C55E] shadow-2xs">
                         🏆 Matéria Zerada!
                       </span>
                     )}
@@ -250,24 +250,24 @@ export const EditalView: React.FC = () => {
                   {/* Right: 4 Bolhas de métricas + Mini barra + Lápis + Chevron */}
                   <div className="flex flex-wrap items-center gap-4 sm:gap-6">
                     {/* 4 Bolhas de Métricas Alinhadas: [Acertos] [Erros] [Total] [Desempenho] */}
-                    <div className="flex items-center gap-1.5 rounded-full border border-[#2BBF8A]/80 bg-[#2BBF8A]/50 px-3 py-1 dark:border-[#2BBF8A]/40 dark:bg-[#2BBF8A]/20">
+                    <div className="flex items-center gap-1.5 rounded-full border border-[#22C55E]/80 bg-[#22C55E]/50 px-3 py-1 dark:border-[#22C55E]/40 dark:bg-[#22C55E]/20">
                       {/* Acertos (Verde) */}
-                      <span className="min-w-[28px] text-center text-xs font-black text-[#2BBF8A] dark:text-[#2BBF8A]">
+                      <span className="min-w-[28px] text-center text-xs font-black text-[#22C55E] dark:text-[#22C55E]">
                         {stats.correct}
                       </span>
-                      <span className="text-[10px] text-[#2BBF8A] dark:text-[#2BBF8A]">|</span>
+                      <span className="text-[10px] text-[#22C55E] dark:text-[#22C55E]">|</span>
 
                       {/* Erros (Vermelho) */}
                       <span className="min-w-[28px] text-center text-xs font-black text-[#F16D75] dark:text-[#F16D75]">
                         {stats.errors}
                       </span>
-                      <span className="text-[10px] text-[#2BBF8A] dark:text-[#2BBF8A]">|</span>
+                      <span className="text-[10px] text-[#22C55E] dark:text-[#22C55E]">|</span>
 
                       {/* Total Questões (Neutro) */}
                       <span className="min-w-[28px] text-center text-xs font-black text-white dark:text-white">
                         {stats.totalQuestions}
                       </span>
-                      <span className="text-[10px] text-[#2BBF8A] dark:text-[#2BBF8A]">|</span>
+                      <span className="text-[10px] text-[#22C55E] dark:text-[#22C55E]">|</span>
 
                       {/* Desempenho % (Neutro) */}
                       <span className="min-w-[28px] text-center text-xs font-black text-white dark:text-white">
@@ -363,7 +363,7 @@ export const EditalView: React.FC = () => {
                                       onClick={() => toggleTopicStudied(topic.id)}
                                       className={`h-5 w-5 rounded-md border flex items-center justify-center transition-all ${
                                         topic.isStudied
-                                          ? "bg-[#527DFF] border-[#F4B544] text-white shadow-2xs"
+                                          ? "bg-[#2ED3A6] border-[#F4B544] text-white shadow-2xs"
                                           : "border-[#CBD5E1] bg-white hover:border-[#F4B544] dark:border-[#263447] dark:bg-[#0B1120]"
                                       }`}
                                       title={topic.isStudied ? "Marcar como pendente" : "Marcar como estudado (+150 XP)"}
@@ -387,7 +387,7 @@ export const EditalView: React.FC = () => {
 
                                       <button
                                         onClick={() => setManualStudyTopic({ discId: discipline.id, topicId: topic.id })}
-                                        className="opacity-0 group-hover:opacity-100 hover:opacity-100 focus:opacity-100 p-1 text-[#F4B544] hover:bg-[#342B1C] dark:hover:bg-[#527DFF]/10 rounded-md transition"
+                                        className="opacity-0 group-hover:opacity-100 hover:opacity-100 focus:opacity-100 p-1 text-[#F4B544] hover:bg-[#342B1C] dark:hover:bg-[#2ED3A6]/10 rounded-md transition"
                                         title="Registrar sessão de estudo neste tópico"
                                       >
                                         <Plus className="h-3.5 w-3.5" />
@@ -401,7 +401,7 @@ export const EditalView: React.FC = () => {
                                   </td>
 
                                   {/* Acertos */}
-                                  <td className="py-3 px-4 text-center font-semibold text-[#2BBF8A] dark:text-[#2BBF8A]">
+                                  <td className="py-3 px-4 text-center font-semibold text-[#22C55E] dark:text-[#22C55E]">
                                     {qCorr}
                                   </td>
 
@@ -412,9 +412,9 @@ export const EditalView: React.FC = () => {
                                         qDone === 0
                                           ? "bg-slate-100 text-white dark:bg-[#172235] dark:text-white"
                                           : accuracy >= 80
-                                          ? "bg-[#2BBF8A] text-white font-bold"
+                                          ? "bg-[#22C55E] text-white font-bold"
                                           : accuracy >= 60
-                                          ? "bg-[#527DFF] text-white font-bold"
+                                          ? "bg-[#2ED3A6] text-white font-bold"
                                           : "bg-[#F16D75] text-white font-bold"
                                       }`}
                                     >

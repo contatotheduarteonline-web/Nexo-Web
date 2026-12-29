@@ -135,12 +135,12 @@ const TIER_STYLES: Record<
     ribbonColor: "from-[#D4AF37] to-[#78540B]",
   },
   emerald: {
-    outerRing: "border-[#2BBF8A]/80 bg-gradient-to-b from-emerald-200/40 to-emerald-500/20 shadow-xs",
+    outerRing: "border-[#22C55E]/80 bg-gradient-to-b from-emerald-200/40 to-emerald-500/20 shadow-xs",
     innerPlate: "bg-gradient-to-b from-emerald-500 to-emerald-700",
-    iconColor: "text-[#2BBF8A]",
+    iconColor: "text-[#22C55E]",
     glow: "rgba(16,185,129,0.3)",
-    accentRim: "border-[#2BBF8A]/50",
-    ribbonColor: "from-[#2BBF8A] to-[#064E3B]",
+    accentRim: "border-[#22C55E]/50",
+    ribbonColor: "from-[#22C55E] to-[#064E3B]",
   },
   sapphire: {
     outerRing: "border-[#58A6FF]/80 bg-gradient-to-b from-blue-200/40 to-blue-500/20 shadow-xs",

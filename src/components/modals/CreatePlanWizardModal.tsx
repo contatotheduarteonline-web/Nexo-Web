@@ -565,7 +565,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
           id: "disc-3",
           name: "Direito Administrativo",
           order: 3,
-          color: "#2BBF8A",
+          color: "#22C55E",
           weight: 2,
           topics: [
             { id: "top-3-1", title: "Princípios Básicos da Administração Pública", order: 1 },
@@ -1402,7 +1402,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
         {step !== "processing" && (
           <div className="w-full bg-[#111B2D] dark:bg-[#111B2D] h-1">
             <div
-              className="h-full bg-[#527DFF] transition-all duration-300"
+              className="h-full bg-[#2ED3A6] transition-all duration-300"
               style={{
                 width:
                   step === "objective"
@@ -1448,18 +1448,18 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                         onClick={() => setSelectedObjective(opt.id)}
                         className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition cursor-pointer ${
                           isSelected
-                            ? "border-[#F4B544]/60 bg-[#527DFF]/10"
+                            ? "border-[#F4B544]/60 bg-[#2ED3A6]/10"
                             : "border-[#263447] bg-[#111B2D] hover:border-[#4A5470] hover:bg-[#111B2D]"
                         }`}
                       >
                         <span
                           className={`h-9 w-1.5 shrink-0 rounded-full transition ${
-                            isSelected ? "bg-[#527DFF]" : "bg-[#384154]"
+                            isSelected ? "bg-[#2ED3A6]" : "bg-[#384154]"
                           }`}
                         />
                         <div
                           className={`p-1.5 rounded-lg shrink-0 transition ${
-                            isSelected ? "bg-[#527DFF] text-white" : "bg-[#1D2B40] text-white"
+                            isSelected ? "bg-[#2ED3A6] text-white" : "bg-[#1D2B40] text-white"
                           }`}
                         >
                           <Icon className="h-4 w-4" />
@@ -1474,7 +1474,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                               {opt.title}
                             </span>
                             {opt.badge && (
-                              <span className="rounded-full bg-[#527DFF]/15 px-1.5 py-0.5 text-[9px] font-bold text-[#F4B544] shrink-0">
+                              <span className="rounded-full bg-[#2ED3A6]/15 px-1.5 py-0.5 text-[9px] font-bold text-[#F4B544] shrink-0">
                                 {opt.badge}
                               </span>
                             )}
@@ -1485,7 +1485,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                         </div>
 
                         {isSelected ? (
-                          <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#527DFF] text-white">
+                          <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2ED3A6] text-white">
                             <Check className="h-3 w-3" />
                           </div>
                         ) : (
@@ -1535,7 +1535,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                         }}
                         className={`rounded-full border px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
                           isSelected
-                            ? "border-[#F4B544] bg-[#527DFF] text-white"
+                            ? "border-[#F4B544] bg-[#2ED3A6] text-white"
                             : "border-[#263447] bg-[#111B2D] text-white hover:border-[#4A5470] hover:bg-[#111B2D]"
                         }`}
                       >
@@ -1574,7 +1574,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                       value={concursoSearchQuery}
                       onChange={(e) => setConcursoSearchQuery(e.target.value)}
                       placeholder={`Buscar edital de ${currentCareer.title}...`}
-                      className="w-full rounded-xl border border-[#263447] bg-[#111B2D] py-2 pl-9 pr-3.5 text-xs text-white placeholder:text-white/50 focus:border-[#7DA2FF] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
+                      className="w-full rounded-xl border border-[#263447] bg-[#111B2D] py-2 pl-9 pr-3.5 text-xs text-white placeholder:text-white/50 focus:border-[#4AE3B8] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
                     />
                   </div>
 
@@ -1583,7 +1583,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                       <select
                         value={ufFilter}
                         onChange={(e) => setUfFilter(e.target.value)}
-                        className="appearance-none rounded-full border border-[#263447] bg-[#111B2D] py-1.5 pl-3.5 pr-8 text-xs font-semibold text-white focus:border-[#7DA2FF] focus:outline-hidden cursor-pointer dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
+                        className="appearance-none rounded-full border border-[#263447] bg-[#111B2D] py-1.5 pl-3.5 pr-8 text-xs font-semibold text-white focus:border-[#4AE3B8] focus:outline-hidden cursor-pointer dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
                       >
                         <option value="all">Todas as UFs</option>
                         {availableUfs.map((uf) => (
@@ -1653,7 +1653,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                             key={ed.id}
                             className={`rounded-2xl border p-3.5 transition ${
                               isSelected
-                                ? "border-[#F4B544]/60 bg-[#527DFF]/[0.07]"
+                                ? "border-[#F4B544]/60 bg-[#2ED3A6]/[0.07]"
                                 : "border-[#263447] bg-[#111B2D] hover:border-[#4A5470]"
                             }`}
                           >
@@ -1675,7 +1675,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                                 <div
                                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border font-condensed text-xs font-bold transition ${
                                     isSelected
-                                      ? "border-[#F4B544] bg-[#527DFF] text-white"
+                                      ? "border-[#F4B544] bg-[#2ED3A6] text-white"
                                       : "border-[#263447] bg-[#1D2B40] text-[#F4B544]"
                                   }`}
                                 >
@@ -1692,7 +1692,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                               </div>
 
                               {isSelected ? (
-                                <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#527DFF] text-white">
+                                <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2ED3A6] text-white">
                                   <Check className="h-3 w-3" />
                                 </div>
                               ) : (
@@ -1725,7 +1725,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                                           }
                                           className={`rounded-full px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wide transition cursor-pointer ${
                                             isCargoSelected
-                                              ? "bg-[#527DFF] text-white"
+                                              ? "bg-[#2ED3A6] text-white"
                                               : "bg-[#1D2B40] text-white hover:bg-[#223149]"
                                           }`}
                                         >
@@ -1832,7 +1832,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                           <span className="text-[10px] text-white dark:text-white">
                             {(editalFile.size / (1024 * 1024)).toFixed(1)} MB
                           </span>
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#15382F] px-2 py-0.2 text-[9px] font-bold text-[#2BBF8A] dark:bg-[#2BBF8A]/40 dark:text-[#2BBF8A]">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#10331F] px-2 py-0.2 text-[9px] font-bold text-[#22C55E] dark:bg-[#22C55E]/40 dark:text-[#22C55E]">
                             <CheckCircle2 className="h-2.5 w-2.5" />
                             Documento carregado
                           </span>
@@ -1872,7 +1872,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                     />
                     <div
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex flex-col items-center justify-center p-6 rounded-2xl border-2 border-dashed border-[#263447] hover:border-[#F4B544] bg-[#111B2D]/50 hover:bg-[#527DFF]/5 dark:border-[#263447] dark:bg-[#1D2B40]/40 cursor-pointer transition text-center"
+                      className="flex flex-col items-center justify-center p-6 rounded-2xl border-2 border-dashed border-[#263447] hover:border-[#F4B544] bg-[#111B2D]/50 hover:bg-[#2ED3A6]/5 dark:border-[#263447] dark:bg-[#1D2B40]/40 cursor-pointer transition text-center"
                     >
                       <Upload className="h-7 w-7 text-white mb-2" />
                       <span className="text-xs font-bold text-white dark:text-white">
@@ -1887,7 +1887,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
 
                 {/* Feedback de Progresso de Leitura */}
                 {isParsingPdf && importProgress && (
-                  <div className="p-3.5 rounded-xl border border-[#F4B544]/30 bg-[#527DFF]/5 space-y-2">
+                  <div className="p-3.5 rounded-xl border border-[#F4B544]/30 bg-[#2ED3A6]/5 space-y-2">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-bold text-[#F4B544] flex items-center gap-2">
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1901,7 +1901,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                     </div>
                     <div className="w-full bg-[#384154] dark:bg-[#111B2D] h-1 rounded-full overflow-hidden">
                       <div
-                        className="bg-[#527DFF] h-full transition-all duration-200"
+                        className="bg-[#2ED3A6] h-full transition-all duration-200"
                         style={{
                           width:
                             importProgress.phase === "reading"
@@ -1939,7 +1939,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setIgnoreDuplicityWarning(true)}
-                        className="rounded-lg bg-[#416CEB] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#3358C8] transition"
+                        className="rounded-lg bg-[#17B287] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#109C75] transition"
                       >
                         Continuar como nova versão
                       </button>
@@ -1967,7 +1967,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                     onChange={(e) => setPlanTitle(e.target.value)}
                     required
                     placeholder="Ex: Concurso Público da Polícia Federal – 2021"
-                    className="mt-1 w-full rounded-xl border border-[#263447] bg-[#111B2D] px-3.5 py-2 text-xs font-bold text-white focus:border-[#7DA2FF] focus:bg-[#1D2B40] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
+                    className="mt-1 w-full rounded-xl border border-[#263447] bg-[#111B2D] px-3.5 py-2 text-xs font-bold text-white focus:border-[#4AE3B8] focus:bg-[#1D2B40] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
                   />
                 </div>
 
@@ -2001,7 +2001,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                     }}
                     required
                     placeholder="Ex: Agente de Polícia Federal"
-                    className="mt-1 w-full rounded-xl border border-[#263447] bg-[#111B2D] px-3.5 py-2 text-xs font-bold text-white focus:border-[#7DA2FF] focus:bg-[#1D2B40] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
+                    className="mt-1 w-full rounded-xl border border-[#263447] bg-[#111B2D] px-3.5 py-2 text-xs font-bold text-white focus:border-[#4AE3B8] focus:bg-[#1D2B40] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
                   />
                 </div>
 
@@ -2015,7 +2015,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                       value={organ}
                       onChange={(e) => setOrgan(e.target.value)}
                       placeholder="Ex: Polícia Federal"
-                      className="mt-1 w-full rounded-xl border border-[#263447] bg-[#111B2D] px-3.5 py-2 text-xs text-white focus:border-[#7DA2FF] focus:bg-[#1D2B40] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
+                      className="mt-1 w-full rounded-xl border border-[#263447] bg-[#111B2D] px-3.5 py-2 text-xs text-white focus:border-[#4AE3B8] focus:bg-[#1D2B40] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
                     />
                   </div>
 
@@ -2029,7 +2029,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                       onChange={(e) => setOrganAcronym(e.target.value.toUpperCase())}
                       placeholder="Ex: PF"
                       maxLength={10}
-                      className="mt-1 w-full rounded-xl border border-[#263447] bg-[#111B2D] px-3.5 py-2 text-xs font-bold text-white focus:border-[#7DA2FF] focus:bg-[#1D2B40] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white uppercase"
+                      className="mt-1 w-full rounded-xl border border-[#263447] bg-[#111B2D] px-3.5 py-2 text-xs font-bold text-white focus:border-[#4AE3B8] focus:bg-[#1D2B40] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white uppercase"
                     />
                   </div>
                 </div>
@@ -2042,7 +2042,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                     <select
                       value={editalUf}
                       onChange={(e) => setEditalUf(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#263447] bg-[#111B2D] px-3.5 py-2 text-xs font-bold text-white focus:border-[#7DA2FF] focus:bg-[#1D2B40] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
+                      className="mt-1 w-full rounded-xl border border-[#263447] bg-[#111B2D] px-3.5 py-2 text-xs font-bold text-white focus:border-[#4AE3B8] focus:bg-[#1D2B40] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
                     >
                       <option value="">Selecione a UF</option>
                       {VALID_CATALOG_UFS.map((uf) => (
@@ -2062,7 +2062,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                       value={editalBoard}
                       onChange={(e) => setEditalBoard(e.target.value)}
                       placeholder="Ex: Cebraspe, FGV, Vunesp"
-                      className="mt-1 w-full rounded-xl border border-[#263447] bg-[#111B2D] px-3.5 py-2 text-xs text-white focus:border-[#7DA2FF] focus:bg-[#1D2B40] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
+                      className="mt-1 w-full rounded-xl border border-[#263447] bg-[#111B2D] px-3.5 py-2 text-xs text-white focus:border-[#4AE3B8] focus:bg-[#1D2B40] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
                     />
                   </div>
 
@@ -2079,7 +2079,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                       onChange={(e) =>
                         setEditalYear(e.target.value === "" ? "" : Number(e.target.value))
                       }
-                      className="mt-1 w-full rounded-xl border border-[#263447] bg-[#111B2D] px-3.5 py-2 text-xs font-bold text-white focus:border-[#7DA2FF] focus:bg-[#1D2B40] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
+                      className="mt-1 w-full rounded-xl border border-[#263447] bg-[#111B2D] px-3.5 py-2 text-xs font-bold text-white focus:border-[#4AE3B8] focus:bg-[#1D2B40] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
                     />
                   </div>
                 </div>
@@ -2132,7 +2132,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                     <button
                       type="button"
                       onClick={() => imageInputRef.current?.click()}
-                      className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#263447] hover:border-[#F4B544] bg-[#111B2D]/50 hover:bg-[#527DFF]/5 dark:border-[#263447] dark:bg-[#1D2B40]/40 px-3 py-3 text-xs font-bold text-white dark:text-white transition cursor-pointer"
+                      className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#263447] hover:border-[#F4B544] bg-[#111B2D]/50 hover:bg-[#2ED3A6]/5 dark:border-[#263447] dark:bg-[#1D2B40]/40 px-3 py-3 text-xs font-bold text-white dark:text-white transition cursor-pointer"
                     >
                       <Upload className="h-4 w-4 text-[#F4B544]" />
                       Selecionar imagem
@@ -2153,14 +2153,14 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
               {editalFile && parsedData && (
                 <>
                   {parsedData.validation?.valid ? (
-                    <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-[#F4B544]/30 bg-[#527DFF]/5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-[#F4B544]/30 bg-[#2ED3A6]/5">
                       <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#F4B544]">
                         <CheckCircle2 className="h-4 w-4 shrink-0" />
                         <span>
                           Conteúdo identificado no documento ({activeCargoDisciplines.length} disciplinas • {activeCargoTopicsCount} tópicos)
                         </span>
                         {parsedData.programmaticSection && (
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#527DFF]/15 text-[#F4B544]">
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#2ED3A6]/15 text-[#F4B544]">
                             Páginas {parsedData.programmaticSection.startPage} a {parsedData.programmaticSection.endPage}
                           </span>
                         )}
@@ -2207,7 +2207,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                             setManualEndPage(parsedData.programmaticSection?.endPage || parsedData.pagesCount || 1);
                             setIsManualPageSelectionOpen(true);
                           }}
-                          className="shrink-0 px-3 py-1.5 text-xs font-bold text-white bg-[#416CEB] hover:bg-[#3358C8] rounded-lg shadow-2xs transition cursor-pointer"
+                          className="shrink-0 px-3 py-1.5 text-xs font-bold text-white bg-[#17B287] hover:bg-[#109C75] rounded-lg shadow-2xs transition cursor-pointer"
                         >
                           Selecionar páginas
                         </button>
@@ -2256,7 +2256,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                         <button
                           type="button"
                           onClick={handleProcessManualPages}
-                          className="px-3 py-1 text-xs font-bold text-white bg-[#527DFF] hover:bg-[#24634F] rounded-lg transition cursor-pointer"
+                          className="px-3 py-1 text-xs font-bold text-white bg-[#2ED3A6] hover:bg-[#1D6B3C] rounded-lg transition cursor-pointer"
                         >
                           Processar essas páginas
                         </button>
@@ -2300,13 +2300,13 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                       onChange={(e) => setNewCargoName(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && handleAddNewCargo()}
                       placeholder="Nome do novo cargo..."
-                      className="flex-1 rounded-lg border border-[#263447] bg-[#1D2B40] px-2.5 py-1.5 text-xs text-white focus:border-[#7DA2FF] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
+                      className="flex-1 rounded-lg border border-[#263447] bg-[#1D2B40] px-2.5 py-1.5 text-xs text-white focus:border-[#4AE3B8] focus:outline-hidden dark:border-[#263447] dark:bg-[#111B2D] dark:text-white"
                       autoFocus
                     />
                     <button
                       type="button"
                       onClick={handleAddNewCargo}
-                      className="rounded-lg bg-[#527DFF] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#24634F]"
+                      className="rounded-lg bg-[#2ED3A6] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#1D6B3C]"
                     >
                       Salvar
                     </button>
@@ -2342,7 +2342,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                           onClick={() => setActiveCargoId(cargo.id)}
                           className={`p-3 flex items-center justify-between gap-3 cursor-pointer transition ${
                             isActive
-                              ? "bg-[#527DFF]/5 dark:bg-[#527DFF]/10 ring-1 ring-inset ring-[#527DFF]/30"
+                              ? "bg-[#2ED3A6]/5 dark:bg-[#2ED3A6]/10 ring-1 ring-inset ring-[#2ED3A6]/30"
                               : "hover:bg-[#223149] dark:hover:bg-[#223149]"
                           }`}
                         >
@@ -2373,7 +2373,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => handleRenameCargo(cargo.id, editingCargoName)}
-                                  className="rounded-md bg-[#527DFF] px-2 py-1 text-[11px] font-bold text-white"
+                                  className="rounded-md bg-[#2ED3A6] px-2 py-1 text-[11px] font-bold text-white"
                                 >
                                   OK
                                 </button>
@@ -2415,7 +2415,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                                   setEditingCargoId(cargo.id);
                                   setEditingCargoName("");
                                 }}
-                                className="px-2.5 py-1 rounded-md bg-[#527DFF] hover:bg-[#416CEB] text-white text-xs font-bold transition cursor-pointer"
+                                className="px-2.5 py-1 rounded-md bg-[#2ED3A6] hover:bg-[#17B287] text-white text-xs font-bold transition cursor-pointer"
                               >
                                 Informar cargo
                               </button>
@@ -2541,7 +2541,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                                   isTaken
                                     ? "opacity-20 cursor-not-allowed"
                                     : isSelected
-                                    ? "ring-2 ring-offset-1 ring-[#527DFF] scale-110 shadow-sm"
+                                    ? "ring-2 ring-offset-1 ring-[#2ED3A6] scale-110 shadow-sm"
                                     : "hover:scale-110 opacity-90 cursor-pointer"
                                 }`}
                               >
@@ -2584,7 +2584,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                   <button
                     type="button"
                     onClick={handleAddDiscipline}
-                    className="rounded-lg bg-[#527DFF] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#24634F] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                    className="rounded-lg bg-[#2ED3A6] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#1D6B3C] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
                   >
                     Adicionar
                   </button>
@@ -2854,7 +2854,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                         className="w-11 h-11 rounded-xl object-cover border border-[#263447] dark:border-[#263447] shrink-0"
                       />
                     ) : (
-                      <div className="w-11 h-11 rounded-xl bg-[#527DFF]/15 flex items-center justify-center text-[#F4B544] shrink-0 font-bold">
+                      <div className="w-11 h-11 rounded-xl bg-[#2ED3A6]/15 flex items-center justify-center text-[#F4B544] shrink-0 font-bold">
                         <Building2 className="h-5 w-5" />
                       </div>
                     )}
@@ -2863,7 +2863,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#F4B544]">
                           {organAcronym || organ || "Certame"}
                         </span>
-                        <span className="rounded-full bg-[#527DFF]/15 px-2 py-0.2 text-[9px] font-bold text-[#F4B544]">
+                        <span className="rounded-full bg-[#2ED3A6]/15 px-2 py-0.2 text-[9px] font-bold text-[#F4B544]">
                           {currentCareer.title}
                         </span>
                       </div>
@@ -2917,7 +2917,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                   </div>
 
                   {editalFile && (
-                    <span className="text-[11px] text-[#2BBF8A] dark:text-[#2BBF8A] font-medium inline-flex items-center gap-1">
+                    <span className="text-[11px] text-[#22C55E] dark:text-[#22C55E] font-medium inline-flex items-center gap-1">
                       <CheckCircle2 className="h-3 w-3" />
                       Estrutura validada pelo edital
                     </span>
@@ -2972,7 +2972,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
           {/* ========================================================================= */}
           {step === "processing" && (
             <div className="flex flex-col items-center justify-center p-12 text-center space-y-3">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#527DFF]/15 text-[#F4B544]">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#2ED3A6]/15 text-[#F4B544]">
                 <Loader2 className="h-7 w-7 animate-spin" />
               </div>
               <h3 className="text-sm font-bold text-white dark:text-white">
@@ -3044,7 +3044,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                   type="button"
                   disabled={isSaving || activeCargoDisciplines.length === 0}
                   onClick={() => handleFinalSubmitCreatePlan(false, false)}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#527DFF] px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#416CEB] transition disabled:opacity-50"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#2ED3A6] px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#17B287] transition disabled:opacity-50"
                 >
                   <Check className="h-4 w-4" />
                   <span>Criar Plano de Estudos</span>
@@ -3116,7 +3116,7 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
                     setStep("review");
                   }
                 }}
-                className="flex items-center gap-1.5 rounded-xl bg-[#527DFF] px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#416CEB] transition disabled:opacity-40 disabled:cursor-not-allowed"
+                className="flex items-center gap-1.5 rounded-xl bg-[#2ED3A6] px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#17B287] transition disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <span>Avançar</span>
                 <ChevronRight className="h-4 w-4" />

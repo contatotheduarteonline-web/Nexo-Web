@@ -48,7 +48,7 @@ export const NewEditalModal: React.FC<NewEditalModalProps> = ({ isOpen, onClose 
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3 dark:border-[#263447]">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF8F4] text-[#2BBF8A] dark:bg-[#16362F] dark:text-[#2BBF8A]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EAF8F4] text-[#22C55E] dark:bg-[#16362F] dark:text-[#22C55E]">
               <Shield className="h-4 w-4" />
             </div>
             <div>
@@ -81,7 +81,7 @@ export const NewEditalModal: React.FC<NewEditalModalProps> = ({ isOpen, onClose 
               placeholder="Ex: Guarda Civil Municipal de Manaus 2026"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
+              className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
             />
           </div>
 
@@ -97,7 +97,7 @@ export const NewEditalModal: React.FC<NewEditalModalProps> = ({ isOpen, onClose 
                 placeholder="Ex: Prefeitura de Manaus, PF..."
                 value={organ}
                 onChange={(e) => setOrgan(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
+                className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
               />
             </div>
             <div>
@@ -109,7 +109,7 @@ export const NewEditalModal: React.FC<NewEditalModalProps> = ({ isOpen, onClose 
                 placeholder="Ex: Guarda Civil, Agente, Escrivão..."
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
+                className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
               />
             </div>
           </div>
@@ -126,7 +126,7 @@ export const NewEditalModal: React.FC<NewEditalModalProps> = ({ isOpen, onClose 
                 placeholder="Ex: IBFC, Cebraspe, FGV..."
                 value={banca}
                 onChange={(e) => setBanca(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
+                className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
               />
             </div>
             <div>
@@ -139,7 +139,7 @@ export const NewEditalModal: React.FC<NewEditalModalProps> = ({ isOpen, onClose 
                 placeholder="Ex: 200"
                 value={vacanciesCount}
                 onChange={(e) => setVacanciesCount(e.target.value ? parseInt(e.target.value) : "")}
-                className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
+                className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
               />
             </div>
           </div>
@@ -154,7 +154,7 @@ export const NewEditalModal: React.FC<NewEditalModalProps> = ({ isOpen, onClose 
                 type="date"
                 value={examDate}
                 onChange={(e) => setExamDate(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
+                className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
               />
             </div>
             <div>
@@ -165,7 +165,7 @@ export const NewEditalModal: React.FC<NewEditalModalProps> = ({ isOpen, onClose 
                 type="number"
                 value={year}
                 onChange={(e) => setYear(parseInt(e.target.value) || 2026)}
-                className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
+                className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
               />
             </div>
           </div>
@@ -180,7 +180,7 @@ export const NewEditalModal: React.FC<NewEditalModalProps> = ({ isOpen, onClose 
               placeholder="Ex: Foco na prova discursiva e no TAF..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
+              className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white p-2 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-none dark:border-[#263447] dark:bg-[#0B1120] dark:text-white"
             />
           </div>
 
@@ -195,7 +195,7 @@ export const NewEditalModal: React.FC<NewEditalModalProps> = ({ isOpen, onClose 
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#527DFF] px-5 py-2 font-bold text-white shadow-sm transition hover:bg-[#416CEB]"
+              className="rounded-lg bg-[#2ED3A6] px-5 py-2 font-bold text-white shadow-sm transition hover:bg-[#17B287]"
             >
               Criar plano
             </button>

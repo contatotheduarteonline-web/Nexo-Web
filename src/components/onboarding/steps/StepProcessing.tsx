@@ -76,7 +76,7 @@ export const StepProcessing: React.FC<StepProcessingProps> = ({
             cy="40"
             r={RADIUS}
             fill="none"
-            stroke="#2BBF8A"
+            stroke="#22C55E"
             strokeWidth="6"
             strokeLinecap="round"
             strokeDasharray={CIRCUMFERENCE}
@@ -109,9 +109,9 @@ export const StepProcessing: React.FC<StepProcessingProps> = ({
               <span
                 className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors duration-300 ${
                   done
-                    ? "border-[#2BBF8A] bg-[#2BBF8A]/15 text-[#2BBF8A]"
+                    ? "border-[#22C55E] bg-[#22C55E]/15 text-[#22C55E]"
                     : active
-                    ? "border-[#2BBF8A] text-transparent animate-pulse"
+                    ? "border-[#22C55E] text-transparent animate-pulse"
                     : "border-[#263447] text-transparent"
                 }`}
               >

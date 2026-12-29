@@ -72,7 +72,7 @@ type PeriodFilter = "all" | "today" | "7days" | "30days" | "custom";
 
 const MODALITY_BADGE_COLOR: Record<string, string> = {
   Teoria: "#8B5CF6",
-  "Questões": "#2BBF8A",
+  "Questões": "#22C55E",
   Revisão: "#F16D75",
   Videoaula: "#58A6FF",
   "Lei Seca": "#F4B544",
@@ -80,7 +80,7 @@ const MODALITY_BADGE_COLOR: Record<string, string> = {
 };
 
 const PASTEL_FALLBACK = [
-  "#58A6FF", "#2BBF8A", "#8B5CF6", "#EC4899", "#F4B544",
+  "#58A6FF", "#22C55E", "#8B5CF6", "#EC4899", "#F4B544",
   "#06B6D4", "#6366F1", "#D946EF", "#F16D75", "#84CC16",
 ];
 
@@ -305,7 +305,7 @@ export const HistoricoView: React.FC = () => {
     : undefined;
 
   const selectClass =
-    "w-full appearance-none rounded-lg border border-[#263447] bg-[#1D2B40] px-3 py-2 pr-8 text-[13px] font-medium text-white outline-none transition focus:border-[#527DFF] focus:ring-1 focus:ring-[#527DFF] cursor-pointer truncate";
+    "w-full appearance-none rounded-lg border border-[#263447] bg-[#1D2B40] px-3 py-2 pr-8 text-[13px] font-medium text-white outline-none transition focus:border-[#2ED3A6] focus:ring-1 focus:ring-[#2ED3A6] cursor-pointer truncate";
 
   const outlineBtn =
     "inline-flex items-center gap-2 rounded-lg border border-[#263447] bg-[#1D2B40] px-3.5 py-2 text-[13px] font-semibold text-white transition hover:bg-[#0B1120] cursor-pointer";
@@ -320,7 +320,7 @@ export const HistoricoView: React.FC = () => {
           <button
             type="button"
             onClick={() => setAddModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#527DFF] px-4 py-2 text-[13px] font-semibold text-white shadow-xs transition hover:bg-[#416CEB] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#2ED3A6] px-4 py-2 text-[13px] font-semibold text-white shadow-xs transition hover:bg-[#17B287] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             Adicionar Estudo
@@ -347,9 +347,9 @@ export const HistoricoView: React.FC = () => {
               onClick={() => setOpenDropdown(openDropdown === "filters" ? null : "filters")}
               className={outlineBtn}
             >
-              <Filter className="h-4 w-4 text-[#527DFF]" />
+              <Filter className="h-4 w-4 text-[#2ED3A6]" />
               Filtros
-              {isFiltered && <span className="h-2 w-2 rounded-full bg-[#2BBF8A]" />}
+              {isFiltered && <span className="h-2 w-2 rounded-full bg-[#22C55E]" />}
               <ChevronDown className="h-3.5 w-3.5 text-[#93A2B7]" />
             </button>
             {openDropdown === "filters" && (
@@ -363,7 +363,7 @@ export const HistoricoView: React.FC = () => {
                     placeholder="Buscar por disciplina, assunto ou anotação..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full rounded-lg border border-[#263447] bg-[#0B1120] py-2 pl-8 pr-8 text-[13px] text-white placeholder:text-[#5B6B80] outline-none focus:border-[#527DFF] focus:ring-1 focus:ring-[#527DFF]"
+                    className="w-full rounded-lg border border-[#263447] bg-[#0B1120] py-2 pl-8 pr-8 text-[13px] text-white placeholder:text-[#5B6B80] outline-none focus:border-[#2ED3A6] focus:ring-1 focus:ring-[#2ED3A6]"
                   />
                   {searchQuery && (
                     <button
@@ -430,7 +430,7 @@ export const HistoricoView: React.FC = () => {
                         onClick={() => setPeriodFilter(p.key)}
                         className={`rounded-lg px-2.5 py-1 text-[12px] font-semibold transition cursor-pointer ${
                           isSelected
-                            ? "bg-[#527DFF] text-white"
+                            ? "bg-[#2ED3A6] text-white"
                             : "bg-[#0B1120] text-white hover:bg-[#172235]"
                         }`}
                       >
@@ -456,14 +456,14 @@ export const HistoricoView: React.FC = () => {
                       type="date"
                       value={customStartDate}
                       onChange={(e) => setCustomStartDate(e.target.value)}
-                      className="rounded-lg border border-[#263447] bg-[#0B1120] px-2.5 py-1 text-[12px] text-white outline-none focus:border-[#527DFF]"
+                      className="rounded-lg border border-[#263447] bg-[#0B1120] px-2.5 py-1 text-[12px] text-white outline-none focus:border-[#2ED3A6]"
                     />
                     <span className="text-[12px] text-[#93A2B7]">Até:</span>
                     <input
                       type="date"
                       value={customEndDate}
                       onChange={(e) => setCustomEndDate(e.target.value)}
-                      className="rounded-lg border border-[#263447] bg-[#0B1120] px-2.5 py-1 text-[12px] text-white outline-none focus:border-[#527DFF]"
+                      className="rounded-lg border border-[#263447] bg-[#0B1120] px-2.5 py-1 text-[12px] text-white outline-none focus:border-[#2ED3A6]"
                     />
                   </div>
                 )}
@@ -494,7 +494,7 @@ export const HistoricoView: React.FC = () => {
           </div>
           <div className="mt-2.5 flex min-h-[32px] items-end justify-between gap-2">
             <div className="flex flex-col gap-0.5 pb-0.5">
-              <span className="text-[12px] font-semibold text-[#2BBF8A]">
+              <span className="text-[12px] font-semibold text-[#22C55E]">
                 {`${summary.acertos} Acertos`}
               </span>
               <span className="text-[12px] font-semibold text-[#F16D75]">
@@ -514,7 +514,7 @@ export const HistoricoView: React.FC = () => {
           </div>
           <div className="mt-2.5 flex min-h-[32px] items-end justify-between gap-2">
             <div className="flex flex-col gap-0.5 pb-0.5">
-              <span className="text-[12px] font-semibold text-[#2BBF8A]">
+              <span className="text-[12px] font-semibold text-[#22C55E]">
                 {`${summary.concluidos} Tópicos Concluídos`}
               </span>
               <span className="text-[12px] font-semibold text-[#F16D75]">
@@ -554,7 +554,7 @@ export const HistoricoView: React.FC = () => {
             <button
               type="button"
               onClick={() => setAddModalOpen(true)}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#527DFF] px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#416CEB] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#2ED3A6] px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#17B287] cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Adicionar Estudo</span>
@@ -569,7 +569,7 @@ export const HistoricoView: React.FC = () => {
           <button
             type="button"
             onClick={clearFilters}
-            className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold text-[#527DFF] hover:underline cursor-pointer"
+            className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold text-[#2ED3A6] hover:underline cursor-pointer"
           >
             Limpar filtros aplicados
           </button>
@@ -608,7 +608,7 @@ export const HistoricoView: React.FC = () => {
                       <span
                         className={`inline-flex h-7 min-w-[36px] items-center justify-center rounded-md px-1.5 text-[12px] font-bold ${
                           accuracy >= 80
-                            ? "bg-[#2BBF8A]/15 text-[#2BBF8A]"
+                            ? "bg-[#22C55E]/15 text-[#22C55E]"
                             : accuracy >= 60
                             ? "bg-[#F4B544]/25 text-[#F4B544]"
                             : "bg-[#F16D75]/15 text-[#F16D75]"
@@ -648,7 +648,7 @@ export const HistoricoView: React.FC = () => {
                         </div>
 
                         {/* Acertos */}
-                        <div className="num-condensed w-9 text-center text-[13px] font-semibold text-[#2BBF8A]">
+                        <div className="num-condensed w-9 text-center text-[13px] font-semibold text-[#22C55E]">
                           {session.questionsDone > 0 ? session.questionsCorrect : 0}
                         </div>
 
@@ -679,7 +679,7 @@ export const HistoricoView: React.FC = () => {
                               hasNotes && setExpandedSessionId(isExpanded ? null : session.id)
                             }
                             className={`flex h-8 w-8 items-center justify-center rounded-lg transition hover:bg-[#172235] cursor-pointer ${
-                              hasNotes ? "text-[#527DFF]" : "text-[#5B6B80]"
+                              hasNotes ? "text-[#2ED3A6]" : "text-[#5B6B80]"
                             } ${hasNotes ? "" : "cursor-default"}`}
                           >
                             <MessageSquare className="h-4 w-4" />

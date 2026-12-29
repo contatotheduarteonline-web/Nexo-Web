@@ -40,7 +40,7 @@ export const EditalProgressCard: React.FC<EditalProgressCardProps> = ({
       <div className="mt-4 pt-3 border-t border-[#263447]">
         <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#111B2D]">
           <div
-            className="h-full rounded-full bg-[#527DFF] transition-all duration-500"
+            className="h-full rounded-full bg-[#2ED3A6] transition-all duration-500"
             style={{ width: `${clamped}%` }}
           />
         </div>

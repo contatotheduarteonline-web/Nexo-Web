@@ -125,7 +125,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-[#263447]">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#2BBF8A]/10 text-[#2BBF8A] dark:bg-[#2BBF8A]/20">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#22C55E]/10 text-[#22C55E] dark:bg-[#22C55E]/20">
               <Camera className="h-5 w-5" />
             </div>
             <div>
@@ -150,7 +150,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
         {/* Current / New Avatar Preview */}
         <div className="flex flex-col items-center justify-center gap-3 text-center">
           <div className="relative group">
-            <div className="relative flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-full border-4 border-[#2BBF8A] bg-gradient-to-tr from-[#2BBF8A] to-[#52E3D6] text-3xl sm:text-4xl font-black text-[#0A0D12] shadow-xl overflow-hidden">
+            <div className="relative flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-full border-4 border-[#22C55E] bg-gradient-to-tr from-[#22C55E] to-[#52E3D6] text-3xl sm:text-4xl font-black text-[#0A0D12] shadow-xl overflow-hidden">
               {previewUrl ? (
                 <img
                   src={previewUrl}
@@ -198,7 +198,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
           onClick={() => fileInputRef.current?.click()}
           className={`flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-dashed cursor-pointer transition-all ${
             isDragging
-              ? "border-[#2BBF8A] bg-[#2BBF8A]/10"
+              ? "border-[#22C55E] bg-[#22C55E]/10"
               : "border-slate-200 dark:border-[#263447] bg-slate-50/70 dark:bg-[#151D2A]/50 hover:bg-slate-100 dark:hover:bg-[#182130]"
           }`}
         >
@@ -209,7 +209,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
             onChange={handleFileChange}
             className="hidden"
           />
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#2BBF8A]/10 text-[#2BBF8A] mb-2">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#22C55E]/10 text-[#22C55E] mb-2">
             <Upload className="h-5 w-5" />
           </div>
           <p className="text-xs font-bold text-white dark:text-white">
@@ -233,7 +233,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
                 value={customUrlInput}
                 onChange={(e) => setCustomUrlInput(e.target.value)}
                 placeholder="https://exemplo.com/minha-foto.jpg"
-                className="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-[#263447] bg-slate-50 dark:bg-[#151D2A] text-white dark:text-white placeholder:text-white focus:outline-hidden focus:ring-1 focus:ring-[#7DA2FF]"
+                className="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-[#263447] bg-slate-50 dark:bg-[#151D2A] text-white dark:text-white placeholder:text-white focus:outline-hidden focus:ring-1 focus:ring-[#4AE3B8]"
               />
             </div>
             <button
@@ -274,7 +274,7 @@ export const ProfilePictureModal: React.FC<ProfilePictureModalProps> = ({
               type="button"
               disabled={isSaving}
               onClick={handleSave}
-              className="flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-black text-white bg-gradient-to-r from-[#527DFF] to-[#416CEB] hover:opacity-95 disabled:opacity-50 transition shadow-sm"
+              className="flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-black text-white bg-gradient-to-r from-[#2ED3A6] to-[#17B287] hover:opacity-95 disabled:opacity-50 transition shadow-sm"
             >
               {isSaving ? (
                 <span className="flex items-center gap-1.5">

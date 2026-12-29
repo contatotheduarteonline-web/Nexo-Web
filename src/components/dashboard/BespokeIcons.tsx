@@ -163,7 +163,7 @@ export const IconClipboard3D: React.FC<{ className?: string; size?: number }> = 
     <line x1="20" y1="39" x2="30" y2="39" stroke="#C4CEDB" strokeWidth="1.5" strokeLinecap="round" />
 
     {/* Checkmark verde de questão respondida */}
-    <circle cx="21" cy="44" r="2.5" fill="#2BBF8A" />
+    <circle cx="21" cy="44" r="2.5" fill="#22C55E" />
     <path d="M19.8 44 L20.7 44.9 L22.3 43.3" stroke="#FFFFFF" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" />
 
     {/* Clipe metálico de fixação */}
@@ -604,7 +604,7 @@ export const IconReviewPreciousRing: React.FC<{
             <stop offset="100%" stopColor="#78350F" />
           </linearGradient>
           <radialGradient id="ringCoreGlow" cx="40%" cy="40%" r="60%">
-            <stop offset="0%" stopColor="#2BBF8A" />
+            <stop offset="0%" stopColor="#22C55E" />
             <stop offset="60%" stopColor="#059669" />
             <stop offset="100%" stopColor="#064E3B" />
           </radialGradient>
@@ -627,10 +627,10 @@ export const IconReviewPreciousRing: React.FC<{
         />
 
         {/* LEDs embutidos nos 4 quadrantes */}
-        <circle cx="32" cy="8" r="1.8" fill="#2BBF8A" stroke="#FFFFFF" strokeWidth="0.6" className="animate-pulse" />
-        <circle cx="56" cy="32" r="1.8" fill="#2BBF8A" stroke="#FFFFFF" strokeWidth="0.6" />
-        <circle cx="32" cy="56" r="1.8" fill="#2BBF8A" stroke="#FFFFFF" strokeWidth="0.6" />
-        <circle cx="8" cy="32" r="1.8" fill="#2BBF8A" stroke="#FFFFFF" strokeWidth="0.6" />
+        <circle cx="32" cy="8" r="1.8" fill="#22C55E" stroke="#FFFFFF" strokeWidth="0.6" className="animate-pulse" />
+        <circle cx="56" cy="32" r="1.8" fill="#22C55E" stroke="#FFFFFF" strokeWidth="0.6" />
+        <circle cx="32" cy="56" r="1.8" fill="#22C55E" stroke="#FFFFFF" strokeWidth="0.6" />
+        <circle cx="8" cy="32" r="1.8" fill="#22C55E" stroke="#FFFFFF" strokeWidth="0.6" />
 
         {/* Núcleo esmeralda vítreo */}
         <circle cx="32" cy="32" r="15" fill="url(#ringCoreGlow)" />

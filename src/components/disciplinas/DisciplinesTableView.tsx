@@ -116,7 +116,7 @@ export const DisciplinesTableView: React.FC<DisciplinesTableViewProps> = ({
                     key={row.discipline.id}
                     onClick={() => setSelectedDisciplineId(isSelected ? null : row.discipline.id)}
                     className={`cursor-pointer transition hover:bg-[#F4B544]/50 dark:hover:bg-[#172235] ${
-                      isSelected ? "bg-[#F4B544]/80 dark:bg-[#527DFF]/15" : ""
+                      isSelected ? "bg-[#F4B544]/80 dark:bg-[#2ED3A6]/15" : ""
                     }`}
                   >
                     <td className="px-4 py-3">
@@ -146,7 +146,7 @@ export const DisciplinesTableView: React.FC<DisciplinesTableViewProps> = ({
                       {row.hoursFormatted}
                     </td>
 
-                    <td className="px-3 py-3 text-center font-semibold text-[#2BBF8A] dark:text-[#2BBF8A]">
+                    <td className="px-3 py-3 text-center font-semibold text-[#22C55E] dark:text-[#22C55E]">
                       {row.questionsCorrect}
                     </td>
 
@@ -162,7 +162,7 @@ export const DisciplinesTableView: React.FC<DisciplinesTableViewProps> = ({
                       <span
                         className={`rounded px-1.5 py-0.5 text-[11px] font-bold ${
                           row.accuracyRate >= 80
-                            ? "bg-[#15382F] text-[#2BBF8A] dark:bg-[#2BBF8A]/40 dark:text-[#2BBF8A]"
+                            ? "bg-[#10331F] text-[#22C55E] dark:bg-[#22C55E]/40 dark:text-[#22C55E]"
                             : row.accuracyRate >= 65
                             ? "bg-[#342B1C] text-[#F4B544] dark:bg-[#F4B544]/40 dark:text-[#F4B544]"
                             : "bg-[#3B2029] text-[#F16D75] dark:bg-[#F16D75]/40 dark:text-[#F16D75]"
@@ -195,7 +195,7 @@ export const DisciplinesTableView: React.FC<DisciplinesTableViewProps> = ({
                         <button
                           onClick={() => launchStudySessionForTopic(row.discipline.id, undefined, "Teoria")}
                           title="Estudar agora"
-                          className="flex items-center gap-1 rounded-md bg-[#527DFF] hover:bg-[#416CEB] p-1.5 text-white shadow-xs"
+                          className="flex items-center gap-1 rounded-md bg-[#2ED3A6] hover:bg-[#17B287] p-1.5 text-white shadow-xs"
                         >
                           <Play className="h-3 w-3 fill-white" />
                         </button>
@@ -233,7 +233,7 @@ export const DisciplinesTableView: React.FC<DisciplinesTableViewProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => onOpenNewTopicModal(selectedStats.discipline.id)}
-                className="flex items-center gap-1 rounded-lg bg-[#527DFF] px-3 py-1 text-xs font-bold text-white shadow-xs hover:bg-[#416CEB]"
+                className="flex items-center gap-1 rounded-lg bg-[#2ED3A6] px-3 py-1 text-xs font-bold text-white shadow-xs hover:bg-[#17B287]"
               >
                 <Plus className="h-3 w-3" /> Novo Assunto
               </button>
@@ -261,7 +261,7 @@ export const DisciplinesTableView: React.FC<DisciplinesTableViewProps> = ({
                   <span
                     className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${
                       t.isStudied
-                        ? "bg-[#342B1C] text-[#F4B544] border border-[#F4B544]/30 dark:bg-[#527DFF]/15 dark:text-[#F4B544]"
+                        ? "bg-[#342B1C] text-[#F4B544] border border-[#F4B544]/30 dark:bg-[#2ED3A6]/15 dark:text-[#F4B544]"
                         : "bg-slate-200 text-white dark:bg-[#172235] dark:text-white"
                     }`}
                   >

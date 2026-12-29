@@ -115,12 +115,12 @@ export const LoginView: React.FC = () => {
   };
 
   return (
-    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#0d0f12] p-4 text-white antialiased selection:bg-[#527DFF]/30 selection:text-[#F4B544] sm:p-8">
+    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#0d0f12] p-4 text-white antialiased selection:bg-[#2ED3A6]/30 selection:text-[#F4B544] sm:p-8">
       {/* Layer 0: Ambient glows + outline study icons watermark */}
       <div className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden">
-        <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#527DFF]/[0.04] blur-3xl" />
+        <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#2ED3A6]/[0.04] blur-3xl" />
         <div className="absolute -bottom-28 -right-24 h-96 w-96 rounded-full bg-[#F4B544]/[0.03] blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 h-[480px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#527DFF]/[0.02] blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 h-[480px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2ED3A6]/[0.02] blur-3xl" />
 
         <BookOpen className="absolute top-14 left-[12%] h-11 w-11 rotate-6 stroke-[1.25] text-white/[0.07]" />
         <Calendar className="absolute top-36 right-[10%] h-9 w-9 -rotate-6 stroke-[1.25] text-white/[0.06]" />
@@ -190,12 +190,12 @@ export const LoginView: React.FC = () => {
                   setCopiedDomain(true);
                   setTimeout(() => setCopiedDomain(false), 2500);
                 }}
-                className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md bg-[#527DFF]/20 px-2.5 py-1 text-[11px] font-semibold text-[#F4B544] transition-colors hover:bg-[#527DFF]/30"
+                className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md bg-[#2ED3A6]/20 px-2.5 py-1 text-[11px] font-semibold text-[#F4B544] transition-colors hover:bg-[#2ED3A6]/30"
               >
                 {copiedDomain ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[#2BBF8A]" />
-                    <span className="text-[#2BBF8A]">Copiado!</span>
+                    <Check className="h-3.5 w-3.5 text-[#22C55E]" />
+                    <span className="text-[#22C55E]">Copiado!</span>
                   </>
                 ) : (
                   <>
@@ -233,7 +233,7 @@ export const LoginView: React.FC = () => {
 
         {/* Error Notification */}
         {error && (
-          <div className="mb-6 flex items-start gap-3 rounded-xl border border-[#F4B544]/25 bg-[#527DFF]/10 p-3.5 text-xs text-[#F4B544]">
+          <div className="mb-6 flex items-start gap-3 rounded-xl border border-[#F4B544]/25 bg-[#2ED3A6]/10 p-3.5 text-xs text-[#F4B544]">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F4B544]" />
             <div className="flex-1 space-y-1.5">
               <p className="font-medium text-[#F4B544]">{error}</p>
@@ -242,7 +242,7 @@ export const LoginView: React.FC = () => {
                   type="button"
                   onClick={handleGoogleLogin}
                   disabled={isLoading || isGoogleLoading}
-                  className="mt-1 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#527DFF] px-3 py-1.5 text-xs font-semibold text-[#0d0f12] transition-colors hover:bg-[#FBBF24]"
+                  className="mt-1 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#2ED3A6] px-3 py-1.5 text-xs font-semibold text-[#0d0f12] transition-colors hover:bg-[#FBBF24]"
                 >
                   <span>Entrar com Conta Google</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -270,7 +270,7 @@ export const LoginView: React.FC = () => {
                   if (error) setError("");
                 }}
                 placeholder="voce@exemplo.com"
-                className="h-[50px] w-full rounded-xl border border-[#2a2e35] bg-[#111B2D] pl-10 pr-4 text-sm text-white transition-colors placeholder:text-[#718096]/50 focus:border-[#7DA2FF] focus:outline-none focus:ring-1 focus:ring-[#7DA2FF]/30"
+                className="h-[50px] w-full rounded-xl border border-[#2a2e35] bg-[#111B2D] pl-10 pr-4 text-sm text-white transition-colors placeholder:text-[#718096]/50 focus:border-[#4AE3B8] focus:outline-none focus:ring-1 focus:ring-[#4AE3B8]/30"
               />
               <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096]/60" />
             </div>
@@ -301,7 +301,7 @@ export const LoginView: React.FC = () => {
                   if (error) setError("");
                 }}
                 placeholder="Mínimo de 8 caracteres"
-                className="h-[50px] w-full rounded-xl border border-[#2a2e35] bg-[#111B2D] pl-10 pr-11 text-sm text-white transition-colors placeholder:text-[#718096]/50 focus:border-[#7DA2FF] focus:outline-none focus:ring-1 focus:ring-[#7DA2FF]/30"
+                className="h-[50px] w-full rounded-xl border border-[#2a2e35] bg-[#111B2D] pl-10 pr-11 text-sm text-white transition-colors placeholder:text-[#718096]/50 focus:border-[#4AE3B8] focus:outline-none focus:ring-1 focus:ring-[#4AE3B8]/30"
               />
               <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096]/60" />
               <button
@@ -322,7 +322,7 @@ export const LoginView: React.FC = () => {
               type="checkbox"
               checked={rememberEmail}
               onChange={(e) => setRememberEmail(e.target.checked)}
-              className="h-4 w-4 cursor-pointer rounded border-[#2a2e35] bg-[#111B2D] accent-[#527DFF]"
+              className="h-4 w-4 cursor-pointer rounded border-[#2a2e35] bg-[#111B2D] accent-[#2ED3A6]"
             />
             Lembrar meu e-mail
           </label>
@@ -332,7 +332,7 @@ export const LoginView: React.FC = () => {
             <button
               type="submit"
               disabled={isLoading || isGoogleLoading}
-              className="flex h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#527DFF] text-sm font-bold text-[#0d0f12] transition-all duration-150 hover:bg-[#FBBF24] active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50"
+              className="flex h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#2ED3A6] text-sm font-bold text-[#0d0f12] transition-all duration-150 hover:bg-[#FBBF24] active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50"
             >
               <span>{isLoading ? "Validando credenciais..." : "Entrar"}</span>
               {!isLoading && <ArrowRight className="h-4 w-4" />}

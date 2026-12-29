@@ -50,7 +50,7 @@ function getCategoryPalette(category: string = "progresso") {
         rimInner: "#047857",
         faceFrom: "#062217",
         faceTo: "#02100A",
-        accent: "#2BBF8A",
+        accent: "#22C55E",
         accentLight: "#A7F3D0",
         glow: "rgba(5, 150, 105, 0.25)",
       };
@@ -913,7 +913,7 @@ export const AchievementMedal: React.FC<AchievementMedalProps> = ({
       {/* Checkmark Status Badge in Corner for Unlocked Medals */}
       {isUnlocked && showCheckBadge && (
         <div
-          className="absolute rounded-full flex items-center justify-center font-bold text-white shadow-xs bg-[#2BBF8A] ring-2 ring-white dark:ring-[#0B1120]"
+          className="absolute rounded-full flex items-center justify-center font-bold text-white shadow-xs bg-[#22C55E] ring-2 ring-white dark:ring-[#0B1120]"
           style={{
             bottom: checkOffset,
             right: checkOffset,

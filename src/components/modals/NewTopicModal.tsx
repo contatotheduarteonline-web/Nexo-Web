@@ -143,7 +143,7 @@ export const NewTopicModal: React.FC<NewTopicModalProps> = ({
                     placeholder={`Subtópico ${idx + 1} (Ex: Mandado de Segurança, Habeas Corpus...)`}
                     value={sub}
                     onChange={(e) => handleSubtopicChange(idx, e.target.value)}
-                    className="flex-1 rounded-lg border border-slate-200 p-2 focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF] focus:outline-hidden dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
+                    className="flex-1 rounded-lg border border-slate-200 p-2 focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] focus:outline-hidden dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
                   />
                   {subtopics.length > 1 && (
                     <button
@@ -168,7 +168,7 @@ export const NewTopicModal: React.FC<NewTopicModalProps> = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Ex: Atenção ao Art. 5º, XI (Inviolabilidade do domicílio à noite apenas com flagrante ou desastre)."
-              className="mt-1 w-full rounded-lg border border-slate-200 p-2 focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF] focus:outline-hidden dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
+              className="mt-1 w-full rounded-lg border border-slate-200 p-2 focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] focus:outline-hidden dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
             />
           </div>
 

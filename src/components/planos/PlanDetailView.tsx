@@ -133,7 +133,7 @@ export const PlanDetailView: React.FC<PlanDetailViewProps> = ({
         </button>
 
         {isArchived && (
-          <span className="rounded-xl bg-[#527DFF]/10 px-3 py-1.5 text-xs font-bold text-[#F4B544] dark:text-[#F4B544]">
+          <span className="rounded-xl bg-[#2ED3A6]/10 px-3 py-1.5 text-xs font-bold text-[#F4B544] dark:text-[#F4B544]">
             Plano Arquivado
           </span>
         )}
@@ -265,7 +265,7 @@ export const PlanDetailView: React.FC<PlanDetailViewProps> = ({
         <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-[#1D2B40]">
           <div className="flex items-center justify-between text-white dark:text-white">
             <span className="text-xs font-bold uppercase tracking-wider">Horas Estudadas</span>
-            <div className="rounded-xl bg-[#527DFF]/10 p-2 text-[#F4B544]">
+            <div className="rounded-xl bg-[#2ED3A6]/10 p-2 text-[#F4B544]">
               <Clock className="h-4 w-4" />
             </div>
           </div>
@@ -301,7 +301,7 @@ export const PlanDetailView: React.FC<PlanDetailViewProps> = ({
         <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-[#1D2B40]">
           <div className="flex items-center justify-between text-white dark:text-white">
             <span className="text-xs font-bold uppercase tracking-wider">Desempenho Médio</span>
-            <div className="rounded-xl bg-[#2BBF8A]/10 p-2 text-[#2BBF8A]">
+            <div className="rounded-xl bg-[#22C55E]/10 p-2 text-[#22C55E]">
               <TrendingUp className="h-4 w-4" />
             </div>
           </div>
@@ -319,7 +319,7 @@ export const PlanDetailView: React.FC<PlanDetailViewProps> = ({
         <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-[#1D2B40]">
           <div className="flex items-center justify-between text-white dark:text-white">
             <span className="text-xs font-bold uppercase tracking-wider">Progresso Geral</span>
-            <div className="rounded-xl bg-[#527DFF]/10 p-2 text-[#F4B544]">
+            <div className="rounded-xl bg-[#2ED3A6]/10 p-2 text-[#F4B544]">
               <CheckCircle2 className="h-4 w-4" />
             </div>
           </div>
@@ -364,7 +364,7 @@ export const PlanDetailView: React.FC<PlanDetailViewProps> = ({
         {/* Empty state or Grid */}
         {disciplines.length === 0 ? (
           <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-200 bg-white p-12 text-center dark:border-zinc-800 dark:bg-[#1D2B40]">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#527DFF]/10 text-[#F4B544]">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2ED3A6]/10 text-[#F4B544]">
               <BookOpen className="h-6 w-6" />
             </div>
             <h3 className="mt-3 text-sm font-bold text-white dark:text-white">

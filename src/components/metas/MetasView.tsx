@@ -137,7 +137,7 @@ export const MetasView: React.FC = () => {
 
         <div className="flex items-center gap-3">
           {isSavedToast && (
-            <div className="flex items-center gap-1.5 rounded-xl bg-[#15382F] px-3.5 py-2 text-xs font-bold text-[#2BBF8A] dark:bg-[#2BBF8A]/50 dark:text-[#2BBF8A] animate-in fade-in">
+            <div className="flex items-center gap-1.5 rounded-xl bg-[#10331F] px-3.5 py-2 text-xs font-bold text-[#22C55E] dark:bg-[#22C55E]/50 dark:text-[#22C55E] animate-in fade-in">
               <Check className="h-4 w-4" />
               Metas salvas com sucesso!
             </div>
@@ -153,7 +153,7 @@ export const MetasView: React.FC = () => {
             <span className="text-[11px] font-bold uppercase tracking-wider text-white dark:text-white">
               Meta Diária (Hoje)
             </span>
-            <div className="rounded-xl bg-[#15382F] p-2 text-[#2BBF8A] dark:bg-[#2BBF8A]/40 dark:text-[#2BBF8A]">
+            <div className="rounded-xl bg-[#10331F] p-2 text-[#22C55E] dark:bg-[#22C55E]/40 dark:text-[#22C55E]">
               <Clock className="h-5 w-5" />
             </div>
           </div>
@@ -167,7 +167,7 @@ export const MetasView: React.FC = () => {
           </div>
           <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-[#172235]">
             <div
-              className="h-full rounded-full bg-[#2BBF8A] transition-all duration-500"
+              className="h-full rounded-full bg-[#22C55E] transition-all duration-500"
               style={{ width: `${dailyHoursPercent}%` }}
             />
           </div>
@@ -255,7 +255,7 @@ export const MetasView: React.FC = () => {
           <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-[#172235]">
             <div
               className={`h-full rounded-full transition-all duration-500 ${
-                metrics.overallAccuracyRate >= targetAccuracy ? "bg-[#2BBF8A]" : "bg-[#527DFF]"
+                metrics.overallAccuracyRate >= targetAccuracy ? "bg-[#22C55E]" : "bg-[#2ED3A6]"
               }`}
               style={{ width: `${Math.min(100, metrics.overallAccuracyRate)}%` }}
             />
@@ -290,7 +290,7 @@ export const MetasView: React.FC = () => {
                   step="0.5"
                   value={dailyGoalHours}
                   onChange={(e) => setDailyGoalHours(parseFloat(e.target.value) || 0)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-white focus:border-[#7DA2FF] focus:outline-none dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-white focus:border-[#4AE3B8] focus:outline-none dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
                 />
                 <span className="text-xs font-bold text-white dark:text-white">horas/dia</span>
               </div>
@@ -312,7 +312,7 @@ export const MetasView: React.FC = () => {
                   step="10"
                   value={weeklyGoalQuestions}
                   onChange={(e) => setWeeklyGoalQuestions(parseInt(e.target.value, 10) || 0)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-white focus:border-[#7DA2FF] focus:outline-none dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-white focus:border-[#4AE3B8] focus:outline-none dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
                 />
                 <span className="text-xs font-bold text-white dark:text-white">questões</span>
               </div>
@@ -334,7 +334,7 @@ export const MetasView: React.FC = () => {
                   step="1"
                   value={targetAccuracy}
                   onChange={(e) => setTargetAccuracy(parseInt(e.target.value, 10) || 80)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-white focus:border-[#7DA2FF] focus:outline-none dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-white focus:border-[#4AE3B8] focus:outline-none dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
                 />
                 <span className="text-xs font-bold text-white dark:text-white">% de acertos</span>
               </div>
@@ -389,7 +389,7 @@ export const MetasView: React.FC = () => {
                       onChange={(e) =>
                         handleDayAvailabilityChange(dayKey, parseFloat(e.target.value) || 0)
                       }
-                      className="mt-2 w-16 text-center rounded-lg border border-slate-200 bg-white py-1.5 text-xs font-black text-[#0B1120] focus:border-[#7DA2FF] focus:outline-none dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
+                      className="mt-2 w-16 text-center rounded-lg border border-slate-200 bg-white py-1.5 text-xs font-black text-[#0B1120] focus:border-[#4AE3B8] focus:outline-none dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
                     />
                     <span className="mt-1 text-[10px] text-white">horas</span>
                   </div>
@@ -402,7 +402,7 @@ export const MetasView: React.FC = () => {
           <div className="mt-8 flex items-center justify-end gap-3 border-t border-slate-100 pt-5 dark:border-[#263447]">
             <button
               type="submit"
-              className="flex items-center gap-2 rounded-xl bg-[#527DFF] hover:bg-[#416CEB] px-6 py-2.5 text-xs font-bold text-white shadow-xs transition active:scale-98"
+              className="flex items-center gap-2 rounded-xl bg-[#2ED3A6] hover:bg-[#17B287] px-6 py-2.5 text-xs font-bold text-white shadow-xs transition active:scale-98"
             >
               <Save className="h-4 w-4" />
               <span>Salvar Metas</span>

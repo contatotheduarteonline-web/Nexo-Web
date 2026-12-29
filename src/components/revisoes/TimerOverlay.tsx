@@ -70,7 +70,7 @@ export const TimerOverlay: React.FC<TimerOverlayProps> = ({
   const topicName = activeEdital?.topics.find((topic) => topic.id === timer.topicId)?.name;
 
   const status = !timer.isRunning && sec === 0 ? "Pronto para começar" : timer.isRunning ? "Em andamento" : "Pausado";
-  const statusColor = !timer.isRunning && sec > 0 ? "#F4B544" : "#2BBF8A";
+  const statusColor = !timer.isRunning && sec > 0 ? "#F4B544" : "#22C55E";
 
   const handleStop = () => {
     const elapsed = timer.elapsedSeconds;
@@ -87,7 +87,7 @@ export const TimerOverlay: React.FC<TimerOverlayProps> = ({
   if (minimized) {
     return (
       <div className="fixed bottom-4 right-4 z-[70] flex items-center gap-3 rounded-full border border-[#263447] bg-[#111B2D]/95 px-4 py-2.5 shadow-2xl">
-        <span className="h-2 w-2 animate-pulse rounded-full bg-[#2BBF8A]" />
+        <span className="h-2 w-2 animate-pulse rounded-full bg-[#22C55E]" />
         <span className="min-w-[4.5rem] text-center text-sm font-bold tabular-nums text-[#F2F5FA]">{formatClock(sec)}</span>
         <button
           type="button"
@@ -101,7 +101,7 @@ export const TimerOverlay: React.FC<TimerOverlayProps> = ({
           type="button"
           onClick={handleStop}
           title="Salvar"
-          className="flex items-center gap-1.5 rounded-full bg-[#2BBF8A] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#0B1120] hover:brightness-110"
+          className="flex items-center gap-1.5 rounded-full bg-[#22C55E] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#0B1120] hover:brightness-110"
         >
           <ClipboardCheck className="h-3 w-3" />
           Salvar
@@ -162,7 +162,7 @@ export const TimerOverlay: React.FC<TimerOverlayProps> = ({
 
           <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
             <div
-              className="h-full rounded-full bg-[#2BBF8A] transition-all"
+              className="h-full rounded-full bg-[#22C55E] transition-all"
               style={{ width: `${targetSeconds > 0 ? progress : 0}%` }}
             />
           </div>
@@ -205,7 +205,7 @@ export const TimerOverlay: React.FC<TimerOverlayProps> = ({
               type="button"
               onClick={() => (timer.isRunning ? pauseTimer() : startTimer())}
               title={timer.isRunning ? "Pausar contagem" : "Iniciar contagem"}
-              className="flex h-20 w-20 items-center justify-center rounded-full bg-[#2BBF8A] text-[#0B1120] shadow-[0_12px_30px_-10px_rgba(43,191,138,0.7)] transition hover:brightness-110"
+              className="flex h-20 w-20 items-center justify-center rounded-full bg-[#22C55E] text-[#0B1120] shadow-[0_12px_30px_-10px_rgba(43,191,138,0.7)] transition hover:brightness-110"
             >
               {timer.isRunning ? (
                 <Pause className="h-7 w-7 fill-current" />

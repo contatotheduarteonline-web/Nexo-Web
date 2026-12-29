@@ -85,14 +85,14 @@ export const Step8Disciplines: React.FC<Step8DisciplinesProps> = ({
                   onClick={() => onToggleCatalogDiscipline(disc)}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
                     isSelected
-                      ? "bg-[#1A2A4A] border-[#527DFF]"
+                      ? "bg-[#0E3A31] border-[#2ED3A6]"
                       : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
                   }`}
                 >
                   <span
                     className={`w-4.5 h-4.5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
                       isSelected
-                        ? "bg-[#527DFF] border-[#527DFF] text-white"
+                        ? "bg-[#2ED3A6] border-[#2ED3A6] text-white"
                         : "border-[#39475C] bg-transparent"
                     }`}
                   >
@@ -128,14 +128,14 @@ export const Step8Disciplines: React.FC<Step8DisciplinesProps> = ({
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={catalogDisciplines.length > 0 ? "Adicionar outra disciplina manualmente..." : "Nome da disciplina (ex: Português, Direito Constitucional...)"}
-            className="flex-1 px-4 py-2.5 rounded-xl bg-[#111B2D] border border-[#2A3A52] text-white placeholder-[#718096] focus:outline-none focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF]/40 text-sm"
+            className="flex-1 px-4 py-2.5 rounded-xl bg-[#111B2D] border border-[#2A3A52] text-white placeholder-[#718096] focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8]/40 text-sm"
           />
           <button
             type="button"
             id="btn-add-discipline"
             onClick={handleAdd}
             disabled={!inputValue.trim()}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#527DFF] hover:bg-[#416CEB] disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2ED3A6] hover:bg-[#17B287] disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors cursor-pointer shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Adicionar</span>

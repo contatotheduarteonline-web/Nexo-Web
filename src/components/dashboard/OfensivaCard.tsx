@@ -185,7 +185,7 @@ export const OfensivaCard: React.FC<OfensivaCardProps> = ({ className = "" }) =>
                 id={`ofensiva-dia-${day.label.toLowerCase()}`}
                 className={`relative flex flex-col items-center justify-between rounded-xl py-3.5 px-2 sm:px-3 text-center transition-colors duration-200 ${
                   day.isStudied
-                    ? "border border-[#2BBF8A]/35 bg-[#2BBF8A]/15"
+                    ? "border border-[#22C55E]/35 bg-[#22C55E]/15"
                     : day.isToday
                     ? "border-2 border-[#F4B544] bg-[#111B2D]"
                     : day.isFuture
@@ -199,7 +199,7 @@ export const OfensivaCard: React.FC<OfensivaCardProps> = ({ className = "" }) =>
                     day.isToday
                       ? "text-[#F4B544]"
                       : day.isStudied
-                      ? "text-[#2BBF8A]"
+                      ? "text-[#22C55E]"
                       : "text-white"
                   }`}
                 >
@@ -210,7 +210,7 @@ export const OfensivaCard: React.FC<OfensivaCardProps> = ({ className = "" }) =>
                 <span
                   className={`num-condensed my-1.5 text-[18px] sm:text-[15px] font-bold ${
                     day.isStudied
-                      ? "text-[#2BBF8A]"
+                      ? "text-[#22C55E]"
                       : day.isToday
                       ? "text-white"
                       : day.isFuture
@@ -226,12 +226,12 @@ export const OfensivaCard: React.FC<OfensivaCardProps> = ({ className = "" }) =>
                   {day.isStudied ? (
                     <div
                       title="Estudado"
-                      className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#2BBF8A]/30 text-[#2BBF8A]"
+                      className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#22C55E]/30 text-[#22C55E]"
                     >
                       <Check className="h-4 w-4 stroke-[3]" />
                     </div>
                   ) : day.isToday ? (
-                    <span className="inline-flex items-center rounded-full border border-[#F4B544]/25 bg-[#527DFF]/10 px-2 py-0.5 text-[9.5px] font-bold text-[#F4B544]">
+                    <span className="inline-flex items-center rounded-full border border-[#F4B544]/25 bg-[#2ED3A6]/10 px-2 py-0.5 text-[9.5px] font-bold text-[#F4B544]">
                       Hoje
                     </span>
                   ) : day.isFuture ? (
