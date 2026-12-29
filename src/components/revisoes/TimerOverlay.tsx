@@ -112,7 +112,7 @@ export const TimerOverlay: React.FC<TimerOverlayProps> = ({
 
   // Tela cheia flutuante sobre o app.
   return (
-    <div className="nx-timer-overlay fixed inset-0 z-[70] overflow-y-auto bg-[#0B1120]/95 backdrop-blur-sm">
+    <div className="nx-timer-overlay fixed inset-0 z-[70] overflow-y-auto bg-[#0B1120]/[0.7] backdrop-blur-sm">
       <div className="flex justify-end gap-3 p-5">
         <button
           type="button"
