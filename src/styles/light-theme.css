@@ -219,3 +219,10 @@ html.light [class~="text-white"][class~="bg-black/80"],
 html.light [class~="text-white"][class~="bg-black/85"],
 html.light [class~="text-white"][class~="bg-black/40"],
 html.light [class~="text-white"][class~="bg-black/20"] { color: #ffffff; }
+
+/* Cronômetro em tela cheia: a superfície é sempre escura, então o texto e o
+   emblema continuam claros também no tema claro. */
+html.light .nx-timer-overlay [class~="text-white"],
+html.light .nx-timer-overlay [class~="hover:text-white"]:hover { color: #f2f5fa; }
+
+html.light .nx-timer-overlay img[alt="NEXO"] { filter: none; }

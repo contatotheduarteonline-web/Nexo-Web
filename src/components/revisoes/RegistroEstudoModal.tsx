@@ -658,6 +658,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
       open={timerOverlayOpen}
       onClose={() => setTimerOverlayOpen(false)}
       disciplineName={overlayDisciplineName}
+      onReset={() => setTimeText("00:00:00")}
       onStop={(elapsedSeconds) => {
         setTimeText(
           `${Math.floor(elapsedSeconds / 3600)}:${String(Math.floor((elapsedSeconds % 3600) / 60)).padStart(2, "0")}:${String(elapsedSeconds % 60).padStart(2, "0")}`
