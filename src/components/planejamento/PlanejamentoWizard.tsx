@@ -7,7 +7,8 @@ import {
   CycleStep,
   WeeklyScheduleBlock,
 } from "../../types";
-import { PASTEL_COLORS } from "./planShared";
+import { PASTEL_COLORS, formatDurationRef } from "./planShared";
+import { buildWeeklyPlan } from "../../lib/planScheduler";
 import {
   RotateCw,
   CalendarDays,
@@ -240,64 +241,42 @@ export const PlanejamentoWizard: React.FC<PlanejamentoWizardProps> = ({ onFinish
     return disciplines.filter((d) => priorityConfig[d.id]?.enabled !== false);
   }, [disciplines, priorityConfig]);
 
-  const calculatedScores = useMemo(() => {
-    return enabledDisciplines.map((disc) => {
-      const config = priorityConfig[disc.id] || {
-        importance: disc.weight === 3 ? 5 : disc.weight === 2 ? 3 : 2,
-        knowledgeLevel: 3,
-        enabled: true,
-      };
-      const score = config.importance * (6 - config.knowledgeLevel);
-      return {
-        discipline: disc,
-        importance: config.importance,
-        knowledgeLevel: config.knowledgeLevel,
-        score: Math.max(1, score),
-      };
-    });
-  }, [enabledDisciplines, priorityConfig]);
-
-  const totalScore = useMemo(
-    () => calculatedScores.reduce((acc, item) => acc + item.score, 0) || 1,
-    [calculatedScores]
+  // Grade calculada pelo motor único: cada dia é preenchido até o tempo configurado,
+  // cada bloco respeita o mínimo/máximo de sessão e a semana soma a carga definida.
+  const schedule = useMemo(
+    () =>
+      buildWeeklyPlan({
+        disciplines: enabledDisciplines.map((disc) => {
+          const config = priorityConfig[disc.id];
+          return {
+            id: disc.id,
+            importance: config?.importance ?? (disc.weight === 3 ? 5 : disc.weight === 2 ? 3 : 2),
+            knowledgeLevel: config?.knowledgeLevel ?? 3,
+          };
+        }),
+        dailyAvailability,
+        minSessionMinutes,
+        maxSessionMinutes,
+      }),
+    [enabledDisciplines, priorityConfig, dailyAvailability, minSessionMinutes, maxSessionMinutes]
   );
 
-  const calculatedDistribution = useMemo(() => {
-    const totalWeeklyMinutes = totalWeeklyHours * 60;
-    if (calculatedScores.length === 0 || totalWeeklyMinutes === 0) return [];
-
-    const minSessionLimit = Math.max(1, minSessionMinutes || 30);
-    const maxSessionLimit = Math.max(minSessionLimit, maxSessionMinutes || 90);
-    const canGiveMinimumToAll = totalWeeklyMinutes >= calculatedScores.length * minSessionLimit;
-
-    // Reserva o mínimo por disciplina quando a carga semanal permite e distribui
-    // todo o tempo restante proporcionalmente ao peso de cada matéria.
-    const remainingMinutes = canGiveMinimumToAll
-      ? totalWeeklyMinutes - calculatedScores.length * minSessionLimit
-      : totalWeeklyMinutes;
-    const allocationBase = calculatedScores.map((item) => {
-      const proportional = (item.score / totalScore) * remainingMinutes;
-      return {
-        ...item,
-        weightPercentage: Math.round((item.score / totalScore) * 100),
-        exactExtra: proportional,
-        extraMinutes: Math.floor(proportional),
-        totalMinutes: (canGiveMinimumToAll ? minSessionLimit : 0) + Math.floor(proportional),
-      };
-    });
-    let unassignedMinutes = totalWeeklyMinutes - allocationBase.reduce((sum, item) => sum + item.totalMinutes, 0);
-    allocationBase
-      .map((item, index) => ({ index, remainder: item.exactExtra - item.extraMinutes, score: item.score }))
-      .sort((a, b) => b.remainder - a.remainder || b.score - a.score)
-      .slice(0, Math.max(0, unassignedMinutes))
-      .forEach(({ index }) => { allocationBase[index].totalMinutes += 1; });
-
-    return allocationBase.map((item) => {
-      const blockCount = Math.max(1, Math.ceil(item.totalMinutes / maxSessionLimit));
-      const minutesPerBlock = Math.round(item.totalMinutes / blockCount);
-      return { ...item, blockCount, minutesPerBlock };
-    });
-  }, [calculatedScores, totalScore, totalWeeklyHours, minSessionMinutes, maxSessionMinutes]);
+  const calculatedDistribution = useMemo(
+    () =>
+      schedule.allocation.flatMap((item) => {
+        const discipline = disciplines.find((d) => d.id === item.disciplineId);
+        if (!discipline) return [];
+        return [
+          {
+            discipline,
+            weightPercentage: item.weightPercentage,
+            totalMinutes: item.totalMinutes,
+            blockMinutes: item.blockMinutes,
+          },
+        ];
+      }),
+    [schedule, disciplines]
+  );
 
   // Distribution badges sorted by percentage (highest first) for display
   const sortedDistribution = useMemo(
@@ -308,85 +287,35 @@ export const PlanejamentoWizard: React.FC<PlanejamentoWizardProps> = ({ onFinish
     [calculatedDistribution]
   );
 
-  // Generated automated cycle steps (interleaving subjects)
-  const generatedCycle = useMemo(() => {
-    if (calculatedDistribution.length === 0) return [];
+  // Ciclo intercalado gerado a partir dos mesmos blocos da grade semanal
+  const generatedCycle = useMemo<CycleStep[]>(
+    () =>
+      schedule.cycle.map((step) => ({
+        id: `step-auto-${step.order}-${Date.now()}`,
+        disciplineId: step.disciplineId,
+        targetMinutes: step.targetMinutes,
+        order: step.order,
+        importance: priorityConfig[step.disciplineId]?.importance,
+        knowledgeLevel: priorityConfig[step.disciplineId]?.knowledgeLevel,
+        weightPercentage: calculatedDistribution.find(
+          (item) => item.discipline.id === step.disciplineId
+        )?.weightPercentage,
+      })),
+    [schedule, priorityConfig, calculatedDistribution]
+  );
 
-    // Higher-weight disciplines come first in the cycle
-    const pools: Array<{ disciplineId: string; minutes: number; remaining: number }> =
-      [...calculatedDistribution]
-        .sort((a, b) => b.weightPercentage - a.weightPercentage)
-        .map((d) => ({
-        disciplineId: d.discipline.id,
-        minutes: d.minutesPerBlock,
-        remaining: d.blockCount,
-      }));
-
-    const result: CycleStep[] = [];
-    let order = 1;
-    let hasMore = true;
-
-    while (hasMore) {
-      hasMore = false;
-      for (const pool of pools) {
-        if (pool.remaining > 0) {
-          hasMore = true;
-          const cfg = priorityConfig[pool.disciplineId];
-          result.push({
-            id: `step-auto-${order}-${Date.now()}`,
-            disciplineId: pool.disciplineId,
-            targetMinutes: pool.minutes,
-            order,
-            importance: cfg?.importance || 3,
-            knowledgeLevel: cfg?.knowledgeLevel || 3,
-            weightPercentage: Math.round(
-              ((cfg?.importance || 3) * (6 - (cfg?.knowledgeLevel || 3)) / totalScore) * 100
-            ),
-          });
-          pool.remaining--;
-          order++;
-        }
-      }
-    }
-    return result;
-  }, [calculatedDistribution, priorityConfig, totalScore]);
-
-  // Generated weekly schedule blocks (distributing across days)
-  const generatedWeeklySchedule = useMemo(() => {
-    if (calculatedDistribution.length === 0 || generatedCycle.length === 0) return [];
-
-    const days = ["seg", "ter", "qua", "qui", "sex", "sab", "dom"] as const;
-    const minSessionLimit = minSessionMinutes || 30;
-    const blocks: WeeklyScheduleBlock[] = [];
-    let cycleIdx = 0;
-
-    days.forEach((day) => {
-      const dayHours = dailyAvailability[day] || 0;
-      let dayMinutesLeft = dayHours * 60;
-      let dayOrder = 1;
-
-      // A block is only placed if it still respects the minimum session time
-      while (dayMinutesLeft >= minSessionLimit && generatedCycle.length > 0) {
-        const step = generatedCycle[cycleIdx % generatedCycle.length];
-        const blockDuration = Math.min(step.targetMinutes, dayMinutesLeft);
-        if (blockDuration < minSessionLimit) break;
-
-        blocks.push({
-          id: `wb-auto-${day}-${dayOrder}-${Date.now()}`,
-          day,
-          disciplineId: step.disciplineId,
-          targetMinutes: blockDuration,
-          order: dayOrder,
-        });
-
-        dayMinutesLeft -= blockDuration;
-        cycleIdx++;
-        dayOrder++;
-      }
-    });
-
-    return blocks;
-  }, [generatedCycle, dailyAvailability, minSessionMinutes]);
+  // Blocos da semana: cada dia preenchido até o tempo configurado
+  const generatedWeeklySchedule = useMemo<WeeklyScheduleBlock[]>(
+    () =>
+      schedule.weeklySchedule.map((block) => ({
+        id: `wb-auto-${block.day}-${block.order}-${Date.now()}`,
+        day: block.day,
+        disciplineId: block.disciplineId,
+        targetMinutes: block.targetMinutes,
+        order: block.order,
+      })),
+    [schedule]
+  );
 
   const handleSaveAndApply = () => {
     if (!activePlan) return;
@@ -923,6 +852,64 @@ export const PlanejamentoWizard: React.FC<PlanejamentoWizardProps> = ({ onFinish
               </select>
             </div>
           </div>
+
+          {/* Prévia da semana que será gravada no planejamento */}
+          {generatedWeeklySchedule.length > 0 && (
+            <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-[#263447] dark:bg-[#172235]">
+              <div className="flex items-center justify-between">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#93A2B7]">
+                  Prévia da semana
+                </p>
+                <span className="num-condensed text-xs font-bold text-[#F4B544]">
+                  {formatDurationRef(schedule.scheduledMinutes)} · {generatedWeeklySchedule.length} blocos
+                </span>
+              </div>
+
+              <div className="mt-3 grid gap-1.5 sm:grid-cols-2">
+                {DAY_ROWS.map((day) => {
+                  const dayBlocks = generatedWeeklySchedule.filter((b) => b.day === day.key);
+                  return (
+                    <div
+                      key={day.key}
+                      className="flex items-center justify-between gap-2 rounded-lg bg-white px-2.5 py-1.5 dark:bg-[#111B2D]"
+                    >
+                      <span className="text-[10px] font-bold uppercase tracking-wide text-[#93A2B7]">
+                        {day.label}
+                      </span>
+                      <span className="num-condensed text-[11px] font-semibold text-[#0B1120] dark:text-white">
+                        {dayBlocks.length === 0
+                          ? "—"
+                          : dayBlocks.map((b) => formatDurationRef(b.targetMinutes)).join(" + ")}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-3 space-y-1">
+                {sortedDistribution.map((item, idx) => (
+                  <div key={item.discipline.id} className="flex items-center justify-between gap-2">
+                    <span className="flex min-w-0 items-center gap-2 text-[11px] font-semibold text-[#0B1120] dark:text-white">
+                      <span
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: PASTEL_COLORS[idx % PASTEL_COLORS.length] }}
+                      />
+                      <span className="truncate">{item.discipline.name}</span>
+                    </span>
+                    <span className="num-condensed shrink-0 text-[11px] font-bold text-[#718096] dark:text-[#C4CEDB]">
+                      {formatDurationRef(item.totalMinutes)} · {item.blockMinutes.length}{" "}
+                      {item.blockMinutes.length === 1 ? "bloco" : "blocos"}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-3 text-[10px] text-[#93A2B7]">
+                Cada dia é preenchido até o tempo configurado e cada bloco respeita o mínimo e o
+                máximo de sessão.
+              </p>
+            </div>
+          )}
 
           <div className="mt-6 flex items-center justify-between">
             <button type="button" onClick={() => setCurrentStep(3)} className={btnSecondary}>
