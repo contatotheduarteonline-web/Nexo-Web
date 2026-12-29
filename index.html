@@ -1,7 +1,26 @@
 <!doctype html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Aplica o tema salvo (claro/escuro/sistema) antes da primeira pintura,
+      // evitando que a tela pisque no tema errado ao carregar.
+      (function () {
+        try {
+          var stored = localStorage.getItem('nexo-theme') || 'dark';
+          var isDark =
+            stored === 'dark' ||
+            (stored === 'system' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.classList.toggle('light', !isDark);
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NEXO</title>
     <meta name="description" content="Planeje seus estudos, organize seu conteúdo e acompanhe sua evolução em um só lugar. Plataforma completa para concursos públicos, vestibulares, OAB, certificações e rotinas acadêmicas." />
@@ -43,7 +62,7 @@
       });
     </script>
   </head>
-  <body class="bg-[#0F172A] text-[#F1F5F9] antialiased">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

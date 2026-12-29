@@ -54,7 +54,7 @@ export const Logo: React.FC<LogoProps> = ({
     <img
       src={iconWhite ? LOGO_WHITE_SRC : LOGO_SRC}
       alt="NEXO"
-      className={`${sizeClass} shrink-0 object-contain`}
+      className={`${sizeClass} shrink-0 object-contain brightness-0 dark:brightness-100`}
       draggable={false}
     />
   );

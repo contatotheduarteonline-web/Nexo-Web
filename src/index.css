@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/light-theme.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -135,6 +136,92 @@
     --brand-amber-light: #FEF3C7;
   }
 
+  /* ======================================================================
+     TEMA CLARO — mesma paleta semântica, valores claros.
+     Aplicado quando <html class="light"> (ver ThemeContext).
+     O tema escuro continua sendo o padrão em :root acima.
+     ====================================================================== */
+  html.light {
+    color-scheme: light;
+
+    /* A. Fundos e superfícies */
+    --background: #F5F7FB;
+    --background-deep: #EEF2F8;
+    --surface: #FFFFFF;
+    --surface-elevated: #FFFFFF;
+    --surface-input: #F7F9FC;
+    --surface-input-hover: #F1F4F9;
+    --surface-hover: #F1F4F9;
+    --surface-selected: #EAF0FF;
+    --surface-deep: #F1F4F9;
+
+    /* B. Textos */
+    --text-primary: #101828;
+    --text-heading: #344054;
+    --text-secondary: #475467;
+    --text-muted: #667085;
+    --text-disabled: #98A2B3;
+    --text-on-brand: #FFFFFF;
+    --link: #3558C8;
+
+    /* C. Marca e ações */
+    --primary: #527DFF;
+    --primary-hover: #416CEB;
+    --primary-pressed: #3358C8;
+    --primary-foreground: #FFFFFF;
+    --primary-soft: #EAF0FF;
+    --primary-border: #B8C8F5;
+    --focus: #416CEB;
+    --focus-ring: rgba(65, 108, 235, 0.45);
+
+    /* Âmbar da identidade — escurecido para manter contraste no claro */
+    --brand-amber: #B45309;
+    --brand-amber-soft: #FEF3C7;
+    --brand-amber-border: #F5D9A8;
+    --brand-amber-dark: #92400E;
+
+    /* D. Bordas e divisórias */
+    --border: #E4E7EC;
+    --border-strong: #D0D5DD;
+    --border-input: #D9DEE7;
+    --divider: #EAECF0;
+
+    /* E. Estados semânticos */
+    --success: #0E9F6E;
+    --success-soft: #DCF7EC;
+    --success-border: #A7E3C8;
+    --warning: #B45309;
+    --warning-soft: #FEF3C7;
+    --warning-border: #F5D9A8;
+    --danger: #D92D20;
+    --error: #D92D20;
+    --danger-soft: #FDECEE;
+    --danger-border: #F6C6CA;
+    --info: #2563EB;
+    --info-soft: #E8F2FE;
+    --info-border: #B9D4F2;
+    --neutral-state: #667085;
+    --neutral-soft: #F2F4F7;
+    --neutral-border: #D0D5DD;
+
+    /* F. Dados e métricas */
+    --data-acertos: #0E9F6E;
+    --data-erros: #D92D20;
+    --data-desempenho: #3558C8;
+    --data-metas: #B45309;
+    --data-info: #2563EB;
+    --chart-1: #7C3AED;
+    --chart-2: #0891B2;
+    --chart-3: #DB2777;
+    --chart-4: #EA580C;
+
+    /* Compatibilidade com nomes legados */
+    --secondary: #EEF2F8;
+    --surface-secondary: #FFFFFF;
+    --accent-blue: #2563EB;
+    --brand-amber-light: #FEF3C7;
+  }
+
   body {
     background-color: var(--background);
     color: var(--text-primary);
@@ -221,9 +308,13 @@
     accent-color: var(--primary);
   }
 
-  /* Popup nativo do <select> segue o tema escuro da plataforma */
+  /* Popup nativo do <select> segue o tema aplicado */
   select {
     color-scheme: dark;
+  }
+
+  html.light select {
+    color-scheme: light;
   }
 
   select option,

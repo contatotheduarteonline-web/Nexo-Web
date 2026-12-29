@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Logo } from "../brand/Logo";
 import { NotificationsPanel } from "./NotificationsPanel";
+import { ThemeToggle } from "../common/ThemeToggle";
 
 interface HeaderProps {
   onOpenAiModal?: () => void;
@@ -80,6 +81,9 @@ export const Header: React.FC<HeaderProps> = () => {
 
       {/* Lado Direito: Seletor de Tema, Notificações e Perfil do Usuário */}
       <div className="flex items-center gap-2.5">
+        {/* Seletor de Tema (claro/escuro) */}
+        <ThemeToggle />
+
         {/* Notificações Bespoke */}
         <div className="relative" ref={notificationsRef}>
           <button

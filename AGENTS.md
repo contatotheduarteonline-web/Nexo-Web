@@ -53,8 +53,10 @@
 - `src/context/StudyContext.tsx` — main study data context (large, ~3000 lines).
 
 ## Color System (official palette)
-- **Source of truth**: `src/index.css` `:root` — semantic tokens (surfaces, texts, brand blue, amber accent, states, data/chart colors).
-- Identity: dark theme only (`html class="dark"`). Blue `#527DFF` = interactive actions/links/selected; amber `#F4B544` = brand accent, metas, attention; success `#2BBF8A`; error `#F16D75`; info `#58A6FF`.
+- **Source of truth**: `src/index.css` — `:root` holds the dark palette (default identity) and `html.light` holds the light palette; both use the same semantic tokens (surfaces, texts, brand blue, amber accent, states, data/chart colors).
+- Identity: two themes. Blue `#527DFF` = interactive actions/links/selected; amber `#F4B544` = brand accent, metas, attention (darkened to `#B45309` for text in light mode); success `#2BBF8A`; error `#F16D75`; info `#58A6FF`.
+- Theme switch: `src/context/ThemeContext.tsx` (`useTheme`) stores the choice in `localStorage["nexo-theme"]` (`light` | `dark` | `system`, default `dark`) and toggles `dark`/`light` on `<html>`. `index.html` has an inline script that applies the saved theme before first paint. UI: sun/moon button in `Header`/`LoginView` and the "Aparência" tab in `ConfiguracoesView`.
+- **Light-theme bridge**: `src/styles/light-theme.css` maps the literal palette values used by components (`bg-[#172235]`, `text-white`, `border-[#263447]`, soft state colors) to their light equivalents under `html.light`. It is loaded after Tailwind, so its rules (outside `@layer`) win over utilities. The dark theme is untouched by it — every rule is scoped to `html.light`. When a component introduces a new literal color, add its light pair there.
 - Tailwind utilities generated via `@theme inline` (bg-surface, bg-brand, text-muted, border-line, bg-success…). Prefer tokens or `dark:`-paired semantic classes; do NOT add new raw HEX to components.
 - Soft/border pairs for states: `--*-soft` / `--*-border` (e.g. #15382F/#24634F).
 - `src/lib/designSystem.ts` (NEXO_COLORS/DS) is legacy/unused — do not extend it.

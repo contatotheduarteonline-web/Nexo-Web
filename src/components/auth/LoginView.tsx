@@ -21,6 +21,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import { Logo } from "../brand/Logo";
 import { ForgotPasswordModal } from "./ForgotPasswordModal";
+import { ThemeToggle } from "../common/ThemeToggle";
 
 const REMEMBER_EMAIL_KEY = "nexo_remember_email";
 
@@ -135,8 +136,9 @@ export const LoginView: React.FC = () => {
       {/* Layer 1: Centered Auth Card */}
       <div className="relative z-10 my-auto w-full max-w-[460px] rounded-2xl border border-[#2a2e35] bg-[#12151c]/95 p-7 shadow-[0_24px_80px_rgba(0,0,0,0.55)] sm:p-9">
         {/* Brand Header */}
-        <div className="mb-7 flex items-center">
+        <div className="mb-7 flex items-center justify-between">
           <Logo variant="horizontal" size="sm" themeMode="dark" />
+          <ThemeToggle />
         </div>
 
         {/* Form Header */}

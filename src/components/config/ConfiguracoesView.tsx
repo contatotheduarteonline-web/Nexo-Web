@@ -9,8 +9,23 @@ import {
   Key,
   Lock,
   Camera,
+  Sun,
+  Moon,
+  Monitor,
 } from "lucide-react";
 import { ProfilePictureModal } from "../modals/ProfilePictureModal";
+import { useTheme, type ThemeMode } from "../../context/ThemeContext";
+
+const THEME_OPTIONS: {
+  value: ThemeMode;
+  label: string;
+  description: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { value: "light", label: "Claro", description: "Fundo claro com textos escuros.", icon: Sun },
+  { value: "dark", label: "Escuro", description: "Fundo escuro, ideal para a noite.", icon: Moon },
+  { value: "system", label: "Sistema", description: "Acompanha o tema do seu dispositivo.", icon: Monitor },
+];
 
 const CARD = "rounded-2xl border border-[#263447] bg-[#111B2D] p-6";
 const CARD_TITLE = "text-sm font-black uppercase tracking-wider text-white";
@@ -27,7 +42,9 @@ export const ConfiguracoesView: React.FC = () => {
 
   const { user, updateProfile, isAdmin } = useAuth();
 
-  const [activeSubTab, setActiveSubTab] = useState<"perfil" | "revisoes" | "conta">("perfil");
+  const { theme, setTheme } = useTheme();
+
+  const [activeSubTab, setActiveSubTab] = useState<"perfil" | "revisoes" | "conta" | "aparencia">("perfil");
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
 
   // Profile states
@@ -147,7 +164,65 @@ export const ConfiguracoesView: React.FC = () => {
           <Key className="h-4 w-4" />
           <span>Segurança</span>
         </button>
+
+        <button onClick={() => setActiveSubTab("aparencia")} className={TAB_BUTTON(activeSubTab === "aparencia")}>
+          <Sun className="h-4 w-4" />
+          <span>Aparência</span>
+        </button>
       </div>
+
+      {/* Tab: Aparência */}
+      {activeSubTab === "aparencia" && (
+        <div className="space-y-6">
+          <div className={CARD}>
+            <h3 className={CARD_TITLE}>Tema da Plataforma</h3>
+            <p className={`mt-1 ${CARD_TEXT}`}>
+              Escolha como a plataforma deve aparecer. Fundos, textos, bordas e gráficos se ajustam automaticamente ao
+              modo selecionado.
+            </p>
+
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {THEME_OPTIONS.map((option) => {
+                const Icon = option.icon;
+                const isActive = theme === option.value;
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => setTheme(option.value)}
+                    aria-pressed={isActive}
+                    className={`flex items-start gap-3 rounded-xl border p-4 text-left transition ${
+                      isActive
+                        ? "border-[#F4B544] bg-[#F4B544]/10"
+                        : "border-[#263447] bg-[#1D2B40] hover:border-[#F4B544]/50"
+                    }`}
+                  >
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                        isActive ? "bg-[#F4B544] text-[#0B1120]" : "bg-[#111B2D] text-[#93A2B7]"
+                      }`}
+                    >
+                      <Icon className="h-4.5 w-4.5" />
+                    </span>
+
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-1.5 text-xs font-bold text-white">
+                        {option.label}
+                        {isActive && <Check className="h-3.5 w-3.5 text-[#F4B544]" />}
+                      </span>
+                      <span className="mt-0.5 block text-[11px] leading-snug text-white/60">{option.description}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className={`mt-4 ${CARD_TEXT}`}>
+              Você também pode alternar entre claro e escuro pelo ícone de sol/lua no cabeçalho.
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Tab: Perfil */}
       {activeSubTab === "perfil" && (
