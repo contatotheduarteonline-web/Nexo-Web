@@ -492,13 +492,13 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
               {chips.map((days) => (
                 <span
                   key={days}
-                  className="flex items-center gap-1 rounded-md border border-[#F4B544]/30 bg-[#2ED3A6]/10 px-2 py-1 text-[11px] font-bold text-[#F4B544]"
+                  className="flex items-center gap-1 rounded-md border border-brand/30 bg-brand/10 px-2 py-1 text-[11px] font-bold text-brand"
                 >
                   {days}d
                   <button
                     type="button"
                     onClick={() => setChips(chips.filter((c) => c !== days))}
-                    className="text-[#F4B544] hover:text-[#F4B544]"
+                    className="text-brand/70 transition hover:text-brand-hover"
                     title="Remover intervalo"
                   >
                     <X className="h-3 w-3" />
