@@ -20,12 +20,16 @@ const MIN_OPTIONS = [
   { label: "30min", value: 30 },
   { label: "45min", value: 45 },
   { label: "1h", value: 60 },
+  { label: "1h30min", value: 90 },
+  { label: "2h", value: 120 },
 ];
 
 const MAX_OPTIONS = [
   { label: "1h", value: 60 },
   { label: "1h30min", value: 90 },
   { label: "2h", value: 120 },
+  { label: "2h30min", value: 150 },
+  { label: "3h", value: 180 },
 ];
 
 const TIME_STEP_MINUTES = 30;

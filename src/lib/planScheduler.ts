@@ -70,8 +70,8 @@ const roundToStep = (minutes: number) => Math.round(minutes / STEP) * STEP;
 
 /**
  * Divide o tempo de um dia em blocos entre o mínimo e o máximo de sessão.
- * O tamanho-alvo de cada bloco fica no meio da faixa escolhida, para a grade não
- * ficar só com sessões no mínimo nem só no máximo.
+ * O dia usa a menor quantidade de blocos que cabe no máximo escolhido, então o
+ * máximo define quantas sessões (disciplinas) cabem no dia.
  */
 export function splitDayIntoBlocks(
   dayMinutes: number,
@@ -85,11 +85,9 @@ export function splitDayIntoBlocks(
 
   const minCount = Math.max(1, Math.ceil(total / maxSession));
   const maxCount = Math.max(1, Math.floor(total / minSession));
-  const idealSize = Math.max(minSession, (minSession + maxSession) / 2);
-  const count = Math.min(
-    maxCount,
-    Math.max(minCount, countOverride ?? Math.round(total / idealSize))
-  );
+  // O máximo de sessão é o controle: o dia usa a menor quantidade de blocos que
+  // cabe no máximo (3h → uma sessão; 1h30 → duas em um dia de 3h).
+  const count = Math.min(maxCount, Math.max(minCount, countOverride ?? minCount));
 
   const base = Math.floor(total / count / STEP) * STEP;
   const sizes = new Array(count).fill(base) as number[];

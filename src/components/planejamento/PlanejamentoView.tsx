@@ -580,10 +580,11 @@ export const PlanejamentoViewContent: React.FC = () => {
       {/* ========================================================================= */}
       {!isCycleMode && (
         <>
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 animate-in fade-in duration-200">
-            {/* Sidebar: mini calendar & agendas */}
-            <div className="lg:col-span-3 space-y-4">
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-[#263447] dark:bg-[#1D2B40]">
+          <div className="space-y-4 animate-in fade-in duration-200">
+            {/* Calendário compacto + agendas, acima do quadro */}
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-[#263447] dark:bg-[#1D2B40]">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
+                <div className="w-full shrink-0 lg:w-[248px]">
                 {/* Month navigator */}
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:bg-[#172235]">
                   <button
@@ -651,18 +652,20 @@ export const PlanejamentoViewContent: React.FC = () => {
                   })}
                 </div>
 
+                </div>
+
                 {/* Minhas agendas */}
-                <div className="mt-5 border-t border-slate-100 pt-4 dark:bg-[#172235]">
+                <div className="flex-1 border-t border-slate-100 pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0 dark:border-[#263447]">
                   <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#93A2B7] dark:text-[#718096]">
                     Minhas Agendas
                   </h4>
-                  <div className="mt-3 space-y-2.5">
+                  <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2.5">
                     {[
                       { label: "REVISÕES", state: showRevisoes, set: setShowRevisoes, dot: "bg-[#2BBF8A]" },
                       { label: "HISTÓRICO", state: showHistorico, set: setShowHistorico, dot: "bg-[#58A6FF]" },
                       { label: "PLANEJAMENTO", state: showPlanejamento, set: setShowPlanejamento, dot: "bg-[#F4B544]" },
                     ].map((item) => (
-                      <label key={item.label} className="flex cursor-pointer items-center justify-between group">
+                      <label key={item.label} className="flex cursor-pointer items-center gap-2">
                         <div className="flex items-center gap-2">
                           <span className={`h-2.5 w-2.5 rounded-full ${item.dot}`} />
                           <span className="text-xs font-bold text-[#718096] dark:text-white">
@@ -683,7 +686,7 @@ export const PlanejamentoViewContent: React.FC = () => {
             </div>
 
             {/* Main: week nav bar + 7-day grid */}
-            <div className="lg:col-span-9 space-y-4">
+            <div className="space-y-4">
               {/* Navigation bar */}
               <div className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-5 py-3 shadow-sm dark:border-[#263447] dark:bg-[#1D2B40]">
                 <div className="flex items-center gap-2">
@@ -986,8 +989,8 @@ export const PlanejamentoViewContent: React.FC = () => {
                 <label className="text-xs font-bold text-[#718096] dark:text-[#93A2B7]">
                   Duração da Sessão
                 </label>
-                <div className="mt-1.5 grid grid-cols-4 gap-2">
-                  {[30, 45, 60, 90].map((mins) => (
+                <div className="mt-1.5 grid grid-cols-3 gap-2">
+                  {[30, 45, 60, 90, 120, 180].map((mins) => (
                     <button
                       key={mins}
                       type="button"
@@ -1105,8 +1108,8 @@ export const PlanejamentoViewContent: React.FC = () => {
                 <label className="text-xs font-bold text-[#718096] dark:text-[#93A2B7]">
                   Duração da Sessão
                 </label>
-                <div className="mt-1.5 grid grid-cols-4 gap-2">
-                  {[30, 45, 60, 90].map((mins) => (
+                <div className="mt-1.5 grid grid-cols-3 gap-2">
+                  {[30, 45, 60, 90, 120, 180].map((mins) => (
                     <button
                       key={mins}
                       type="button"

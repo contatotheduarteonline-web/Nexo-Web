@@ -106,7 +106,15 @@ test("nenhuma disciplina fica sem bloco quando a carga semanal permite", () => {
 
 test("dia mais curto que o mínimo vira um único bloco do tamanho do dia", () => {
   assert.deepEqual(splitDayIntoBlocks(30, 45, 90), [30]);
-  assert.deepEqual(splitDayIntoBlocks(180, 45, 90), [60, 60, 60]);
   assert.deepEqual(splitDayIntoBlocks(120, 45, 90), [60, 60]);
   assert.deepEqual(splitDayIntoBlocks(200, 45, 90), [70, 65, 65]);
+});
+
+test("o máximo de sessão define quantas disciplinas cabem no dia", () => {
+  // 3h de máximo em um dia de 3h: uma sessão só (uma disciplina).
+  assert.deepEqual(splitDayIntoBlocks(180, 45, 180), [180]);
+  // 1h30 de máximo em um dia de 3h: duas sessões (duas disciplinas).
+  assert.deepEqual(splitDayIntoBlocks(180, 45, 90), [90, 90]);
+  // 1h de máximo em um dia de 3h: três sessões.
+  assert.deepEqual(splitDayIntoBlocks(180, 45, 60), [60, 60, 60]);
 });
