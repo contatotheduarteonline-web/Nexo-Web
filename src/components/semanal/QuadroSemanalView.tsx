@@ -41,7 +41,7 @@ export const QuadroSemanalView: React.FC = () => {
         </p>
         <button
           onClick={() => setActiveTab("planos")}
-          className="mt-4 rounded-xl bg-[#527DFF] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#416CEB]"
+          className="mt-4 rounded-xl bg-[#2ED3A6] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#17B287]"
         >
           Ver Planos
         </button>
@@ -117,7 +117,7 @@ export const QuadroSemanalView: React.FC = () => {
               setSelectedDay("seg");
               setIsAddModalOpen(true);
             }}
-            className="flex items-center gap-1.5 rounded-xl bg-[#527DFF] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#416CEB]"
+            className="flex items-center gap-1.5 rounded-xl bg-[#2ED3A6] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#17B287]"
           >
             <Plus className="h-4 w-4" />
             <span>Adicionar Bloco</span>
@@ -283,7 +283,7 @@ export const QuadroSemanalView: React.FC = () => {
                 <select
                   value={selectedDay}
                   onChange={(e) => setSelectedDay(e.target.value as any)}
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white"
                 >
                   {days.map((d) => (
                     <option key={d.key} value={d.key}>
@@ -301,7 +301,7 @@ export const QuadroSemanalView: React.FC = () => {
                   required
                   value={selectedDisciplineId}
                   onChange={(e) => setSelectedDisciplineId(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white"
                 >
                   <option value="">Selecione a disciplina...</option>
                   {activeEdital?.disciplines.map((d) => (
@@ -319,7 +319,7 @@ export const QuadroSemanalView: React.FC = () => {
                 <select
                   value={blockDurationMinutes}
                   onChange={(e) => setBlockDurationMinutes(Number(e.target.value))}
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white"
                 >
                   <option value={30}>30 minutos</option>
                   <option value={45}>45 minutos</option>
@@ -341,7 +341,7 @@ export const QuadroSemanalView: React.FC = () => {
                 <button
                   type="submit"
                   disabled={!selectedDisciplineId}
-                  className="rounded-xl bg-[#527DFF] px-5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#416CEB] disabled:opacity-40"
+                  className="rounded-xl bg-[#2ED3A6] px-5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#17B287] disabled:opacity-40"
                 >
                   Adicionar ao Quadro
                 </button>

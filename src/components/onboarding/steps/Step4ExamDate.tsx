@@ -29,8 +29,8 @@ export const Step4ExamDate: React.FC<Step4ExamDateProps> = ({
           onClick={() => onChangeExamDateKnown(true)}
           className={`px-4 py-2 rounded-full border text-sm font-medium transition-all duration-150 cursor-pointer ${
             knowsExamDate === true
-              ? "bg-[#527DFF] border-[#527DFF] text-white"
-              : "bg-[#172235] border-[#263447] text-[#C4CEDB] hover:border-[#527DFF]/60 hover:text-white"
+              ? "bg-[#2ED3A6] border-[#2ED3A6] text-white"
+              : "bg-[#172235] border-[#263447] text-[#C4CEDB] hover:border-[#2ED3A6]/60 hover:text-white"
           }`}
         >
           Sim, já sei
@@ -41,8 +41,8 @@ export const Step4ExamDate: React.FC<Step4ExamDateProps> = ({
           onClick={() => onChangeExamDateKnown(false)}
           className={`px-4 py-2 rounded-full border text-sm font-medium transition-all duration-150 cursor-pointer ${
             knowsExamDate === false
-              ? "bg-[#527DFF] border-[#527DFF] text-white"
-              : "bg-[#172235] border-[#263447] text-[#C4CEDB] hover:border-[#527DFF]/60 hover:text-white"
+              ? "bg-[#2ED3A6] border-[#2ED3A6] text-white"
+              : "bg-[#172235] border-[#263447] text-[#C4CEDB] hover:border-[#2ED3A6]/60 hover:text-white"
           }`}
         >
           Ainda não
@@ -62,7 +62,7 @@ export const Step4ExamDate: React.FC<Step4ExamDateProps> = ({
               min={todayStr}
               value={examDate}
               onChange={(e) => onChangeExamDate(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl bg-[#172235] border border-[#2A3A52] text-white focus:outline-none focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF]/40 transition-colors text-sm"
+              className="w-full px-4 py-3 rounded-xl bg-[#172235] border border-[#2A3A52] text-white focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8]/40 transition-colors text-sm"
               autoFocus
             />
             <CalendarIcon className="absolute right-3.5 top-3.5 w-4 h-4 text-[#718096] pointer-events-none" />

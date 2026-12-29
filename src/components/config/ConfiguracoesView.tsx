@@ -9,15 +9,30 @@ import {
   Key,
   Lock,
   Camera,
+  Sun,
+  Moon,
+  Monitor,
 } from "lucide-react";
 import { ProfilePictureModal } from "../modals/ProfilePictureModal";
+import { useTheme, type ThemeMode } from "../../context/ThemeContext";
+
+const THEME_OPTIONS: {
+  value: ThemeMode;
+  label: string;
+  description: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { value: "light", label: "Claro", description: "Fundo claro com textos escuros.", icon: Sun },
+  { value: "dark", label: "Escuro", description: "Fundo escuro, ideal para a noite.", icon: Moon },
+  { value: "system", label: "Sistema", description: "Acompanha o tema do seu dispositivo.", icon: Monitor },
+];
 
 const CARD = "rounded-2xl border border-[#263447] bg-[#111B2D] p-6";
 const CARD_TITLE = "text-sm font-black uppercase tracking-wider text-white";
 const CARD_TEXT = "text-xs text-white/60";
 const LABEL = "text-xs font-bold uppercase text-white/50";
 const INPUT =
-  "mt-1 w-full rounded-xl border border-[#263447] bg-[#1D2B40] py-2.5 px-3.5 text-xs text-white placeholder:text-white/30 focus:border-[#7DA2FF] focus:outline-hidden transition-colors";
+  "mt-1 w-full rounded-xl border border-[#263447] bg-[#1D2B40] py-2.5 px-3.5 text-xs text-white placeholder:text-white/30 focus:border-[#4AE3B8] focus:outline-hidden transition-colors";
 
 export const ConfiguracoesView: React.FC = () => {
   const {
@@ -27,7 +42,9 @@ export const ConfiguracoesView: React.FC = () => {
 
   const { user, updateProfile, isAdmin } = useAuth();
 
-  const [activeSubTab, setActiveSubTab] = useState<"perfil" | "revisoes" | "conta">("perfil");
+  const { theme, setTheme } = useTheme();
+
+  const [activeSubTab, setActiveSubTab] = useState<"perfil" | "revisoes" | "conta" | "aparencia">("perfil");
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
 
   // Profile states
@@ -111,7 +128,7 @@ export const ConfiguracoesView: React.FC = () => {
   const TAB_BUTTON = (active: boolean) =>
     `flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs font-bold transition whitespace-nowrap ${
       active
-        ? "border-[#F4B544] text-[#F4B544]"
+        ? "border-brand text-brand"
         : "border-transparent text-white/50 hover:text-white"
     }`;
 
@@ -124,7 +141,7 @@ export const ConfiguracoesView: React.FC = () => {
         </div>
 
         {isSavedToast && (
-          <div className="flex items-center gap-1.5 rounded-xl border border-[#2BBF8A]/30 bg-[#2BBF8A]/10 px-3.5 py-2 text-xs font-bold text-[#2BBF8A]">
+          <div className="flex items-center gap-1.5 rounded-xl border border-[#22C55E]/30 bg-[#22C55E]/10 px-3.5 py-2 text-xs font-bold text-[#22C55E]">
             <Check className="h-4 w-4" />
             Configurações salvas!
           </div>
@@ -147,18 +164,76 @@ export const ConfiguracoesView: React.FC = () => {
           <Key className="h-4 w-4" />
           <span>Segurança</span>
         </button>
+
+        <button onClick={() => setActiveSubTab("aparencia")} className={TAB_BUTTON(activeSubTab === "aparencia")}>
+          <Sun className="h-4 w-4" />
+          <span>Aparência</span>
+        </button>
       </div>
+
+      {/* Tab: Aparência */}
+      {activeSubTab === "aparencia" && (
+        <div className="space-y-6">
+          <div className={CARD}>
+            <h3 className={CARD_TITLE}>Tema da Plataforma</h3>
+            <p className={`mt-1 ${CARD_TEXT}`}>
+              Escolha como a plataforma deve aparecer. Fundos, textos, bordas e gráficos se ajustam automaticamente ao
+              modo selecionado.
+            </p>
+
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {THEME_OPTIONS.map((option) => {
+                const Icon = option.icon;
+                const isActive = theme === option.value;
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => setTheme(option.value)}
+                    aria-pressed={isActive}
+                    className={`flex items-start gap-3 rounded-xl border p-4 text-left transition ${
+                      isActive
+                        ? "border-brand bg-brand/10"
+                        : "border-line bg-surface-elevated hover:border-brand/50"
+                    }`}
+                  >
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                        isActive ? "bg-brand text-[#0B1120]" : "bg-surface-input text-muted"
+                      }`}
+                    >
+                      <Icon className="h-4.5 w-4.5" />
+                    </span>
+
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-1.5 text-xs font-bold text-white">
+                        {option.label}
+                        {isActive && <Check className="h-3.5 w-3.5 text-brand" />}
+                      </span>
+                      <span className="mt-0.5 block text-[11px] leading-snug text-white/60">{option.description}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <p className={`mt-4 ${CARD_TEXT}`}>
+              Você também pode alternar entre claro e escuro pelo ícone de sol/lua no cabeçalho.
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Tab: Perfil */}
       {activeSubTab === "perfil" && (
         <form onSubmit={handleSaveProfile} className="space-y-6">
           {/* Avatar / Foto de Perfil Card */}
           <div className={`${CARD} relative overflow-hidden`}>
-            <div className="absolute -top-16 -right-16 h-40 w-40 rounded-full bg-[#527DFF]/[0.06] blur-2xl" />
+            <div className="absolute -top-16 -right-16 h-40 w-40 rounded-full bg-[#2ED3A6]/[0.06] blur-2xl" />
 
             <div className="relative flex flex-col sm:flex-row items-center sm:items-center gap-5">
               <div className="relative group cursor-pointer shrink-0" onClick={() => setIsProfileModalOpen(true)}>
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-tr from-[#F4B544] to-[#F4B544] text-2xl font-black text-white shadow-md overflow-hidden ring-2 ring-[#527DFF]/40 ring-offset-4 ring-offset-[#111B2D]">
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-tr from-[#F4B544] to-[#F4B544] text-2xl font-black text-white shadow-md overflow-hidden ring-2 ring-[#2ED3A6]/40 ring-offset-4 ring-offset-[#111B2D]">
                   {user?.avatarUrl ? (
                     <img
                       src={user.avatarUrl}
@@ -186,7 +261,7 @@ export const ConfiguracoesView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setIsProfileModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#527DFF] px-4 py-2 text-xs font-bold text-white hover:bg-[#416CEB] transition"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#2ED3A6] px-4 py-2 text-xs font-bold text-white hover:bg-[#17B287] transition"
                   >
                     <Camera className="h-3.5 w-3.5" />
                     Alterar Foto de Perfil
@@ -226,7 +301,7 @@ export const ConfiguracoesView: React.FC = () => {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="flex items-center gap-2 rounded-xl bg-[#527DFF] hover:bg-[#416CEB] px-6 py-2.5 text-xs font-bold text-white shadow-xs transition"
+              className="flex items-center gap-2 rounded-xl bg-[#2ED3A6] hover:bg-[#17B287] px-6 py-2.5 text-xs font-bold text-white shadow-xs transition"
             >
               <Save className="h-4 w-4" />
               <span>Salvar Alterações</span>
@@ -271,7 +346,7 @@ export const ConfiguracoesView: React.FC = () => {
                 placeholder="Ex: 45"
                 value={newInterval}
                 onChange={(e) => setNewInterval(e.target.value ? Number(e.target.value) : "")}
-                className="w-32 rounded-xl border border-[#263447] bg-[#1D2B40] py-2 px-3 text-xs font-mono text-white placeholder:text-white/30 focus:border-[#7DA2FF] focus:outline-hidden transition-colors"
+                className="w-32 rounded-xl border border-[#263447] bg-[#1D2B40] py-2 px-3 text-xs font-mono text-white placeholder:text-white/30 focus:border-[#4AE3B8] focus:outline-hidden transition-colors"
               />
               <button
                 type="button"
@@ -292,7 +367,7 @@ export const ConfiguracoesView: React.FC = () => {
             <h3 className={CARD_TITLE}>Alterar Senha de Acesso</h3>
 
             {securitySuccess && (
-              <div className="mt-3 rounded-xl border border-[#2BBF8A]/30 bg-[#2BBF8A]/10 p-3 text-xs font-bold text-[#2BBF8A]">
+              <div className="mt-3 rounded-xl border border-[#22C55E]/30 bg-[#22C55E]/10 p-3 text-xs font-bold text-[#22C55E]">
                 {securitySuccess}
               </div>
             )}
@@ -339,7 +414,7 @@ export const ConfiguracoesView: React.FC = () => {
 
               <button
                 type="submit"
-                className="flex items-center gap-2 rounded-xl bg-[#527DFF] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#416CEB] transition"
+                className="flex items-center gap-2 rounded-xl bg-[#2ED3A6] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#17B287] transition"
               >
                 <Lock className="h-3.5 w-3.5" />
                 <span>Atualizar Senha</span>

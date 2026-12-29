@@ -122,7 +122,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       onClick={() => handleSelectTab(item.id)}
                       className={`relative flex h-9 w-full items-center justify-between rounded-lg px-2.5 transition-colors cursor-pointer ${
                         isSelected
-                          ? "bg-[#FEF3C7] text-[#F4B544] font-medium dark:bg-[#527DFF]/10 dark:text-[#F4B544]"
+                          ? "bg-brand-soft text-brand font-medium dark:bg-brand/10"
                           : "text-[#667085] hover:bg-[#F7F8FA] hover:text-white dark:text-[#93A2B7] dark:hover:bg-[#161B28] dark:hover:text-white font-normal"
                       }`}
                     >
@@ -131,7 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           <Icon
                             className={`h-4 w-4 ${
                               isSelected
-                                ? "text-[#F4B544]"
+                                ? "text-brand"
                                 : "text-[#667085] dark:text-[#93A2B7]"
                             }`}
                           />
@@ -142,7 +142,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
                       {/* Badge de Notificação / Revisões */}
                       {item.badge !== undefined && (
-                        <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#342B1C] px-1 text-[9px] font-semibold text-[#F4B544] dark:bg-[#527DFF]/20 dark:text-[#F4B544]">
+                        <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-warning-soft px-1 text-[9px] font-semibold text-warning">
                           {item.badge}
                         </span>
                       )}

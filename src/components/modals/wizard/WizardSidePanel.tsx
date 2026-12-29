@@ -53,14 +53,14 @@ export const WizardSidePanel: React.FC<WizardSidePanelProps> = ({
   benefits = DEFAULT_BENEFITS,
 }) => (
   <aside className="relative hidden overflow-hidden rounded-2xl border border-[#263447] bg-[#111B2D] p-5 lg:flex lg:flex-col">
-    <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#527DFF]/10 blur-xl" />
+    <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#2ED3A6]/10 blur-xl" />
     <h4 className="font-condensed text-base font-bold uppercase leading-snug text-white">
       {title}
     </h4>
     <ul className="mt-4 space-y-2.5">
       {benefits.map((b) => (
         <li key={b} className="flex items-center gap-2.5">
-          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#527DFF] text-white">
+          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2ED3A6] text-white">
             <Check className="h-3 w-3" />
           </span>
           <span className="text-xs font-semibold text-white">{b}</span>
@@ -100,7 +100,7 @@ export const WizardSelectionPanel: React.FC<WizardSelectionPanelProps> = ({
     </span>
 
     {cargo && edital ? (
-      <div className="mt-3 rounded-xl border border-[#F4B544]/40 bg-[#527DFF]/10 p-3.5">
+      <div className="mt-3 rounded-xl border border-[#F4B544]/40 bg-[#2ED3A6]/10 p-3.5">
         <div className="flex items-start justify-between gap-2">
           <span className="text-[9px] font-bold uppercase tracking-widest text-white/60">
             Cargo

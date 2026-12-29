@@ -114,8 +114,8 @@ export const Step7Availability: React.FC<Step7AvailabilityProps> = ({
                 <span
                   className={`relative w-10 h-6 rounded-full transition-colors ${
                     day.enabled
-                      ? "bg-[#527DFF]"
-                      : "bg-[#111B2D] border border-[#39475C] group-hover:border-[#527DFF]/60"
+                      ? "bg-[#2ED3A6]"
+                      : "bg-[#111B2D] border border-[#39475C] group-hover:border-[#2ED3A6]/60"
                   }`}
                 >
                   <span

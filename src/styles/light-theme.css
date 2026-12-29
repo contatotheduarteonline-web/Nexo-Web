@@ -1,0 +1,234 @@
+/* ============================================================
+   NEXO — CAMADA DE TEMA CLARO
+   ------------------------------------------------------------
+   O código dos componentes usa a paleta oficial como valores
+   literais (ex.: bg-[#172235], text-white, border-[#263447]).
+   Este arquivo traduz cada um desses literais para o equivalente
+   claro quando <html> está com a classe .light, preservando o
+   tema escuro exatamente como é hoje (as regras só valem em
+   .light).
+
+   Regras fora de @layer vencem as utilities do Tailwind v4,
+   por isso a camada funciona sem !important.
+   Ao criar uma cor nova em um componente, acrescente o par
+   claro aqui (mapa: superfícies, textos, bordas e estados).
+   ============================================================ */
+
+/* ---- estado base ---- */
+html.light [class~="bg-[#E9EAEC]"],
+html.light [class~="bg-[#0B1120]"],
+html.light [class~="bg-[#0d0f12]"] { background-color: #f5f7fb; }
+html.light [class~="text-zinc-400"],
+html.light [class~="text-[#718096]"],
+html.light [class~="text-[#93A2B7]"],
+html.light [class~="text-[#6B6B6B]"],
+html.light [class~="text-[#5B6B80]"],
+html.light [class~="text-[#6B7280]"],
+html.light [class~="text-[#5A6B84]"],
+html.light [class~="text-[#5B6B82]"] { color: #667085; }
+html.light [class~="text-[#0B1120]"],
+html.light [class~="text-[#172235]"],
+html.light [class~="text-zinc-100"],
+html.light [class~="text-[#09090B]"],
+html.light [class~="text-[#0d0f12]"],
+html.light [class~="text-[#111111]"],
+html.light [class~="text-[#0A0D12]"],
+html.light [class~="text-[#F5F7FB]"] { color: #101828; }
+html.light [class~="text-[#F4B544]"],
+html.light [class~="text-[#FCD7B6]"],
+html.light [class~="text-[#B45309]"],
+html.light [class~="text-[#92400E]"],
+html.light [class~="text-[#C2410C]"],
+html.light [class~="text-[#9A3412]"] { color: #b45309; }
+html.light [class~="border-[#725629]"] { border-color: #f5d9a8; }
+html.light [class~="bg-[#342B1C]"] { background-color: #fef3c7; }
+html.light [class~="border-zinc-800/80"],
+html.light [class~="border-zinc-700/80"] { border-color: rgb(228 231 236 / 0.8); }
+html.light [class~="bg-zinc-900/60"],
+html.light [class~="bg-[#111B2D]/60"] { background-color: rgb(255 255 255 / 0.6); }
+html.light [class~="text-zinc-200"] { color: #344054; }
+html.light [class~="border-zinc-800/60"],
+html.light [class~="border-[#263447]/60"] { border-color: rgb(228 231 236 / 0.6); }
+html.light [class~="text-[#F4B544]/80"] { color: rgb(180 83 9 / 0.8); }
+html.light [class~="text-[#F16D75]"],
+html.light [class~="text-[#DB7979]"] { color: #d92d20; }
+html.light [class~="text-zinc-300"],
+html.light [class~="text-[#C4CEDB]"] { color: #475467; }
+html.light [class~="border-zinc-800"],
+html.light [class~="border-[#2a2e35]"],
+html.light [class~="border-[#292929]"],
+html.light [class~="border-[#263447]"],
+html.light [class~="border-zinc-700"],
+html.light [class~="border-[#2A3A52]"] { border-color: #e4e7ec; }
+html.light [class~="bg-zinc-900/90"] { background-color: rgb(255 255 255 / 0.9); }
+html.light [class~="border-[#7A3541]"] { border-color: #f6c6ca; }
+html.light [class~="bg-[#3B2029]"] { background-color: #fdecee; }
+html.light [class~="bg-[#10331F]"] { background-color: #dcfce7; }
+html.light [class~="text-[#22C55E]"],
+html.light [class~="text-[#58B989]"] { color: #15803d; }
+/* Ação menta em fundo branco pede um tom mais fundo para o texto ficar legível */
+html.light [class~="bg-[#2ED3A6]"] { background-color: #0e9f6e; }
+html.light [class~="bg-[#22C55E]"] { background-color: #15803d; }
+html.light [class~="bg-[#12151c]/95"],
+html.light [class~="bg-[#111B2D]/95"] { background-color: rgb(255 255 255 / 0.95); }
+html.light [class~="text-[#F4B544]/70"] { color: rgb(180 83 9 / 0.7); }
+html.light [class~="text-[#F4B544]/90"] { color: rgb(180 83 9 / 0.9); }
+html.light [class~="bg-[#111B2D]"],
+html.light [class~="bg-[#1D2B40]"],
+html.light [class~="bg-zinc-900"],
+html.light [class~="bg-[#172235]"] { background-color: #ffffff; }
+html.light [class~="text-[#718096]/60"] { color: rgb(102 112 133 / 0.6); }
+html.light [class~="text-[#718096]/70"] { color: rgb(102 112 133 / 0.7); }
+html.light [class~="text-[#A6A6A6]"] { color: #98a2b3; }
+html.light [class~="bg-[#172235]/70"],
+html.light [class~="bg-[#111B2D]/70"] { background-color: rgb(255 255 255 / 0.7); }
+html.light [class~="border-[#39475C]/80"] { border-color: rgb(208 213 221 / 0.8); }
+html.light [class~="text-[#58A6FF]"] { color: #2563eb; }
+html.light [class~="border-[#172235]"],
+html.light [class~="border-[#1C2940]"] { border-color: #eaecf0; }
+html.light [class~="border-[#39475C]"] { border-color: #d0d5dd; }
+html.light [class~="text-[#2ED3A6]"],
+html.light [class~="text-[#4AE3B8]"] { color: #0b8f63; }
+html.light [class~="bg-[#263447]"] { background-color: #eef1f5; }
+html.light [class~="bg-[#101827]"] { background-color: #eef2f8; }
+html.light [class~="bg-[#0E3A31]"] { background-color: #dcf7ec; }
+html.light [class~="bg-[#384154]"],
+html.light [class~="bg-zinc-800"] { background-color: #f2f4f7; }
+html.light [class~="bg-[#223149]"] { background-color: #f1f4f9; }
+html.light [class~="bg-[#39475C]"] { background-color: #d0d5dd; }
+html.light [class~="border-[#1D6B3C]"] { border-color: #a7e3c8; }
+html.light [class~="bg-[#0B1120]/40"] { background-color: rgb(245 247 251 / 0.4); }
+html.light [class~="bg-[#0B1120]/70"] { background-color: rgb(245 247 251 / 0.7); }
+html.light [class~="bg-[#192D46]"] { background-color: #e8f2fe; }
+html.light [class~="bg-[#111B2D]/50"] { background-color: rgb(255 255 255 / 0.5); }
+html.light [class~="bg-[#384154]/70"] { background-color: rgb(242 244 247 / 0.7); }
+html.light [class~="bg-[#384154]/60"] { background-color: rgb(242 244 247 / 0.6); }
+html.light [class~="bg-[#0B1120]/60"] { background-color: rgb(245 247 251 / 0.6); }
+html.light [class~="border-[#1F6B58]"] { border-color: #a7e3c8; }
+html.light [class~="bg-zinc-800/40"] { background-color: rgb(242 244 247 / 0.4); }
+html.light [class~="bg-zinc-900/80"] { background-color: rgb(255 255 255 / 0.8); }
+html.light [class~="bg-zinc-800/80"] { background-color: rgb(242 244 247 / 0.8); }
+html.light [class~="border-[#305C88]"] { border-color: #b9d4f2; }
+html.light [class~="bg-[#0B1120]/85"] { background-color: rgb(245 247 251 / 0.85); }
+
+/* ---- hover ---- */
+html.light [class~="hover:text-[#172235]"]:hover,
+html.light [class~="hover:text-[#0B1120]"]:hover { color: #101828; }
+html.light [class~="hover:text-zinc-300"]:hover { color: #475467; }
+html.light [class~="hover:text-[#F4B544]"]:hover,
+html.light [class~="hover:text-[#D97706]"]:hover { color: #b45309; }
+html.light [class~="hover:text-[#718096]"]:hover,
+html.light [class~="hover:text-[#93A2B7]"]:hover { color: #667085; }
+html.light [class~="hover:bg-[#3B2029]"]:hover { background-color: #fdecee; }
+html.light [class~="hover:bg-[#0B1120]"]:hover { background-color: #f5f7fb; }
+html.light [class~="hover:text-[#F16D75]"]:hover { color: #d92d20; }
+html.light [class~="hover:bg-[#223149]/50"]:hover { background-color: rgb(241 244 249 / 0.5); }
+html.light [class~="hover:border-[#39475C]"]:hover,
+html.light [class~="hover:border-[#32445E]"]:hover { border-color: #d0d5dd; }
+html.light [class~="hover:bg-[#172235]"]:hover,
+html.light [class~="hover:bg-[#223149]"]:hover,
+html.light [class~="hover:bg-[#1D2B40]"]:hover,
+html.light [class~="hover:bg-[#111B2D]"]:hover { background-color: #f1f4f9; }
+html.light [class~="hover:bg-[#384154]"]:hover,
+html.light [class~="hover:bg-zinc-800"]:hover { background-color: #f2f4f7; }
+html.light [class~="hover:bg-[#342B1C]"]:hover { background-color: #fef3c7; }
+html.light [class~="hover:text-[#1d7e6a]"]:hover,
+html.light [class~="hover:text-[#1D6B3C]"]:hover,
+html.light [class~="hover:text-[#3ED9A4]"]:hover { color: #15803d; }
+html.light [class~="hover:text-[#2ED3A6]"]:hover { color: #0b8f63; }
+html.light [class~="hover:border-[#4A5470]"]:hover { border-color: #98a2b3; }
+html.light [class~="hover:bg-[#1D6B3C]"]:hover { background-color: #bbf7d0; }
+html.light [class~="hover:bg-zinc-800/50"]:hover { background-color: rgb(242 244 247 / 0.5); }
+html.light [class~="hover:border-zinc-700"]:hover { border-color: #e4e7ec; }
+html.light [class~="hover:bg-[#123B32]"]:hover { background-color: #dcf7ec; }
+html.light [class~="hover:border-[#725629]"]:hover { border-color: #f5d9a8; }
+
+/* ---- focus ---- */
+html.light [class~="focus:border-[#4AE3B8]"]:focus { border-color: #0b8f63; }
+html.light [class~="focus:bg-zinc-900"]:focus { background-color: #ffffff; }
+html.light [class~="focus:ring-[#4AE3B8]"]:focus { --tw-ring-color: #0b8f63; box-shadow: 0 0 0 var(--tw-ring-offset-width, 0px) var(--tw-ring-offset-color, #fff), 0 0 0 calc(var(--tw-ring-width, 1px) + var(--tw-ring-offset-width, 0px)) var(--tw-ring-color); }
+html.light [class~="focus:ring-[#4AE3B8]/30"]:focus { --tw-ring-color: rgb(14 159 110 / 0.3); box-shadow: 0 0 0 var(--tw-ring-offset-width, 0px) var(--tw-ring-offset-color, #fff), 0 0 0 calc(var(--tw-ring-width, 1px) + var(--tw-ring-offset-width, 0px)) var(--tw-ring-color); }
+html.light [class~="focus:bg-[#1D2B40]"]:focus { background-color: #f1f4f9; }
+html.light [class~="focus:ring-[#4AE3B8]/40"]:focus { --tw-ring-color: rgb(14 159 110 / 0.4); box-shadow: 0 0 0 var(--tw-ring-offset-width, 0px) var(--tw-ring-offset-color, #fff), 0 0 0 calc(var(--tw-ring-width, 1px) + var(--tw-ring-offset-width, 0px)) var(--tw-ring-color); }
+
+/* ---- group-hover ---- */
+html.light .group:hover [class~="group-hover:text-[#F4B544]"] { color: #b45309; }
+html.light .group:hover [class~="group-hover:text-[#4AE3B8]"] { color: #0b8f63; }
+
+/* ---- placeholder ---- */
+html.light [class~="placeholder:text-[#93A2B7]"]::placeholder,
+html.light [class~="placeholder:text-zinc-400"]::placeholder,
+html.light [class~="placeholder:text-[#5B6B80]"]::placeholder,
+html.light [class~="placeholder:text-[#718096]"]::placeholder { color: #667085; }
+html.light [class~="placeholder:text-[#718096]/50"]::placeholder { color: rgb(102 112 133 / 0.5); }
+
+/* ---- selection ---- */
+html.light [class~="selection:text-[#F4B544]"]::selection { color: #b45309; }
+
+/* ---- textos brancos (viram tinta no modo claro) ---- */
+html.light [class~="text-white"] { color: #101828; }
+html.light [class~="hover:text-white"]:hover { color: #101828; }
+html.light [class~="group-hover:text-white"] { color: #101828; }
+html.light [class~="fill-white"] { fill: #101828; }
+html.light [class~="text-white/30"],
+html.light [class~="placeholder:text-white/30"]::placeholder { color: rgb(16 24 40 / 0.3); }
+html.light [class~="text-white/40"],
+html.light [class~="placeholder:text-white/40"]::placeholder { color: rgb(16 24 40 / 0.4); }
+html.light [class~="text-white/50"],
+html.light [class~="placeholder:text-white/50"]::placeholder { color: rgb(16 24 40 / 0.5); }
+html.light [class~="text-white/60"],
+html.light [class~="placeholder:text-white/60"]::placeholder { color: rgb(16 24 40 / 0.6); }
+html.light [class~="text-white/70"],
+html.light [class~="placeholder:text-white/70"]::placeholder { color: rgb(16 24 40 / 0.7); }
+html.light [class~="text-white/80"],
+html.light [class~="placeholder:text-white/80"]::placeholder { color: rgb(16 24 40 / 0.8); }
+html.light [class~="text-white/[0.04]"],
+html.light [class~="placeholder:text-white/[0.04]"]::placeholder { color: rgb(16 24 40 / 0.04); }
+html.light [class~="text-white/[0.05]"],
+html.light [class~="placeholder:text-white/[0.05]"]::placeholder { color: rgb(16 24 40 / 0.05); }
+html.light [class~="text-white/[0.06]"],
+html.light [class~="placeholder:text-white/[0.06]"]::placeholder { color: rgb(16 24 40 / 0.06); }
+html.light [class~="text-white/[0.07]"],
+html.light [class~="placeholder:text-white/[0.07]"]::placeholder { color: rgb(16 24 40 / 0.07); }
+
+/* ---- fundos coloridos/escuros preservam o texto branco ---- */
+html.light [class~="text-white"][class~="bg-[#2ed3a6]"],
+html.light [class~="text-white"][class~="bg-[#17b287]"],
+html.light [class~="text-white"][class~="bg-[#109c75]"],
+html.light [class~="text-white"][class~="bg-[#22c55e]"],
+html.light [class~="text-white"][class~="bg-[#f16d75]"],
+html.light [class~="text-white"][class~="bg-[#58a6ff]"],
+html.light [class~="text-white"][class~="bg-[#d97706]"],
+html.light [class~="text-white"][class~="bg-[#8b5cf6]"],
+html.light [class~="text-white"][class~="bg-[#06b6d4]"],
+html.light [class~="text-white"][class~="bg-[#ec4899]"],
+html.light [class~="text-white"][class~="bg-[#ff7a1a]"],
+html.light [class~="text-white"][class~="bg-[#fbbf24]"],
+html.light [class~="text-white"][class~="bg-[#6366f1]"],
+html.light [class~="text-white"][class~="bg-[#0ea5e9]"],
+html.light [class~="text-white"][class~="bg-[#10b981]"],
+html.light [class~="text-white"][class~="bg-[#ef4444]"],
+html.light [class~="text-white"][class~="bg-[#f59e0b]"],
+html.light [class~="text-white"][class~="bg-[#e11d48]"],
+html.light [class~="text-white"][class~="bg-[#7c3aed]"],
+html.light [class~="text-white"][class~="bg-[#2563eb]"],
+html.light [class~="text-white"][class~="bg-[#16a34a]"],
+html.light [class~="text-white"][class~="bg-[#dc2626]"],
+html.light [class~="text-white"][class~="bg-black"],
+html.light [class~="text-white"][class~="bg-black/60"],
+html.light [class~="text-white"][class~="bg-black/70"],
+html.light [class~="text-white"][class~="bg-black/50"],
+html.light [class~="text-white"][class~="bg-black/80"],
+html.light [class~="text-white"][class~="bg-black/85"],
+html.light [class~="text-white"][class~="bg-black/40"],
+html.light [class~="text-white"][class~="bg-black/20"] { color: #ffffff; }
+
+/* Cronômetro em tela cheia: a superfície é sempre escura, então o texto e o
+   emblema continuam claros também no tema claro. */
+html.light .nx-timer-overlay [class~="text-white"],
+html.light .nx-timer-overlay [class~="hover:text-white"]:hover { color: #f2f5fa; }
+
+html.light .nx-timer-overlay [class~="text-[#93A2B7]"] { color: #aebacb; }
+html.light .nx-timer-overlay [class~="text-[#C4CEDB]"] { color: #c4cedb; }
+
+html.light .nx-timer-overlay img[alt="NEXO"] { filter: none; }

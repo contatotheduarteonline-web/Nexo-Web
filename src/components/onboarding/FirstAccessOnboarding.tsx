@@ -56,7 +56,7 @@ const DEFAULT_AVAILABILITY: WeeklyAvailability = {
   dom: { enabled: false, hours: 0, minutes: 0 },
 };
 
-const DISCIPLINE_COLORS = ["#58A6FF", "#2BBF8A", "#F4B544", "#8B5CF6", "#EC4899", "#06B6D4", "#FF7A1A"];
+const DISCIPLINE_COLORS = ["#58A6FF", "#22C55E", "#F4B544", "#8B5CF6", "#EC4899", "#06B6D4", "#FF7A1A"];
 
 const normalizeKey = (v: string) =>
   (v || "")
@@ -491,7 +491,7 @@ export const FirstAccessOnboarding: React.FC = () => {
 
       // 3. O plano traz TODAS as disciplinas e tópicos do edital selecionado,
       // mesmo que o usuário tenha marcado apenas algumas na etapa Prioridades.
-      const colors = ["#58A6FF", "#2BBF8A", "#F4B544", "#8B5CF6", "#EC4899", "#06B6D4", "#F4B544"];
+      const colors = ["#58A6FF", "#22C55E", "#F4B544", "#8B5CF6", "#EC4899", "#06B6D4", "#F4B544"];
       const WEIGHT_NUMBERS: Record<DisciplineWeightLevel, number> = {
         muito_baixa: 1,
         baixa: 2,
@@ -749,7 +749,7 @@ export const FirstAccessOnboarding: React.FC = () => {
               type="button"
               id="btn-onboarding-back"
               onClick={handleBack}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#527DFF] hover:bg-[#FF7A1A] text-white font-semibold text-sm transition-all duration-200 cursor-pointer shadow-[0_6px_20px_rgba(255,107,0,0.25)]"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2ED3A6] hover:bg-[#FF7A1A] text-white font-semibold text-sm transition-all duration-200 cursor-pointer shadow-[0_6px_20px_rgba(255,107,0,0.25)]"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Voltar</span>
@@ -775,7 +775,7 @@ export const FirstAccessOnboarding: React.FC = () => {
             id="btn-onboarding-logout"
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#527DFF] hover:bg-[#FF7A1A] text-white font-semibold text-sm transition-all duration-200 cursor-pointer shadow-[0_6px_20px_rgba(255,107,0,0.25)]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2ED3A6] hover:bg-[#FF7A1A] text-white font-semibold text-sm transition-all duration-200 cursor-pointer shadow-[0_6px_20px_rgba(255,107,0,0.25)]"
             title="Sair da sua conta"
           >
             <LogOut className="w-4 h-4" />

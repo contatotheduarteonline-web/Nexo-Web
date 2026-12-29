@@ -41,7 +41,7 @@ const addDaysYmd = (base: string, days: number): string => {
 };
 
 const underlineInput =
-  "w-full border-0 border-b border-[#263447] bg-transparent px-1 py-1.5 text-sm text-white placeholder:text-[#718096] focus:border-[#7DA2FF] focus:outline-none rounded-none";
+  "w-full border-0 border-b border-[#263447] bg-transparent px-1 py-1.5 text-sm text-white placeholder:text-[#718096] focus:border-[#4AE3B8] focus:outline-none rounded-none";
 
 interface RegistroEstudoModalProps {
   open: boolean;
@@ -334,7 +334,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
               onClick={() => setDateMode(mode)}
               className={`rounded-md px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide transition ${
                 dateMode === mode
-                  ? "bg-[#527DFF] text-white"
+                  ? "bg-[#2ED3A6] text-white"
                   : "bg-[#111B2D] text-[#93A2B7] hover:bg-[#223149]"
               }`}
             >
@@ -346,7 +346,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
               type="date"
               value={customDate}
               onChange={(e) => setCustomDate(e.target.value)}
-              className="rounded-md border border-[#263447] bg-[#111B2D] px-2 py-1.5 text-xs text-white focus:border-[#7DA2FF] focus:outline-none"
+              className="rounded-md border border-[#263447] bg-[#111B2D] px-2 py-1.5 text-xs text-white focus:border-[#4AE3B8] focus:outline-none"
             />
           )}
         </div>
@@ -424,7 +424,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
                 {timer.isRunning && (
-                  <span className="text-[10px] font-semibold text-[#2BBF8A]">Contando…</span>
+                  <span className="text-[10px] font-semibold text-[#22C55E]">Contando…</span>
                 )}
               </div>
             )}
@@ -471,7 +471,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
               type="checkbox"
               checked={theoryCompleted}
               onChange={(e) => setTheoryCompleted(e.target.checked)}
-              className="h-3.5 w-3.5 rounded border-[#39475C] text-[#F4B544] focus:ring-[#7DA2FF]"
+              className="h-3.5 w-3.5 rounded border-[#39475C] text-[#F4B544] focus:ring-[#4AE3B8]"
             />
             Teoria finalizada
           </label>
@@ -482,7 +482,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
               checked={scheduleReviews}
               onChange={(e) => setScheduleReviews(e.target.checked)}
               disabled={!!review}
-              className="h-3.5 w-3.5 rounded border-[#39475C] text-[#F4B544] focus:ring-[#7DA2FF] disabled:opacity-50"
+              className="h-3.5 w-3.5 rounded border-[#39475C] text-[#F4B544] focus:ring-[#4AE3B8] disabled:opacity-50"
             />
             Programar revisões
           </label>
@@ -492,13 +492,13 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
               {chips.map((days) => (
                 <span
                   key={days}
-                  className="flex items-center gap-1 rounded-md border border-[#F4B544]/30 bg-[#527DFF]/10 px-2 py-1 text-[11px] font-bold text-[#F4B544]"
+                  className="flex items-center gap-1 rounded-md border border-brand/30 bg-brand/10 px-2 py-1 text-[11px] font-bold text-brand"
                 >
                   {days}d
                   <button
                     type="button"
                     onClick={() => setChips(chips.filter((c) => c !== days))}
-                    className="text-[#F4B544] hover:text-[#F4B544]"
+                    className="text-brand/70 transition hover:text-brand-hover"
                     title="Remover intervalo"
                   >
                     <X className="h-3 w-3" />
@@ -509,7 +509,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
                 type="button"
                 onClick={handleAddChip}
                 title="Adicionar intervalo"
-                className="flex h-6 w-6 items-center justify-center rounded-full bg-[#527DFF] text-white hover:bg-[#416CEB]"
+                className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2ED3A6] text-white hover:bg-[#17B287]"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
@@ -530,7 +530,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
                 value={totalQuestoes}
                 onChange={(e) => setTotalQuestoes(Math.max(0, parseInt(e.target.value) || 0))}
                 title="Total de questões (independente)"
-                className="w-14 border-0 border-b border-[#263447] bg-transparent py-1 text-center text-sm font-semibold text-white focus:border-[#7DA2FF] focus:outline-none"
+                className="w-14 border-0 border-b border-[#263447] bg-transparent py-1 text-center text-sm font-semibold text-white focus:border-[#4AE3B8] focus:outline-none"
               />
               <input
                 type="number"
@@ -538,7 +538,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
                 value={acertos}
                 onChange={(e) => setAcertos(Math.max(0, parseInt(e.target.value) || 0))}
                 title="Acertos (independente)"
-                className="w-14 border-0 border-b border-[#263447] bg-transparent py-1 text-center text-sm font-semibold text-[#2BBF8A] focus:border-[#7DA2FF] focus:outline-none"
+                className="w-14 border-0 border-b border-[#263447] bg-transparent py-1 text-center text-sm font-semibold text-[#22C55E] focus:border-[#4AE3B8] focus:outline-none"
               />
               <input
                 type="number"
@@ -546,7 +546,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
                 value={erros}
                 onChange={(e) => setErros(Math.max(0, parseInt(e.target.value) || 0))}
                 title="Erros (independente)"
-                className="w-14 border-0 border-b border-[#263447] bg-transparent py-1 text-center text-sm font-semibold text-[#F16D75] focus:border-[#7DA2FF] focus:outline-none"
+                className="w-14 border-0 border-b border-[#263447] bg-transparent py-1 text-center text-sm font-semibold text-[#F16D75] focus:border-[#4AE3B8] focus:outline-none"
               />
             </div>
           </div>
@@ -562,7 +562,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
                 value={pagesStart}
                 onChange={(e) => setPagesStart(e.target.value)}
                 placeholder="0"
-                className="w-14 border-0 border-b border-[#2A3A52] bg-transparent py-1 text-center text-sm font-semibold text-[#F5F7FB] placeholder:text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-none"
+                className="w-14 border-0 border-b border-[#2A3A52] bg-transparent py-1 text-center text-sm font-semibold text-[#F5F7FB] placeholder:text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-none"
               />
               <input
                 type="number"
@@ -570,7 +570,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
                 value={pagesEnd}
                 onChange={(e) => setPagesEnd(e.target.value)}
                 placeholder="0"
-                className="w-14 border-0 border-b border-[#2A3A52] bg-transparent py-1 text-center text-sm font-semibold text-[#F5F7FB] placeholder:text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-none"
+                className="w-14 border-0 border-b border-[#2A3A52] bg-transparent py-1 text-center text-sm font-semibold text-[#F5F7FB] placeholder:text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-none"
               />
             </div>
           </div>
@@ -585,21 +585,21 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
                 value={videoTitle}
                 onChange={(e) => setVideoTitle(e.target.value)}
                 placeholder="Vídeo 01"
-                className="w-full border-0 border-b border-[#263447] bg-transparent py-1 text-xs text-white placeholder:text-[#718096] focus:border-[#7DA2FF] focus:outline-none"
+                className="w-full border-0 border-b border-[#263447] bg-transparent py-1 text-xs text-white placeholder:text-[#718096] focus:border-[#4AE3B8] focus:outline-none"
               />
               <input
                 type="text"
                 value={videoStart}
                 onChange={(e) => setVideoStart(e.target.value)}
                 placeholder="00:00:00"
-                className="w-full border-0 border-b border-[#263447] bg-transparent py-1 text-xs text-white placeholder:text-[#718096] focus:border-[#7DA2FF] focus:outline-none"
+                className="w-full border-0 border-b border-[#263447] bg-transparent py-1 text-xs text-white placeholder:text-[#718096] focus:border-[#4AE3B8] focus:outline-none"
               />
               <input
                 type="text"
                 value={videoEnd}
                 onChange={(e) => setVideoEnd(e.target.value)}
                 placeholder="00:00:00"
-                className="w-full border-0 border-b border-[#263447] bg-transparent py-1 text-xs text-white placeholder:text-[#718096] focus:border-[#7DA2FF] focus:outline-none"
+                className="w-full border-0 border-b border-[#263447] bg-transparent py-1 text-xs text-white placeholder:text-[#718096] focus:border-[#4AE3B8] focus:outline-none"
               />
             </div>
           </div>
@@ -612,7 +612,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
             rows={2}
             value={comments}
             onChange={(e) => setComments(e.target.value)}
-            className="mt-1 w-full resize-y border-0 border-b border-[#263447] bg-transparent px-1 py-1.5 text-sm text-white focus:border-[#7DA2FF] focus:outline-none"
+            className="mt-1 w-full resize-y border-0 border-b border-[#263447] bg-transparent px-1 py-1.5 text-sm text-white focus:border-[#4AE3B8] focus:outline-none"
           />
         </div>
 
@@ -627,7 +627,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
               type="checkbox"
               checked={saveAndCreateNew}
               onChange={(e) => setSaveAndCreateNew(e.target.checked)}
-              className="h-3.5 w-3.5 rounded border-[#39475C] text-[#F4B544] focus:ring-[#7DA2FF]"
+              className="h-3.5 w-3.5 rounded border-[#39475C] text-[#F4B544] focus:ring-[#4AE3B8]"
             />
             Salvar e criar novo
           </label>
@@ -644,7 +644,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
               type="button"
               onClick={handleSave}
               disabled={saving || !disciplineId || !topicId}
-              className="rounded-lg bg-[#527DFF] px-8 py-2 text-sm font-bold text-white transition enabled:hover:bg-[#416CEB] disabled:cursor-not-allowed disabled:bg-[#527DFF]/40"
+              className="rounded-lg bg-[#2ED3A6] px-8 py-2 text-sm font-bold text-white transition enabled:hover:bg-[#17B287] disabled:cursor-not-allowed disabled:bg-[#2ED3A6]/40"
             >
               Salvar
             </button>
@@ -658,6 +658,7 @@ export const RegistroEstudoModal: React.FC<RegistroEstudoModalProps> = ({
       open={timerOverlayOpen}
       onClose={() => setTimerOverlayOpen(false)}
       disciplineName={overlayDisciplineName}
+      onReset={() => setTimeText("00:00:00")}
       onStop={(elapsedSeconds) => {
         setTimeText(
           `${Math.floor(elapsedSeconds / 3600)}:${String(Math.floor((elapsedSeconds % 3600) / 60)).padStart(2, "0")}:${String(elapsedSeconds % 60).padStart(2, "0")}`

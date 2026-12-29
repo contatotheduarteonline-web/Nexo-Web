@@ -52,7 +52,7 @@ export const Step10Organization: React.FC<Step10OrganizationProps> = ({
               onClick={() => onChange(card.id)}
               className={`p-4 sm:p-5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
                 isSelected
-                  ? "bg-[#1A2A4A] border-[#527DFF] shadow-[0_0_18px_rgba(82,125,255,0.18)]"
+                  ? "bg-[#0E3A31] border-[#2ED3A6] shadow-[0_0_18px_rgba(82,125,255,0.18)]"
                   : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
               }`}
             >
@@ -67,7 +67,7 @@ export const Step10Organization: React.FC<Step10OrganizationProps> = ({
                 </div>
                 <div
                   className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-1 transition-colors ${
-                    isSelected ? "border-[#527DFF] bg-[#527DFF] text-white" : "border-[#39475C] bg-transparent"
+                    isSelected ? "border-[#2ED3A6] bg-[#2ED3A6] text-white" : "border-[#39475C] bg-transparent"
                   }`}
                 >
                   <Check className={`w-3 h-3 ${isSelected ? "opacity-100" : "opacity-0"}`} />
@@ -76,7 +76,7 @@ export const Step10Organization: React.FC<Step10OrganizationProps> = ({
               <span
                 className={`inline-block mt-3 px-2.5 py-1 rounded-md text-[11px] font-semibold ${
                   isSelected
-                    ? "bg-[#527DFF]/20 text-[#7DA2FF]"
+                    ? "bg-[#2ED3A6]/20 text-[#4AE3B8]"
                     : "bg-[#111B2D] text-[#93A2B7]"
                 }`}
               >
@@ -94,7 +94,7 @@ export const Step10Organization: React.FC<Step10OrganizationProps> = ({
         onClick={() => onChange("indeciso")}
         className={`w-full flex items-center justify-between p-4 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
           value === "indeciso"
-            ? "bg-[#1A2A4A] border-[#527DFF]"
+            ? "bg-[#0E3A31] border-[#2ED3A6]"
             : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
         }`}
       >

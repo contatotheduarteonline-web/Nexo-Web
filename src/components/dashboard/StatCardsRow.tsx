@@ -83,10 +83,10 @@ export const StatCardsRow: React.FC<StatCardsRowProps> = ({ children }) => {
 
         <div className="mt-4 space-y-1">
           <div className="flex items-baseline gap-1.5">
-            <span className="num-condensed text-[16px] font-bold leading-none text-[#2BBF8A]">
+            <span className="num-condensed text-[16px] font-bold leading-none text-[#22C55E]">
               {totalQuestionsCorrect}
             </span>
-            <span className="text-[13px] font-medium text-[#2BBF8A]">Acertos</span>
+            <span className="text-[13px] font-medium text-[#22C55E]">Acertos</span>
           </div>
           <div className="flex items-baseline gap-1.5">
             <span className="num-condensed text-[16px] font-bold leading-none text-[#F16D75]">

@@ -122,7 +122,7 @@ export const EditalGamificationCard: React.FC = () => {
         <div className="flex items-center gap-4 sm:gap-5 self-start sm:self-center">
           {/* XP Pill */}
           <div className="flex flex-col items-end">
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#F4B544] dark:text-[#F4B544] bg-[#527DFF]/10 px-2 py-0.5 rounded-lg border border-[#F4B544]/20">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#F4B544] dark:text-[#F4B544] bg-[#2ED3A6]/10 px-2 py-0.5 rounded-lg border border-[#F4B544]/20">
               <Zap className="h-3 w-3 fill-amber-500" />
               {gamification.totalXp.toLocaleString("pt-BR")} XP
             </span>
@@ -207,14 +207,14 @@ export const EditalGamificationCard: React.FC = () => {
       <div className="pt-1">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
           <div className="flex items-center gap-2">
-            <div className="h-6 w-6 rounded-lg bg-[#527DFF]/15 text-[#F4B544] flex items-center justify-center">
+            <div className="h-6 w-6 rounded-lg bg-[#2ED3A6]/15 text-[#F4B544] flex items-center justify-center">
               <Award className="h-3.5 w-3.5" />
             </div>
             <div>
               <span className="text-xs font-semibold text-white dark:text-white">
                 Conquistas
               </span>
-              <span className="ml-2 text-[10px] font-semibold text-[#F4B544] bg-[#527DFF]/15 px-2 py-0.5 rounded-full">
+              <span className="ml-2 text-[10px] font-semibold text-[#F4B544] bg-[#2ED3A6]/15 px-2 py-0.5 rounded-full">
                 {gamification.unlockedBadgesCount} de {gamification.totalBadgesCount}
               </span>
             </div>
@@ -250,7 +250,7 @@ export const EditalGamificationCard: React.FC = () => {
                 onClick={() => setBadgeCategoryFilter(tab.key)}
                 className={`px-2 py-0.5 rounded-lg text-[11px] font-medium transition cursor-pointer ${
                   badgeCategoryFilter === tab.key
-                    ? "bg-[#527DFF] text-white shadow-2xs"
+                    ? "bg-[#2ED3A6] text-white shadow-2xs"
                     : "bg-slate-100 dark:bg-[#172235] text-white dark:text-white hover:bg-slate-200 dark:hover:bg-[#172235]"
                 }`}
               >
@@ -283,7 +283,7 @@ export const EditalGamificationCard: React.FC = () => {
                 <span className="text-white dark:text-white font-medium uppercase tracking-wider text-[8px]">
                   {badge.categoryLabel}
                 </span>
-                <span className="font-semibold text-[#F4B544] dark:text-[#F4B544] bg-[#527DFF]/10 px-1 py-0.2 rounded text-[9px]">
+                <span className="font-semibold text-[#F4B544] dark:text-[#F4B544] bg-[#2ED3A6]/10 px-1 py-0.2 rounded text-[9px]">
                   +{badge.xpReward} XP
                 </span>
               </div>
@@ -311,7 +311,7 @@ export const EditalGamificationCard: React.FC = () => {
               {/* Status Footer */}
               <div className="mt-2 w-full">
                 {badge.unlocked ? (
-                  <span className="inline-flex items-center gap-1 text-[9px] font-semibold text-[#F4B544] dark:text-[#F4B544] bg-[#527DFF]/10 px-1.5 py-0.5 rounded-md w-full justify-center">
+                  <span className="inline-flex items-center gap-1 text-[9px] font-semibold text-[#F4B544] dark:text-[#F4B544] bg-[#2ED3A6]/10 px-1.5 py-0.5 rounded-md w-full justify-center">
                     <Check className="h-2.5 w-2.5 stroke-[2.5]" />
                     Conquistada
                   </span>

@@ -1,150 +1,107 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useStudy } from "../../context/StudyContext";
-import {
-  PlanCreationMethod,
-  PlanOrganization,
-  PlanningMode,
+import type {
   CycleStep,
+  PlanCreationMethod,
+  PlanningMode,
+  StudyPlan,
   WeeklyScheduleBlock,
 } from "../../types";
-import { PASTEL_COLORS } from "./planShared";
+import { buildWeeklyPlan } from "../../lib/planScheduler";
+import { formatDurationRef } from "./planShared";
+import { WizardShell } from "./wizard/WizardShell";
+import { ChoiceStep } from "./wizard/ChoiceStep";
+import { FormatoStep } from "./wizard/FormatoStep";
+import { DisciplinasStep, type WizardDiscipline } from "./wizard/DisciplinasStep";
+import { RotinaStep } from "./wizard/RotinaStep";
+import { RatingStep } from "./wizard/RatingStep";
 import {
-  RotateCw,
-  CalendarDays,
-  ArrowRight,
-  ArrowLeft,
-  Check,
-  X,
-  HelpCircle,
-} from "lucide-react";
+  PeriodoStep,
+  examEveDate,
+  formatShortDate,
+  toDateInputValue,
+  type PeriodEndMode,
+  type PeriodStartMode,
+} from "./wizard/PeriodoStep";
+import { DistributionPreview, type DistributionRow } from "./wizard/DistributionPreview";
+import { BuildingOverlay } from "./wizard/BuildingOverlay";
+import {
+  DETAILED_STEPS,
+  IMPORTANCE_LABELS,
+  KNOWLEDGE_LABELS,
+  SIMPLE_STEPS,
+  type DisciplineConfig,
+  type WizardStep,
+  type WizardSummaryData,
+} from "./wizard/types";
 
 interface PlanejamentoWizardProps {
   onFinish?: () => void;
 }
 
-// ---------- Time input helpers ----------
-function decimalHoursToTimeString(hours: number): string {
-  const totalMinutes = Math.round((Number(hours) || 0) * 60);
-  const h = Math.floor(totalMinutes / 60);
-  const m = totalMinutes % 60;
-  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
-}
+const DEFAULT_AVAILABILITY: StudyPlan["dailyAvailability"] = {
+  seg: 2,
+  ter: 2,
+  qua: 2,
+  qui: 2,
+  sex: 2,
+  sab: 2,
+  dom: 0,
+};
 
-function parseTimeStringToDecimalHours(
-  input: string
-): { decimalHours: number; formattedStr: string } {
-  const cleaned = input.replace(/[^\d:]/g, "");
-  let hours = 0;
-  let minutes = 0;
+const STEP_COPY: Record<
+  WizardStep["key"],
+  { title: string; subtitle: string }
+> = {
+  formato: {
+    title: "Como você prefere organizar seus estudos?",
+    subtitle: "Dá para trocar depois, sem perder o que você já registrou.",
+  },
+  disciplinas: {
+    title: "Quais disciplinas entram no planejamento?",
+    subtitle: "Comece pelas sugeridas se estiver em dúvida.",
+  },
+  rotina: {
+    title: "Qual é a sua semana de estudos?",
+    subtitle: "É com base nisso que o Nexo distribui as disciplinas na sua semana.",
+  },
+  conhecimento: {
+    title: "Quanto você já conhece de cada disciplina?",
+    subtitle: "Quanto menos você domina, mais tempo a disciplina ganha no planejamento.",
+  },
+  peso: {
+    title: "Quanto cada disciplina pesa na prova?",
+    subtitle: "Consulte o edital ou provas anteriores. Se não souber, marque “Médio”.",
+  },
+  periodo: {
+    title: "Quando começa e até quando vai?",
+    subtitle: "O Nexo usa o período para distribuir o conteúdo até a reta final.",
+  },
+};
 
-  if (cleaned.includes(":")) {
-    const parts = cleaned.split(":");
-    hours = parseInt(parts[0], 10) || 0;
-    minutes = parseInt(parts[1], 10) || 0;
-  } else {
-    if (cleaned.length <= 2) {
-      hours = parseInt(cleaned, 10) || 0;
-    } else if (cleaned.length === 3) {
-      hours = parseInt(cleaned.slice(0, 1), 10) || 0;
-      minutes = parseInt(cleaned.slice(1), 10) || 0;
-    } else {
-      hours = parseInt(cleaned.slice(0, 2), 10) || 0;
-      minutes = parseInt(cleaned.slice(2, 4), 10) || 0;
-    }
-  }
+const withDuration = (minutes: number) => (minutes > 0 ? formatDurationRef(minutes) : "—");
 
-  if (minutes >= 60) {
-    hours += Math.floor(minutes / 60);
-    minutes = minutes % 60;
-  }
-  if (hours > 24 || (hours === 24 && minutes > 0)) {
-    hours = 24;
-    minutes = 0;
-  }
-
-  const decimalHours = hours + minutes / 60;
-  const formattedStr = `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
-  return { decimalHours, formattedStr };
-}
-
-function formatTimeStringOnType(val: string): string {
-  const digits = val.replace(/\D/g, "").slice(0, 4);
-  if (digits.length === 0) return "";
-  if (digits.length <= 2) return digits;
-  return `${digits.slice(0, 2)}:${digits.slice(2)}`;
-}
-
-const STEPS = [
-  { num: 1, label: "Organização" },
-  { num: 2, label: "Disciplinas" },
-  { num: 3, label: "Relevância" },
-  { num: 4, label: "Horários" },
-];
-
-const DAY_ROWS = [
-  { key: "dom", label: "DOM" },
-  { key: "seg", label: "SEG" },
-  { key: "ter", label: "TER" },
-  { key: "qua", label: "QUA" },
-  { key: "qui", label: "QUI" },
-  { key: "sex", label: "SEX" },
-  { key: "sab", label: "SÁB" },
-] as const;
-
-const MIN_OPTIONS = [
-  { label: "30min", value: 30 },
-  { label: "45min", value: 45 },
-  { label: "1h", value: 60 },
-];
-
-const MAX_OPTIONS = [
-  { label: "1h", value: 60 },
-  { label: "1h30min", value: 90 },
-  { label: "2h", value: 120 },
-];
-
-// Simple stylized kanban-board illustration for the choice screen
-const KanbanIllustration: React.FC = () => (
-  <svg viewBox="0 0 340 190" className="mx-auto h-44 w-auto" fill="none">
-    {/* Board */}
-    <rect x="72" y="16" width="196" height="152" rx="10" fill="#111B2D" stroke="#39414F" strokeWidth="2" />
-    <line x1="137" y1="20" x2="137" y2="164" stroke="#39414F" strokeWidth="1.5" />
-    <line x1="202" y1="20" x2="202" y2="164" stroke="#39414F" strokeWidth="1.5" />
-    {/* Sticky notes */}
-    <rect x="83" y="28" width="42" height="26" rx="3" fill="#A3E4D7" />
-    <rect x="83" y="60" width="42" height="26" rx="3" fill="#F7DC6F" />
-    <rect x="83" y="92" width="42" height="26" rx="3" fill="#F5CBA7" />
-    <rect x="148" y="28" width="42" height="26" rx="3" fill="#A2C2F5" />
-    <rect x="148" y="60" width="42" height="26" rx="3" fill="#F1948A" />
-    <rect x="213" y="28" width="42" height="26" rx="3" fill="#A2C2F5" />
-    <rect x="213" y="60" width="42" height="26" rx="3" fill="#F7DC6F" />
-    <rect x="213" y="92" width="42" height="26" rx="3" fill="#A3E4D7" />
-    {/* Left figure */}
-    <circle cx="36" cy="112" r="10" fill="#718096" />
-    <rect x="24" y="126" width="24" height="42" rx="11" fill="#39475C" />
-    {/* Right figure */}
-    <circle cx="306" cy="104" r="10" fill="#93A2B7" />
-    <rect x="294" y="118" width="24" height="42" rx="11" fill="#718096" />
-  </svg>
-);
-
+/**
+ * Wizard "Criar planejamento": modal em duas colunas com as etapas de formato,
+ * disciplinas, rotina, conhecimento, peso na prova e período. A grade é montada
+ * pelo motor único (`planScheduler`), que preenche cada dia até o tempo
+ * configurado e mantém cada bloco entre o mínimo e o máximo de sessão.
+ */
 export const PlanejamentoWizard: React.FC<PlanejamentoWizardProps> = ({ onFinish }) => {
-  const { activeEdital, activePlan, updateStudyPlan, setActiveTab } = useStudy();
+  const { activeEdital, activePlan, updateStudyPlan } = useStudy();
+  const disciplines = useMemo(() => activeEdital?.disciplines || [], [activeEdital]);
 
-  const [stage, setStage] = useState<"choice" | "steps">(activePlan ? "steps" : "choice");
-  const [currentStep, setCurrentStep] = useState<number>(1);
-  const [planningMode, setPlanningMode] = useState<PlanningMode>("CYCLE");
-  const [creationMethod, setCreationMethod] = useState<PlanCreationMethod>("manual");
+  const [stage, setStage] = useState<"choice" | "steps" | "building">("choice");
+  const [wizardMode, setWizardMode] = useState<"simple" | "detailed">("detailed");
+  const [stepIndex, setStepIndex] = useState(0);
+  const [creationMethod, setCreationMethod] = useState<PlanCreationMethod>("automatico");
 
-  const [dailyAvailability, setDailyAvailability] = useState({
-    seg: 3,
-    ter: 3,
-    qua: 3,
-    qui: 3,
-    sex: 3,
-    sab: 4,
-    dom: 0,
-  });
+  const [planningMode, setPlanningMode] = useState<PlanningMode>("WEEKLY");
+  const [topicSelection, setTopicSelection] = useState<"suggested" | "manual">("suggested");
+  const [config, setConfig] = useState<Record<string, DisciplineConfig>>({});
+
+  const [dailyAvailability, setDailyAvailability] =
+    useState<StudyPlan["dailyAvailability"]>(DEFAULT_AVAILABILITY);
   const [dayEnabled, setDayEnabled] = useState<Record<string, boolean>>({
     seg: true,
     ter: true,
@@ -154,793 +111,466 @@ export const PlanejamentoWizard: React.FC<PlanejamentoWizardProps> = ({ onFinish
     sab: true,
     dom: false,
   });
-  const [dailyTimeStrings, setDailyTimeStrings] = useState<Record<string, string>>({
-    seg: "03:00",
-    ter: "03:00",
-    qua: "03:00",
-    qui: "03:00",
-    sex: "03:00",
-    sab: "04:00",
-    dom: "00:00",
-  });
-
-  const [minSessionMinutes, setMinSessionMinutes] = useState<number>(30);
+  const [minSessionMinutes, setMinSessionMinutes] = useState<number>(45);
   const [maxSessionMinutes, setMaxSessionMinutes] = useState<number>(90);
 
-  const [priorityConfig, setPriorityConfig] = useState<
-    Record<string, { importance: number; knowledgeLevel: number; enabled: boolean }>
-  >({});
+  const [startMode, setStartMode] = useState<PeriodStartMode>("today");
+  const [startDate, setStartDate] = useState<string>(toDateInputValue(new Date()));
+  const [endMode, setEndMode] = useState<PeriodEndMode>("none");
+  const [endDate, setEndDate] = useState<string>("");
 
-  const disciplines = activeEdital?.disciplines || [];
-
-  // Initialize data from activePlan or defaults
+  // ---------- Estado inicial a partir do plano ativo ----------
   useEffect(() => {
-    if (activePlan) {
-      if (activePlan.planningMode) {
-        setPlanningMode(activePlan.planningMode);
-      } else if (activePlan.organizationType) {
-        setPlanningMode(activePlan.organizationType === "semanal" ? "WEEKLY" : "CYCLE");
-      }
-      if (activePlan.creationMethod) setCreationMethod(activePlan.creationMethod);
-      if (activePlan.dailyAvailability) {
-        setDailyAvailability(activePlan.dailyAvailability);
-        const timeStrings: Record<string, string> = {};
-        const enabled: Record<string, boolean> = {};
-        Object.entries(activePlan.dailyAvailability).forEach(([dayKey, val]) => {
-          timeStrings[dayKey] = decimalHoursToTimeString(Number(val) || 0);
-          enabled[dayKey] = (Number(val) || 0) > 0;
-        });
-        setDailyTimeStrings(timeStrings);
-        setDayEnabled(enabled);
-      }
-      if (activePlan.minSessionMinutes) setMinSessionMinutes(activePlan.minSessionMinutes);
-      if (activePlan.maxSessionMinutes) setMaxSessionMinutes(activePlan.maxSessionMinutes);
-
-      const map: Record<string, { importance: number; knowledgeLevel: number; enabled: boolean }> =
-        {};
-      const hasBlocks =
-        (activePlan.cycle || []).length > 0 ||
-        (activePlan.weeklySchedule || []).length > 0;
-      disciplines.forEach((d) => {
-        const existing = (activePlan.cycle || []).find((s) => s.disciplineId === d.id);
-        map[d.id] = {
-          importance: existing?.importance || (d.weight === 3 ? 5 : d.weight === 2 ? 3 : 2),
-          knowledgeLevel: existing?.knowledgeLevel || 3,
-          enabled: hasBlocks
-            ? (activePlan.cycle || []).some((s) => s.disciplineId === d.id) ||
-              (activePlan.weeklySchedule || []).some((b) => b.disciplineId === d.id)
-            : true,
-        };
+    if (!activePlan) return;
+    if (activePlan.planningMode) setPlanningMode(activePlan.planningMode);
+    else if (activePlan.organizationType)
+      setPlanningMode(activePlan.organizationType === "semanal" ? "WEEKLY" : "CYCLE");
+    if (activePlan.creationMethod) setCreationMethod(activePlan.creationMethod);
+    if (activePlan.topicSelection) setTopicSelection(activePlan.topicSelection);
+    if (activePlan.dailyAvailability) {
+      setDailyAvailability(activePlan.dailyAvailability);
+      const enabled: Record<string, boolean> = {};
+      Object.entries(activePlan.dailyAvailability).forEach(([dayKey, value]) => {
+        enabled[dayKey] = (Number(value) || 0) > 0;
       });
-      setPriorityConfig(map);
-    } else {
-      const map: Record<string, { importance: number; knowledgeLevel: number; enabled: boolean }> =
-        {};
-      disciplines.forEach((d) => {
-        map[d.id] = {
-          importance: d.weight === 3 ? 5 : d.weight === 2 ? 3 : 2,
-          knowledgeLevel: 3,
-          enabled: true,
-        };
-      });
-      setPriorityConfig(map);
+      setDayEnabled(enabled);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activePlan, activeEdital]);
+    if (activePlan.minSessionMinutes) setMinSessionMinutes(activePlan.minSessionMinutes);
+    if (activePlan.maxSessionMinutes) setMaxSessionMinutes(activePlan.maxSessionMinutes);
+    if (activePlan.startDate) setStartDate(activePlan.startDate);
+    if (activePlan.examDate) {
+      setEndMode(activePlan.endDate ? "custom" : "examEve");
+      setEndDate(activePlan.endDate || examEveDate(activePlan.examDate));
+    }
+  }, [activePlan]);
 
-  const totalWeeklyHours = useMemo(() => {
-    return (Object.values(dailyAvailability) as number[]).reduce(
-      (a: number, b: number) => a + (Number(b) || 0),
-      0
+  useEffect(() => {
+    const hasBlocks =
+      (activePlan?.weeklySchedule || []).length > 0 || (activePlan?.cycle || []).length > 0;
+    const next: Record<string, DisciplineConfig> = {};
+    disciplines.forEach((disc) => {
+      const cycleStep = (activePlan?.cycle || []).find((step) => step.disciplineId === disc.id);
+      const inSchedule = (activePlan?.weeklySchedule || []).some(
+        (block) => block.disciplineId === disc.id
+      );
+      next[disc.id] = {
+        importance:
+          cycleStep?.importance ?? (disc.weight === 3 ? 5 : disc.weight === 2 ? 3 : 2),
+        knowledge: cycleStep?.knowledgeLevel ?? disc.knowledgeLevel ?? 3,
+        enabled: hasBlocks ? Boolean(inSchedule || cycleStep) : false,
+      };
+    });
+    setConfig(next);
+  }, [activePlan, disciplines]);
+
+  // ---------- Derivados ----------
+  const steps = wizardMode === "simple" ? SIMPLE_STEPS : DETAILED_STEPS;
+  const step = steps[Math.min(stepIndex, steps.length - 1)];
+
+  const disciplineIndex = useMemo(() => {
+    const map = new Map<string, number>();
+    disciplines.forEach((disc, index) => map.set(disc.id, index));
+    return map;
+  }, [disciplines]);
+
+  // Sugeridas: disciplinas de maior peso no edital. Quando o edital não traz
+  // pesos altos, sugerimos a metade com mais peso e mais assuntos.
+  const suggestedIds = useMemo(() => {
+    const topics = activeEdital?.topics || [];
+    const strong = disciplines.filter(
+      (disc) => disc.priority === "alta" || (disc.weight || 1) >= 3
     );
-  }, [dailyAvailability]);
+    if (strong.length > 0) return new Set(strong.map((disc) => disc.id));
 
-  // ---------- Motor de cálculo ----------
-  const enabledDisciplines = useMemo(() => {
-    return disciplines.filter((d) => priorityConfig[d.id]?.enabled !== false);
-  }, [disciplines, priorityConfig]);
+    const topicCount = (disciplineId: string) =>
+      topics.filter((topic) => topic.disciplineId === disciplineId).length;
+    const ranked = [...disciplines].sort(
+      (a, b) => (b.weight || 1) - (a.weight || 1) || topicCount(b.id) - topicCount(a.id)
+    );
+    return new Set(ranked.slice(0, Math.ceil(ranked.length / 2)).map((disc) => disc.id));
+  }, [disciplines, activeEdital]);
 
-  const calculatedScores = useMemo(() => {
-    return enabledDisciplines.map((disc) => {
-      const config = priorityConfig[disc.id] || {
-        importance: disc.weight === 3 ? 5 : disc.weight === 2 ? 3 : 2,
-        knowledgeLevel: 3,
-        enabled: true,
-      };
-      const score = config.importance * (6 - config.knowledgeLevel);
-      return {
-        discipline: disc,
-        importance: config.importance,
-        knowledgeLevel: config.knowledgeLevel,
-        score: Math.max(1, score),
-      };
-    });
-  }, [enabledDisciplines, priorityConfig]);
-
-  const totalScore = useMemo(
-    () => calculatedScores.reduce((acc, item) => acc + item.score, 0) || 1,
-    [calculatedScores]
-  );
-
-  const calculatedDistribution = useMemo(() => {
-    const totalWeeklyMinutes = totalWeeklyHours * 60;
-    if (calculatedScores.length === 0 || totalWeeklyMinutes === 0) return [];
-
-    const minSessionLimit = Math.max(1, minSessionMinutes || 30);
-    const maxSessionLimit = Math.max(minSessionLimit, maxSessionMinutes || 90);
-    const canGiveMinimumToAll = totalWeeklyMinutes >= calculatedScores.length * minSessionLimit;
-
-    // Reserva o mínimo por disciplina quando a carga semanal permite e distribui
-    // todo o tempo restante proporcionalmente ao peso de cada matéria.
-    const remainingMinutes = canGiveMinimumToAll
-      ? totalWeeklyMinutes - calculatedScores.length * minSessionLimit
-      : totalWeeklyMinutes;
-    const allocationBase = calculatedScores.map((item) => {
-      const proportional = (item.score / totalScore) * remainingMinutes;
-      return {
-        ...item,
-        weightPercentage: Math.round((item.score / totalScore) * 100),
-        exactExtra: proportional,
-        extraMinutes: Math.floor(proportional),
-        totalMinutes: (canGiveMinimumToAll ? minSessionLimit : 0) + Math.floor(proportional),
-      };
-    });
-    let unassignedMinutes = totalWeeklyMinutes - allocationBase.reduce((sum, item) => sum + item.totalMinutes, 0);
-    allocationBase
-      .map((item, index) => ({ index, remainder: item.exactExtra - item.extraMinutes, score: item.score }))
-      .sort((a, b) => b.remainder - a.remainder || b.score - a.score)
-      .slice(0, Math.max(0, unassignedMinutes))
-      .forEach(({ index }) => { allocationBase[index].totalMinutes += 1; });
-
-    return allocationBase.map((item) => {
-      const blockCount = Math.max(1, Math.ceil(item.totalMinutes / maxSessionLimit));
-      const minutesPerBlock = Math.round(item.totalMinutes / blockCount);
-      return { ...item, blockCount, minutesPerBlock };
-    });
-  }, [calculatedScores, totalScore, totalWeeklyHours, minSessionMinutes, maxSessionMinutes]);
-
-  // Distribution badges sorted by percentage (highest first) for display
-  const sortedDistribution = useMemo(
+  const wizardDisciplines = useMemo<WizardDiscipline[]>(
     () =>
-      [...calculatedDistribution].sort(
-        (a, b) => b.weightPercentage - a.weightPercentage
-      ),
-    [calculatedDistribution]
+      disciplines.map((disc, index) => ({
+        id: disc.id,
+        name: disc.name,
+        index,
+        suggested: suggestedIds.has(disc.id),
+      })),
+    [disciplines, suggestedIds]
   );
 
-  // Generated automated cycle steps (interleaving subjects)
-  const generatedCycle = useMemo(() => {
-    if (calculatedDistribution.length === 0) return [];
+  const enabledDisciplines = useMemo(
+    () => wizardDisciplines.filter((disc) => config[disc.id]?.enabled),
+    [wizardDisciplines, config]
+  );
 
-    // Higher-weight disciplines come first in the cycle
-    const pools: Array<{ disciplineId: string; minutes: number; remaining: number }> =
-      [...calculatedDistribution]
-        .sort((a, b) => b.weightPercentage - a.weightPercentage)
-        .map((d) => ({
-        disciplineId: d.discipline.id,
-        minutes: d.minutesPerBlock,
-        remaining: d.blockCount,
+  const totalWeeklyMinutes = useMemo(
+    () =>
+      (Object.values(dailyAvailability) as number[]).reduce(
+        (acc, value) => acc + Math.round((Number(value) || 0) * 60),
+        0
+      ),
+    [dailyAvailability]
+  );
+
+  const schedule = useMemo(
+    () =>
+      buildWeeklyPlan({
+        disciplines: enabledDisciplines.map((disc) => ({
+          id: disc.id,
+          importance: config[disc.id]?.importance ?? 3,
+          knowledgeLevel: config[disc.id]?.knowledge ?? 3,
+        })),
+        dailyAvailability,
+        minSessionMinutes,
+        maxSessionMinutes,
+      }),
+    [enabledDisciplines, config, dailyAvailability, minSessionMinutes, maxSessionMinutes]
+  );
+
+  const distributionRows = useMemo<DistributionRow[]>(
+    () =>
+      schedule.allocation.map((item) => ({
+        disciplineId: item.disciplineId,
+        name: disciplines.find((disc) => disc.id === item.disciplineId)?.name || "Disciplina",
+        index: disciplineIndex.get(item.disciplineId) ?? 0,
+        minutes: item.totalMinutes,
+        percentage: item.weightPercentage,
+      })),
+    [schedule, disciplines, disciplineIndex]
+  );
+
+  const periodLabel = useMemo(() => {
+    if (endMode === "none" || !endDate) return "—";
+    return `${formatShortDate(startDate)} → ${formatShortDate(endDate)}`;
+  }, [endMode, endDate, startDate]);
+
+  const summary: WizardSummaryData = useMemo(
+    () => ({
+      formato: planningMode === "WEEKLY" ? "Quadro semanal" : "Ciclo de estudos",
+      assuntos: topicSelection === "suggested" ? "Sugeridos" : "Eu escolho",
+      disciplinas: enabledDisciplines.length,
+      porSemana: withDuration(totalWeeklyMinutes),
+      periodo: periodLabel,
+    }),
+    [planningMode, topicSelection, enabledDisciplines.length, totalWeeklyMinutes, periodLabel]
+  );
+
+  // ---------- Handlers ----------
+  const updateDisciplineConfig = (disciplineId: string, patch: Partial<DisciplineConfig>) =>
+    setConfig((prev) => ({
+      ...prev,
+      [disciplineId]: {
+        importance: prev[disciplineId]?.importance ?? 3,
+        knowledge: prev[disciplineId]?.knowledge ?? 3,
+        enabled: prev[disciplineId]?.enabled ?? true,
+        ...patch,
+      },
+    }));
+
+  const toggleDay = (dayKey: string, enabled: boolean) => {
+    setDayEnabled((prev) => ({ ...prev, [dayKey]: enabled }));
+    setDailyAvailability((prev) => ({
+      ...prev,
+      [dayKey]: enabled ? Number(prev[dayKey as keyof StudyPlan["dailyAvailability"]]) || 2 : 0,
+    }));
+  };
+
+  const changeDay = (dayKey: string, minutes: number) => {
+    setDailyAvailability((prev) => ({ ...prev, [dayKey]: minutes / 60 }));
+    setDayEnabled((prev) => ({ ...prev, [dayKey]: minutes > 0 }));
+  };
+
+  const changeMinSession = (value: number) => {
+    setMinSessionMinutes(value);
+    if (value > maxSessionMinutes) setMaxSessionMinutes(value);
+  };
+
+  const changeMaxSession = (value: number) => {
+    setMaxSessionMinutes(value);
+    if (value < minSessionMinutes) setMinSessionMinutes(value);
+  };
+
+  const chooseMode = (mode: "simple" | "detailed") => {
+    setWizardMode(mode);
+    setCreationMethod("automatico");
+    setStepIndex(0);
+    setStage("steps");
+  };
+
+  const chooseManual = () => {
+    setWizardMode("detailed");
+    setCreationMethod("manual");
+    setTopicSelection("manual");
+    setConfig((prev) => {
+      const next: Record<string, DisciplineConfig> = {};
+      Object.entries(prev).forEach(([id, value]) => {
+        next[id] = { ...(value as DisciplineConfig), enabled: false };
+      });
+      return next;
+    });
+    setStepIndex(0);
+    setStage("steps");
+  };
+
+  const goNext = () => {
+    if (stepIndex >= steps.length - 1) {
+      setStage("building");
+      return;
+    }
+    setStepIndex((prev) => prev + 1);
+  };
+
+  const goBack = () => {
+    if (stepIndex === 0) {
+      setStage("choice");
+      return;
+    }
+    setStepIndex((prev) => prev - 1);
+  };
+
+  const handleFinish = useCallback(() => {
+    if (activePlan) {
+      const organizationType = planningMode === "WEEKLY" ? "semanal" : "ciclo";
+
+      const generatedCycle: CycleStep[] = schedule.cycle.map((cycleStep) => ({
+        id: `step-auto-${cycleStep.order}-${cycleStep.disciplineId}`,
+        disciplineId: cycleStep.disciplineId,
+        targetMinutes: cycleStep.targetMinutes,
+        order: cycleStep.order,
+        importance: config[cycleStep.disciplineId]?.importance,
+        knowledgeLevel: config[cycleStep.disciplineId]?.knowledge,
+        weightPercentage: distributionRows.find(
+          (row) => row.disciplineId === cycleStep.disciplineId
+        )?.percentage,
       }));
 
-    const result: CycleStep[] = [];
-    let order = 1;
-    let hasMore = true;
+      const generatedWeeklySchedule: WeeklyScheduleBlock[] = schedule.weeklySchedule.map(
+        (block) => ({
+          id: `wb-auto-${block.day}-${block.order}-${block.disciplineId}`,
+          day: block.day,
+          disciplineId: block.disciplineId,
+          targetMinutes: block.targetMinutes,
+          order: block.order,
+        })
+      );
 
-    while (hasMore) {
-      hasMore = false;
-      for (const pool of pools) {
-        if (pool.remaining > 0) {
-          hasMore = true;
-          const cfg = priorityConfig[pool.disciplineId];
-          result.push({
-            id: `step-auto-${order}-${Date.now()}`,
-            disciplineId: pool.disciplineId,
-            targetMinutes: pool.minutes,
-            order,
-            importance: cfg?.importance || 3,
-            knowledgeLevel: cfg?.knowledgeLevel || 3,
-            weightPercentage: Math.round(
-              ((cfg?.importance || 3) * (6 - (cfg?.knowledgeLevel || 3)) / totalScore) * 100
-            ),
-          });
-          pool.remaining--;
-          order++;
-        }
-      }
+      updateStudyPlan(activePlan.id, {
+        planningMode,
+        organizationType,
+        creationMethod,
+        topicSelection,
+        weeklyGoalHours: Math.round((totalWeeklyMinutes / 60) * 10) / 10,
+        minSessionMinutes,
+        maxSessionMinutes,
+        dailyAvailability,
+        cycle: generatedCycle.length > 0 ? generatedCycle : activePlan.cycle,
+        weeklySchedule:
+          generatedWeeklySchedule.length > 0
+            ? generatedWeeklySchedule
+            : activePlan.weeklySchedule,
+        startDate,
+        endDate: endMode === "none" ? undefined : endDate,
+      });
     }
-    return result;
-  }, [calculatedDistribution, priorityConfig, totalScore]);
+    onFinish?.();
+  }, [
+    activePlan,
+    planningMode,
+    creationMethod,
+    topicSelection,
+    totalWeeklyMinutes,
+    minSessionMinutes,
+    maxSessionMinutes,
+    dailyAvailability,
+    schedule,
+    config,
+    distributionRows,
+    startDate,
+    endDate,
+    endMode,
+    updateStudyPlan,
+    onFinish,
+  ]);
 
-  // Generated weekly schedule blocks (distributing across days)
-  const generatedWeeklySchedule = useMemo(() => {
-    if (calculatedDistribution.length === 0 || generatedCycle.length === 0) return [];
+  const canAdvance =
+    step.key === "disciplinas"
+      ? enabledDisciplines.length > 0
+      : step.key === "rotina"
+      ? totalWeeklyMinutes > 0 && minSessionMinutes <= maxSessionMinutes
+      : true;
 
-    const days = ["seg", "ter", "qua", "qui", "sex", "sab", "dom"] as const;
-    const minSessionLimit = minSessionMinutes || 30;
-    const blocks: WeeklyScheduleBlock[] = [];
-    let cycleIdx = 0;
-
-    days.forEach((day) => {
-      const dayHours = dailyAvailability[day] || 0;
-      let dayMinutesLeft = dayHours * 60;
-      let dayOrder = 1;
-
-      // A block is only placed if it still respects the minimum session time
-      while (dayMinutesLeft >= minSessionLimit && generatedCycle.length > 0) {
-        const step = generatedCycle[cycleIdx % generatedCycle.length];
-        const blockDuration = Math.min(step.targetMinutes, dayMinutesLeft);
-        if (blockDuration < minSessionLimit) break;
-
-        blocks.push({
-          id: `wb-auto-${day}-${dayOrder}-${Date.now()}`,
-          day,
-          disciplineId: step.disciplineId,
-          targetMinutes: blockDuration,
-          order: dayOrder,
-        });
-
-        dayMinutesLeft -= blockDuration;
-        cycleIdx++;
-        dayOrder++;
-      }
-    });
-
-    return blocks;
-  }, [generatedCycle, dailyAvailability, minSessionMinutes]);
-
-  const handleSaveAndApply = () => {
-    if (!activePlan) return;
-
-    const organizationType: PlanOrganization = planningMode === "WEEKLY" ? "semanal" : "ciclo";
-
-    updateStudyPlan(activePlan.id, {
-      planningMode,
-      organizationType,
-      creationMethod,
-      weeklyGoalHours: totalWeeklyHours,
-      minSessionMinutes,
-      maxSessionMinutes,
-      dailyAvailability,
-      cycle: generatedCycle.length > 0 ? generatedCycle : activePlan.cycle,
-      weeklySchedule:
-        generatedWeeklySchedule.length > 0
-          ? generatedWeeklySchedule
-          : activePlan.weeklySchedule,
-    });
-
-    if (onFinish) {
-      onFinish();
-    } else {
-      setActiveTab("planejamento");
-    }
-  };
-
-  // ---------- Time input handlers ----------
-  const handleTimeChange = (dayKey: string, raw: string) => {
-    const masked = formatTimeStringOnType(raw);
-    setDailyTimeStrings((prev) => ({ ...prev, [dayKey]: masked }));
-    if (masked.length >= 4) {
-      const parsed = parseTimeStringToDecimalHours(masked);
-      setDailyAvailability((prev) => ({ ...prev, [dayKey]: parsed.decimalHours }));
-    }
-  };
-
-  const handleTimeBlur = (dayKey: string) => {
-    const parsed = parseTimeStringToDecimalHours(dailyTimeStrings[dayKey] || "00:00");
-    setDailyTimeStrings((prev) => ({ ...prev, [dayKey]: parsed.formattedStr }));
-    setDailyAvailability((prev) => ({ ...prev, [dayKey]: parsed.decimalHours }));
-  };
-
-  const toggleDay = (dayKey: string, checked: boolean) => {
-    setDayEnabled((prev) => ({ ...prev, [dayKey]: checked }));
-    if (!checked) {
-      setDailyAvailability((prev) => ({ ...prev, [dayKey]: 0 }));
-      setDailyTimeStrings((prev) => ({ ...prev, [dayKey]: "00:00" }));
-    } else if (!(dailyAvailability[dayKey as keyof typeof dailyAvailability] > 0)) {
-      setDailyAvailability((prev) => ({ ...prev, [dayKey]: 1 }));
-      setDailyTimeStrings((prev) => ({ ...prev, [dayKey]: "01:00" }));
-    }
-  };
-
-  const footerBtnBase =
-    "rounded-xl px-5 py-2.5 text-xs font-bold transition cursor-pointer flex items-center gap-2";
-  const btnPrimary = `${footerBtnBase} bg-[#527DFF] text-white hover:bg-[#416CEB] active:scale-95`;
-  const btnSecondary = `${footerBtnBase} border border-[#39475C] text-[#718096] hover:bg-slate-50 dark:bg-[#172235] dark:text-white dark:hover:bg-[#172235]`;
-
-  // =========================================================================
-  // CHOICE SCREEN: Manual vs Ajuda do Nexo
-  // =========================================================================
-  if (stage === "choice") {
+  // ---------- Telas ----------
+  if (stage === "building") {
     return (
-      <div className="mx-auto max-w-2xl">
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-8 shadow-sm dark:border-[#263447] dark:bg-[#1D2B40]">
-          <div className="flex items-start justify-between">
-            <h2 className="font-condensed text-2xl font-bold uppercase text-[#0B1120] dark:text-white">
-              Criar Planejamento
-            </h2>
-            {activePlan && (
-              <button
-                type="button"
-                onClick={onFinish}
-                className="rounded-lg p-1 text-[#93A2B7] hover:text-[#718096] dark:hover:text-white"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            )}
-          </div>
-
-          <p className="mt-6 text-center text-sm text-[#718096] dark:text-[#C4CEDB]">
-            Como você deseja criar o seu Planejamento? De forma{" "}
-            <strong className="text-[#0B1120] dark:text-white">manual</strong>, ou prefere a
-            ajuda do <strong className="text-[#F4B544]">Nexo</strong>?
-          </p>
-
-          <div className="mt-6">
-            <KanbanIllustration />
-          </div>
-
-          <div className="mt-6 flex flex-col items-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                setCreationMethod("automatico");
-                setStage("steps");
-              }}
-              className="w-full max-w-xs rounded-xl bg-[#527DFF] px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#416CEB] active:scale-95 transition cursor-pointer"
-            >
-              Quero Ajuda do Nexo
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setCreationMethod("manual");
-                setStage("steps");
-              }}
-              className="text-xs text-[#718096] underline underline-offset-4 hover:text-[#172235] dark:text-[#93A2B7] dark:hover:text-white"
-            >
-              Criar de Forma Manual
-            </button>
-          </div>
-        </div>
-      </div>
+      <BuildingOverlay
+        disciplineCount={enabledDisciplines.length}
+        weeklyLabel={withDuration(totalWeeklyMinutes)}
+        minSessionMinutes={minSessionMinutes}
+        maxSessionMinutes={maxSessionMinutes}
+        onComplete={handleFinish}
+      />
     );
   }
 
-  // =========================================================================
-  // 4-STEP WIZARD
-  // =========================================================================
+  if (stage === "choice") {
+    return (
+      <WizardShell
+        steps={SIMPLE_STEPS}
+        currentIndex={0}
+        summary={{
+          formato: "—",
+          assuntos: "—",
+          disciplinas: summary.disciplinas,
+          porSemana: summary.porSemana,
+          periodo: "—",
+        }}
+        eyebrow="Criar planejamento"
+        title="Como você quer montar seu planejamento?"
+        subtitle="Nos dois caminhos o Nexo monta a rotina para você."
+        onClose={() => onFinish?.()}
+      >
+        <ChoiceStep onChoose={chooseMode} onManual={chooseManual} />
+      </WizardShell>
+    );
+  }
+
   return (
-    <div className="mx-auto max-w-4xl space-y-4">
-      {/* Header + Stepper */}
-      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-[#263447] dark:bg-[#1D2B40]">
-        <div className="flex items-center justify-between">
-          <h2 className="font-condensed text-xl font-bold uppercase text-[#0B1120] dark:text-white">
-            {activePlan ? "Editar" : "Criar"} Planejamento
-          </h2>
-          {activePlan && (
-            <button
-              type="button"
-              onClick={onFinish}
-              className="rounded-lg p-1 text-[#93A2B7] hover:text-[#718096] dark:hover:text-white"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          )}
-        </div>
-
-        {/* Stepper */}
-        <div className="mt-6 flex items-start">
-          {STEPS.map((s, idx) => {
-            const isActive = currentStep === s.num;
-            const isDone = currentStep > s.num;
-            return (
-              <React.Fragment key={s.num}>
-                <div className="flex w-20 flex-col items-center gap-1.5">
-                  <div
-                    className={`num-condensed flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-bold transition ${
-                      isActive
-                        ? "bg-[#527DFF] text-white shadow-sm"
-                        : isDone
-                        ? "border border-[#F4B544] bg-[#527DFF]/15 text-[#F4B544]"
-                        : "border border-[#39475C] text-[#93A2B7] dark:border-[#223149] dark:text-[#718096]"
-                    }`}
-                  >
-                    {String(s.num).padStart(2, "0")}
-                  </div>
-                  <span
-                    className={`text-[10px] font-semibold uppercase tracking-wide ${
-                      isActive
-                        ? "text-[#0B1120] dark:text-white"
-                        : "text-[#93A2B7] dark:text-[#718096]"
-                    }`}
-                  >
-                    {s.label}
-                  </span>
-                </div>
-                {idx < STEPS.length - 1 && (
-                  <div
-                    className={`mt-4 h-[2px] flex-1 rounded-full transition-colors ${
-                      currentStep > s.num
-                        ? "bg-[#527DFF]/60"
-                        : "bg-slate-200 dark:bg-[#172235]"
-                    }`}
-                  />
-                )}
-              </React.Fragment>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* ========================================================================= */}
-      {/* STEP 1: ORGANIZAÇÃO */}
-      {/* ========================================================================= */}
-      {currentStep === 1 && (
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-[#263447] dark:bg-[#1D2B40]">
-          <p className="text-sm text-[#718096] dark:text-[#C4CEDB]">
-            Para iniciar o seu planejamento, escolha a melhor forma de visualização para você:
-          </p>
-
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {/* Ciclo de Estudos */}
-            <button
-              type="button"
-              onClick={() => setPlanningMode("CYCLE")}
-              className={`flex cursor-pointer flex-col items-center rounded-2xl border p-6 text-center transition-all ${
-                planningMode === "CYCLE"
-                  ? "border-[#F4B544] bg-[#527DFF]/10 ring-1 ring-[#527DFF]"
-                  : "border-slate-200 bg-white hover:border-[#39475C] dark:border-[#39475C] dark:bg-[#172235] dark:bg-[#111B2D] dark:hover:border-[#39475C]"
-              }`}
-            >
-              <RotateCw
-                className={`h-12 w-12 transition ${
-                  planningMode === "CYCLE" ? "text-[#F4B544]" : "text-[#718096] dark:text-[#93A2B7]"
-                }`}
-                strokeWidth={1.5}
-              />
-              <h4 className="mt-4 text-sm font-bold text-[#0B1120] dark:text-white">
-                Ciclo de Estudos
-              </h4>
-              <p className="mt-2 text-xs leading-relaxed text-[#718096] dark:text-[#93A2B7]">
-                Estude as disciplinas em uma ordem rotativa, sem depender de dias fixos. Ideal
-                para quem precisa de flexibilidade na rotina.
-              </p>
-            </button>
-
-            {/* Planejamento Semanal */}
-            <button
-              type="button"
-              onClick={() => setPlanningMode("WEEKLY")}
-              className={`flex cursor-pointer flex-col items-center rounded-2xl border p-6 text-center transition-all ${
-                planningMode === "WEEKLY"
-                  ? "border-[#F4B544] bg-[#527DFF]/10 ring-1 ring-[#527DFF]"
-                  : "border-slate-200 bg-white hover:border-[#39475C] dark:border-[#39475C] dark:bg-[#172235] dark:bg-[#111B2D] dark:hover:border-[#39475C]"
-              }`}
-            >
-              <CalendarDays
-                className={`h-12 w-12 transition ${
-                  planningMode === "WEEKLY"
-                    ? "text-[#F4B544]"
-                    : "text-[#718096] dark:text-[#93A2B7]"
-                }`}
-                strokeWidth={1.5}
-              />
-              <h4 className="mt-4 text-sm font-bold text-[#0B1120] dark:text-white">
-                Planejamento Semanal
-              </h4>
-              <p className="mt-2 text-xs leading-relaxed text-[#718096] dark:text-[#93A2B7]">
-                Define quais matérias estudar em cada dia da semana. Ótimo para quem prefere
-                uma rotina fixa e estruturada.
-              </p>
-            </button>
-          </div>
-
-          <div className="mt-6 flex justify-end">
-            <button type="button" onClick={() => setCurrentStep(2)} className={btnPrimary}>
-              <span>Próximo</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
+    <WizardShell
+      steps={steps}
+      currentIndex={stepIndex}
+      summary={summary}
+      eyebrow={`Etapa ${stepIndex + 1} de ${steps.length}`}
+      title={STEP_COPY[step.key].title}
+      subtitle={STEP_COPY[step.key].subtitle}
+      onClose={() => onFinish?.()}
+      onBack={goBack}
+      onNext={goNext}
+      nextLabel={stepIndex === steps.length - 1 ? "Criar planejamento" : "Continuar"}
+      canAdvance={canAdvance}
+    >
+      {step.key === "formato" && (
+        <FormatoStep
+          planningMode={planningMode}
+          onPlanningModeChange={setPlanningMode}
+          topicSelection={topicSelection}
+          onTopicSelectionChange={setTopicSelection}
+        />
       )}
 
-      {/* ========================================================================= */}
-      {/* STEP 2: DISCIPLINAS */}
-      {/* ========================================================================= */}
-      {currentStep === 2 && (
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-[#263447] dark:bg-[#1D2B40]">
-          <p className="text-sm text-[#718096] dark:text-[#C4CEDB]">
-            Selecione quais das <strong className="text-[#0B1120] dark:text-white">suas disciplinas</strong>{" "}
-            você deseja colocar no seu planejamento.
-          </p>
-          <p className="mt-1 text-xs text-[#93A2B7] dark:text-[#718096]">
-            Você poderá adicionar outras disciplinas a qualquer momento.
-          </p>
-
-          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
-            {disciplines.map((disc) => {
-              const enabled = priorityConfig[disc.id]?.enabled !== false;
-              return (
-                <button
-                  key={disc.id}
-                  type="button"
-                  onClick={() =>
-                    setPriorityConfig((prev) => ({
-                      ...prev,
-                      [disc.id]: {
-                        importance: prev[disc.id]?.importance || 3,
-                        knowledgeLevel: prev[disc.id]?.knowledgeLevel || 3,
-                        enabled: !enabled,
-                      },
-                    }))
-                  }
-                  className={`cursor-pointer rounded-xl border px-3 py-3 text-xs font-semibold leading-snug transition ${
-                    enabled
-                      ? "border-[#F4B544] bg-[#527DFF]/15 text-[#0B1120] dark:text-white"
-                      : "border-slate-200 bg-white text-[#718096] hover:border-[#39475C] dark:bg-[#172235] dark:bg-[#111B2D] dark:text-[#93A2B7] dark:hover:border-[#39475C]"
-                  }`}
-                >
-                  {disc.name}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-6 flex items-center justify-between">
-            <button type="button" onClick={() => setCurrentStep(1)} className={btnSecondary}>
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Voltar</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setCurrentStep(3)}
-              disabled={enabledDisciplines.length === 0}
-              className={`${btnPrimary} disabled:cursor-not-allowed disabled:opacity-40`}
-            >
-              <span>Próximo</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* ========================================================================= */}
-      {/* STEP 3: RELEVÂNCIA */}
-      {/* ========================================================================= */}
-      {currentStep === 3 && (
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-[#263447] dark:bg-[#1D2B40]">
-          <p className="text-sm text-[#718096] dark:text-[#C4CEDB]">
-            Para cada disciplina, selecione a importância (ou peso) para sua prova e seu grau
-            de conhecimento:
-          </p>
-
-          <div className="mt-5 flex flex-col gap-5 lg:flex-row">
-            {/* Left: discipline cards with sliders */}
-            <div className="flex-1 space-y-3">
-              {enabledDisciplines.map((disc) => {
-                const cfg = priorityConfig[disc.id] || {
-                  importance: 3,
-                  knowledgeLevel: 3,
+      {step.key === "disciplinas" && (
+        <DisciplinasStep
+          disciplines={wizardDisciplines}
+          config={config}
+          onToggle={(disciplineId) =>
+            updateDisciplineConfig(disciplineId, {
+              enabled: !config[disciplineId]?.enabled,
+            })
+          }
+          onSelectSuggested={() =>
+            setConfig((prev) => {
+              const next: Record<string, DisciplineConfig> = {};
+              wizardDisciplines.forEach((disc) => {
+                next[disc.id] = {
+                  importance: prev[disc.id]?.importance ?? 3,
+                  knowledge: prev[disc.id]?.knowledge ?? 3,
+                  enabled: disc.suggested,
+                };
+              });
+              return next;
+            })
+          }
+          onSelectAll={() =>
+            setConfig((prev) => {
+              const next: Record<string, DisciplineConfig> = {};
+              wizardDisciplines.forEach((disc) => {
+                next[disc.id] = {
+                  importance: prev[disc.id]?.importance ?? 3,
+                  knowledge: prev[disc.id]?.knowledge ?? 3,
                   enabled: true,
                 };
-                const setSlider = (field: "importance" | "knowledgeLevel", value: number) =>
-                  setPriorityConfig((prev) => ({
-                    ...prev,
-                    [disc.id]: { ...cfg, [field]: value },
-                  }));
+              });
+              return next;
+            })
+          }
+        />
+      )}
 
-                return (
-                  <div
-                    key={disc.id}
-                    className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:bg-[#172235] dark:bg-[#111B2D]"
-                  >
-                    <p className="text-sm font-bold text-[#0B1120] dark:text-white">
-                      {disc.name}
-                    </p>
-                    <div className="mt-3 grid gap-4 sm:grid-cols-2">
-                      <div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#93A2B7]">
-                            Importância
-                          </span>
-                          <span className="num-condensed text-sm font-bold text-[#F4B544]">
-                            ({cfg.importance})
-                          </span>
-                        </div>
-                        <input
-                          type="range"
-                          min={1}
-                          max={5}
-                          step={1}
-                          value={cfg.importance}
-                          onChange={(e) => setSlider("importance", Number(e.target.value))}
-                          className="mt-1.5 w-full cursor-pointer accent-[#F4B544]"
-                        />
-                      </div>
-                      <div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#93A2B7]">
-                            Conhecimento
-                          </span>
-                          <span className="num-condensed text-sm font-bold text-[#F4B544]">
-                            ({cfg.knowledgeLevel})
-                          </span>
-                        </div>
-                        <input
-                          type="range"
-                          min={1}
-                          max={5}
-                          step={1}
-                          value={cfg.knowledgeLevel}
-                          onChange={(e) => setSlider("knowledgeLevel", Number(e.target.value))}
-                          className="mt-1.5 w-full cursor-pointer accent-[#F4B544]"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+      {step.key === "rotina" && (
+        <RotinaStep
+          dayEnabled={dayEnabled}
+          dailyAvailability={dailyAvailability}
+          onToggleDay={toggleDay}
+          onChangeDay={changeDay}
+          minSessionMinutes={minSessionMinutes}
+          maxSessionMinutes={maxSessionMinutes}
+          onMinSessionChange={changeMinSession}
+          onMaxSessionChange={changeMaxSession}
+          totalWeeklyMinutes={totalWeeklyMinutes}
+        />
+      )}
 
-            {/* Right: distribution badges */}
-            <div className="w-full shrink-0 space-y-2 lg:w-60">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#93A2B7]">
-                Distribuição
-              </span>
-              {calculatedDistribution.length === 0 ? (
-                <p className="text-xs text-[#93A2B7]">
-                  Defina os horários na próxima etapa para calcular.
-                </p>
-              ) : (
-                sortedDistribution.map((item, idx) => (
-                  <div
-                    key={item.discipline.id}
-                    className="flex items-center gap-2 rounded-xl px-3 py-2.5"
-                    style={{
-                      backgroundColor: PASTEL_COLORS[idx % PASTEL_COLORS.length],
-                    }}
-                  >
-                    <span className="num-condensed text-xs font-bold text-[#0B1120]">
-                      {item.weightPercentage}%
-                    </span>
-                    <span className="truncate text-[11px] font-semibold text-[#0B1120]">
-                      {item.discipline.name}
-                    </span>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-
-          <div className="mt-6 flex items-center justify-between">
-            <button type="button" onClick={() => setCurrentStep(2)} className={btnSecondary}>
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Voltar</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setCurrentStep(4)}
-              disabled={enabledDisciplines.length === 0}
-              className={`${btnPrimary} disabled:cursor-not-allowed disabled:opacity-40`}
-            >
-              <span>Próximo</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
+      {step.key === "conhecimento" && (
+        <div className="space-y-4">
+          <RatingStep
+            disciplines={enabledDisciplines}
+            values={Object.fromEntries(
+              enabledDisciplines.map((disc) => [disc.id, config[disc.id]?.knowledge ?? 3])
+            )}
+            onChange={(disciplineId, value) =>
+              updateDisciplineConfig(disciplineId, { knowledge: value })
+            }
+            labels={KNOWLEDGE_LABELS}
+            groupLabel="Quanto você já conhece de cada disciplina"
+          />
+          <DistributionPreview rows={distributionRows} weeklyMinutes={totalWeeklyMinutes} />
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* STEP 4: HORÁRIOS */}
-      {/* ========================================================================= */}
-      {currentStep === 4 && (
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-[#263447] dark:bg-[#1D2B40]">
-          <p className="text-sm text-[#718096] dark:text-[#C4CEDB]">
-            Quais dias e quantas horas pretende estudar?
-          </p>
-
-          <div className="mt-4 grid gap-2 sm:grid-cols-2">
-            {DAY_ROWS.map((day) => {
-              const enabled = dayEnabled[day.key];
-              return (
-                <label
-                  key={day.key}
-                  className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 px-3 py-2.5 dark:bg-[#172235]"
-                >
-                  <input
-                    type="checkbox"
-                    checked={enabled}
-                    onChange={(e) => toggleDay(day.key, e.target.checked)}
-                    className="h-4 w-4 cursor-pointer rounded accent-[#527DFF]"
-                  />
-                  <span
-                    className={`flex h-8 min-w-[72px] items-center justify-center rounded-full px-4 text-[11px] font-bold tracking-wide transition ${
-                      enabled
-                        ? "bg-[#527DFF] text-white shadow-sm"
-                        : "bg-slate-200 text-[#718096] dark:bg-[#39475C] dark:text-[#93A2B7]"
-                    }`}
-                  >
-                    {day.label}
-                  </span>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    placeholder="00:00"
-                    maxLength={5}
-                    value={dailyTimeStrings[day.key] ?? "00:00"}
-                    onChange={(e) => handleTimeChange(day.key, e.target.value)}
-                    onBlur={() => handleTimeBlur(day.key)}
-                    disabled={!enabled}
-                    className="w-20 rounded-lg border border-slate-200 bg-white py-1 text-center font-mono text-sm font-semibold text-[#0B1120] focus:border-[#7DA2FF] focus:outline-none disabled:opacity-40 dark:bg-[#172235] dark:bg-[#111B2D] dark:text-white"
-                  />
-                  <span className="text-[10px] text-[#93A2B7]">horas diárias</span>
-                </label>
-              );
-            })}
-          </div>
-
-          {/* Weekly total */}
-          <div className="mt-4 flex justify-end">
-            <div className="rounded-xl border border-[#F4B544] px-4 py-2 text-xs font-bold text-[#0B1120] dark:text-white">
-              Total na Semana:{" "}
-              <span className="num-condensed text-[#F4B544]">
-                {totalWeeklyHours > 0 ? `${totalWeeklyHours}h` : "0min"}
-              </span>
-            </div>
-          </div>
-
-          {/* Min / Max per discipline */}
-          <div className="mt-6 border-t border-slate-100 pt-5 dark:bg-[#172235]">
-            <p className="flex items-center gap-1.5 text-sm font-bold text-[#0B1120] dark:text-white">
-              Qual <span className="text-[#F4B544]">mínimo</span> e{" "}
-              <span className="text-[#F4B544]">máximo</span> de tempo que deseja estudar uma
-              mesma disciplina?
-              <HelpCircle className="h-4 w-4 text-[#93A2B7]" />
-            </p>
-            <div className="mt-2.5 flex items-center gap-2">
-              <select
-                value={minSessionMinutes}
-                onChange={(e) => setMinSessionMinutes(Number(e.target.value))}
-                className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#0B1120] focus:border-[#7DA2FF] focus:outline-none dark:bg-[#172235] dark:bg-[#111B2D] dark:text-white"
-              >
-                {MIN_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-              <span className="text-xs text-[#93A2B7]">a</span>
-              <select
-                value={maxSessionMinutes}
-                onChange={(e) => setMaxSessionMinutes(Number(e.target.value))}
-                className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#0B1120] focus:border-[#7DA2FF] focus:outline-none dark:bg-[#172235] dark:bg-[#111B2D] dark:text-white"
-              >
-                {MAX_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div className="mt-6 flex items-center justify-between">
-            <button type="button" onClick={() => setCurrentStep(3)} className={btnSecondary}>
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Voltar</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleSaveAndApply}
-              disabled={!activePlan || totalWeeklyHours === 0}
-              className={`${btnPrimary} disabled:cursor-not-allowed disabled:opacity-40`}
-            >
-              <Check className="h-3.5 w-3.5" />
-              <span>Concluir</span>
-            </button>
-          </div>
+      {step.key === "peso" && (
+        <div className="space-y-4">
+          <RatingStep
+            disciplines={enabledDisciplines}
+            values={Object.fromEntries(
+              enabledDisciplines.map((disc) => [disc.id, config[disc.id]?.importance ?? 3])
+            )}
+            onChange={(disciplineId, value) =>
+              updateDisciplineConfig(disciplineId, { importance: value })
+            }
+            labels={IMPORTANCE_LABELS}
+            showHeaders={false}
+            groupLabel="Quanto cada disciplina pesa na prova"
+          />
+          <DistributionPreview rows={distributionRows} weeklyMinutes={totalWeeklyMinutes} />
         </div>
       )}
-    </div>
+
+      {step.key === "periodo" && (
+        <PeriodoStep
+          examDate={activePlan?.examDate}
+          startMode={startMode}
+          startDate={startDate}
+          endMode={endMode}
+          endDate={endDate}
+          onStartModeChange={(mode) => {
+            setStartMode(mode);
+            if (mode === "today") setStartDate(toDateInputValue(new Date()));
+            if (mode === "tomorrow") {
+              const tomorrow = new Date();
+              tomorrow.setDate(tomorrow.getDate() + 1);
+              setStartDate(toDateInputValue(tomorrow));
+            }
+          }}
+          onStartDateChange={setStartDate}
+          onEndModeChange={(mode) => {
+            setEndMode(mode);
+            if (mode === "examEve") setEndDate(examEveDate(activePlan?.examDate));
+          }}
+          onEndDateChange={setEndDate}
+        />
+      )}
+    </WizardShell>
   );
 };

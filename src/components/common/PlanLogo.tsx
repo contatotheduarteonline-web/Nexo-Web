@@ -19,7 +19,7 @@ export const PlanLogo: React.FC<PlanLogoProps> = ({
   isLoading = false,
   alt = "Plano",
   className = "h-4 w-4",
-  fallbackClassName = "text-[#527DFF]",
+  fallbackClassName = "text-[#2ED3A6]",
 }) => {
   if (isLoading) {
     return <span className={`${className} shrink-0 animate-pulse rounded-full bg-[#263447]`} />;

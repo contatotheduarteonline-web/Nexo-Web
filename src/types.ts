@@ -397,6 +397,12 @@ export interface StudyPlan {
   };
   cycle: CycleStep[];
   weeklySchedule?: WeeklyScheduleBlock[];
+  /** Como os assuntos de cada sessão são escolhidos no plano. */
+  topicSelection?: "suggested" | "manual";
+  /** Início do período do planejamento (YYYY-MM-DD). */
+  startDate?: string;
+  /** Término do período do planejamento (YYYY-MM-DD). */
+  endDate?: string;
   currentCycleIndex: number;
   currentStepElapsedMinutes: number;
   completedCycles: number; // Quantos ciclos foram finalizados

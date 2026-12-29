@@ -6,6 +6,7 @@ import {
   formatShortDate,
   formatDurationClock,
   getSessionLocalDate,
+  getReviewDueYmd,
   groupReviewsByDate,
 } from "../revisoes/reviewHelpers";
 
@@ -20,7 +21,7 @@ interface ReviewsSectionProps {
 
 const modalityBadgeClasses: Record<string, string> = {
   Teoria: "bg-violet-600 text-white",
-  "Questões": "bg-[#2BBF8A] text-white",
+  "Questões": "bg-[#22C55E] text-white",
   "Revisão": "bg-violet-600 text-white",
   "Videoaula": "bg-[#58A6FF] text-white",
   "Lei Seca": "bg-[#223149] text-white",
@@ -57,14 +58,20 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
     return map;
   }, [studySessions]);
 
-  const groups = useMemo(() => groupReviewsByDate(pendingReviews), [pendingReviews]);
+  // O card mostra apenas as revisões do dia.
+  const todayReviews = useMemo(
+    () => pendingReviews.filter((review) => getReviewDueYmd(review) === todayStr),
+    [pendingReviews, todayStr]
+  );
+
+  const groups = useMemo(() => groupReviewsByDate(todayReviews), [todayReviews]);
   const visibleGroups = groups.slice(0, 3);
 
   return (
     <section id="section-revisoes" className="nx-card p-5 flex flex-col">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[#263447] pb-3">
-        <span className="text-[12px] font-bold uppercase tracking-widest text-[#93A2B7]">Revisões</span>
+        <span className="text-[12px] font-bold uppercase tracking-widest text-[#93A2B7]">Revisões do dia</span>
         <button
           type="button"
           id="btn-abrir-modulo-revisoes"
@@ -78,23 +85,18 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
 
       {/* Grupos cronológicos */}
       <div className="mt-3 flex-1 overflow-y-auto">
-        {pendingReviews.length === 0 ? (
-          <p className="py-8 text-center text-xs text-[#93A2B7]">
-            Nenhuma revisão pendente — tudo em dia!
-          </p>
+        {todayReviews.length === 0 ? (
+          <div className="flex flex-col items-center py-8 text-center">
+            <p className="text-[13px] font-bold text-white">Tudo em dia!</p>
+            <p className="mt-1 text-xs text-[#93A2B7]">Você não tem revisões agendadas para hoje.</p>
+          </div>
         ) : (
           <div className="space-y-4">
             {visibleGroups.map(([dateKey, reviews]) => (
               <div key={dateKey}>
                 <div className="flex items-center gap-3">
-                  {dateKey === todayStr ? (
-                    <span className="text-base font-extrabold uppercase tracking-wide text-white">Hoje</span>
-                  ) : (
-                    <span className="text-[13px] font-bold text-white">
-                      {formatShortDate(dateKey)}
-                    </span>
-                  )}
-                  <div className="h-0.5 flex-1 rounded bg-[#527DFF]/40" />
+                  <span className="text-base font-extrabold uppercase tracking-wide text-white">Hoje</span>
+                  <div className="h-0.5 flex-1 rounded bg-[#2ED3A6]/40" />
                 </div>
 
                 <div className="mt-2 space-y-2">
@@ -104,7 +106,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
                       <div key={rev.id} className="space-y-1.5">
                         {/* Linha compacta: intervalo + ações + disciplina */}
                         <div className="flex items-center gap-2">
-                          <span className="rounded-lg border border-[#F4B544]/30 bg-[#527DFF]/10 px-3 py-1 text-[11px] font-semibold text-[#F4B544]">
+                          <span className="rounded-lg border border-[#F4B544]/30 bg-[#2ED3A6]/10 px-3 py-1 text-[11px] font-semibold text-[#F4B544]">
                             {getIntervalLabel(rev.stage)}
                           </span>
                           <button
@@ -112,7 +114,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
                             id={`btn-revisar-${rev.id}`}
                             title="Iniciar revisão no cronômetro"
                             onClick={() => onStartReview(rev)}
-                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#527DFF] text-white shadow-xs transition hover:bg-[#416CEB]"
+                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2ED3A6] text-white shadow-xs transition hover:bg-[#17B287]"
                           >
                             <Play className="h-2.5 w-2.5 fill-current" />
                           </button>
@@ -120,7 +122,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
                             type="button"
                             title="Registrar estudo"
                             onClick={() => onOpenReview(rev)}
-                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#527DFF] text-white shadow-xs transition hover:bg-[#416CEB]"
+                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2ED3A6] text-white shadow-xs transition hover:bg-[#17B287]"
                           >
                             <Plus className="h-3 w-3" />
                           </button>

@@ -31,7 +31,7 @@ export const OnboardingProgress: React.FC<OnboardingProgressProps> = ({
             <div key={label} className="flex flex-col gap-1.5 min-w-0">
               <div
                 className={`h-1 rounded-full transition-colors duration-300 ${
-                  done || active ? "bg-[#527DFF]" : "bg-[#263447]"
+                  done || active ? "bg-[#2ED3A6]" : "bg-[#263447]"
                 }`}
               />
               <span

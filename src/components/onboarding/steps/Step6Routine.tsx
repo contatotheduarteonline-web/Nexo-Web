@@ -37,18 +37,18 @@ export const Step6Routine: React.FC<Step6RoutineProps> = ({
               onClick={() => onChange(opt)}
               className={`w-full flex items-center gap-3 p-4 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
                 isSelected
-                  ? "bg-[#1A2A4A] border-[#527DFF]"
+                  ? "bg-[#0E3A31] border-[#2ED3A6]"
                   : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
               }`}
             >
               <span
                 className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
-                  isSelected ? "border-[#527DFF]" : "border-[#39475C]"
+                  isSelected ? "border-[#2ED3A6]" : "border-[#39475C]"
                 }`}
               >
                 <span
                   className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                    isSelected ? "bg-[#527DFF]" : "bg-transparent"
+                    isSelected ? "bg-[#2ED3A6]" : "bg-transparent"
                   }`}
                 />
               </span>

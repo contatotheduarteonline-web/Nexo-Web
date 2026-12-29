@@ -198,7 +198,7 @@ export const EditPlanModal: React.FC<EditPlanModalProps> = ({ plan, onClose }) =
 
         {/* Feedback Banner */}
         {feedbackMessage && (
-          <div className="mx-6 mt-4 flex items-center gap-2 rounded-xl bg-[#15382F] p-3 text-xs font-bold text-[#2BBF8A] dark:bg-[#2BBF8A]/40 dark:text-[#2BBF8A]">
+          <div className="mx-6 mt-4 flex items-center gap-2 rounded-xl bg-[#10331F] p-3 text-xs font-bold text-[#22C55E] dark:bg-[#22C55E]/40 dark:text-[#22C55E]">
             <CheckCircle2 className="h-4 w-4" />
             <span>{feedbackMessage}</span>
           </div>
@@ -279,7 +279,7 @@ export const EditPlanModal: React.FC<EditPlanModalProps> = ({ plan, onClose }) =
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white"
               />
             </div>
 
@@ -293,7 +293,7 @@ export const EditPlanModal: React.FC<EditPlanModalProps> = ({ plan, onClose }) =
                   value={organ}
                   onChange={(e) => setOrgan(e.target.value)}
                   placeholder="Ex: Órgão ou instituição..."
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white"
                 />
               </div>
 
@@ -306,7 +306,7 @@ export const EditPlanModal: React.FC<EditPlanModalProps> = ({ plan, onClose }) =
                   value={cargo}
                   onChange={(e) => setCargo(e.target.value)}
                   placeholder="Ex: Cargo ou função pretendida..."
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white"
                 />
               </div>
 
@@ -319,7 +319,7 @@ export const EditPlanModal: React.FC<EditPlanModalProps> = ({ plan, onClose }) =
                   value={banca}
                   onChange={(e) => setBanca(e.target.value)}
                   placeholder="Ex: FGV, Cebraspe"
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white"
                 />
               </div>
 
@@ -333,7 +333,7 @@ export const EditPlanModal: React.FC<EditPlanModalProps> = ({ plan, onClose }) =
                   placeholder="Ex: 20 ou 7.5"
                   value={weeklyGoalHours}
                   onChange={(e) => setWeeklyGoalHours(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white font-mono"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-2.5 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:bg-white focus:outline-hidden dark:border-[#263447] dark:bg-[#172235] dark:text-white font-mono"
                 />
               </div>
             </div>
@@ -373,7 +373,7 @@ export const EditPlanModal: React.FC<EditPlanModalProps> = ({ plan, onClose }) =
                 <button
                   type="submit"
                   disabled={isUploading}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#527DFF] px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#416CEB] disabled:opacity-50"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#2ED3A6] px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#17B287] disabled:opacity-50"
                 >
                   {isUploading ? (
                     <>

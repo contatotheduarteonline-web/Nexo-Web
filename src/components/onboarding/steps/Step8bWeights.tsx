@@ -179,7 +179,7 @@ export const Step8bWeights: React.FC<Step8bWeightsProps> = ({
           type="button"
           id="btn-skip-weights"
           onClick={onSkip}
-          className="mt-4 text-sm font-semibold text-[#2BBF8A] hover:text-[#3ED9A4] transition-colors cursor-pointer"
+          className="mt-4 text-sm font-semibold text-[#22C55E] hover:text-[#3ED9A4] transition-colors cursor-pointer"
         >
           Não sei os pesos — pular esta etapa
         </button>

@@ -6,6 +6,7 @@ import { RegistroEstudoModal } from "../revisoes/RegistroEstudoModal";
 import { FloatingTimerWidget } from "./FloatingTimerWidget";
 import { ScheduledReview } from "../../types";
 import { getReviewSessionAssociations } from "../revisoes/reviewHelpers";
+import { isDateInPlanPeriod } from "../../lib/planPeriod";
 
 import { StatCardsRow } from "./StatCardsRow";
 import { EditalProgressCard } from "./EditalProgressCard";
@@ -161,6 +162,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenManualStudy 
   // Planned blocks for today (completely generic, derived from activePlan or activeEdital)
   const todayPlannedBlocks: PlannedBlockItem[] = useMemo(() => {
     let list: PlannedBlockItem[] = [];
+
+    // Fora do período do plano (antes do início ou depois do término) hoje não
+    // tem matéria planejada — a grade semanal segue a mesma regra.
+    if (activePlan && !isDateInPlanPeriod(activePlan, getTodayLocalYmd())) return list;
 
     if (activePlan) {
       const isWeekly = activePlan.organizationType === "semanal";
@@ -432,29 +437,29 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onOpenManualStudy 
       />
 
       {/* ========================================================================= */}
-      {/* 7. META DA SEMANA                                                         */}
+      {/* 7 E 8. GRID: META DA SEMANA E ÚLTIMAS ATIVIDADES                         */}
       {/* ========================================================================= */}
-      <WeeklyGoalsSection
-        weeklyChartData={weeklyChartData}
-        weeklyGoalHours={userSettings?.weeklyGoalHours || 20}
-        weeklyGoalQuestions={userSettings?.weeklyGoalQuestions || 100}
-        weekOffset={weekOffset}
-        onPrevWeek={() => setWeekOffset((prev) => prev - 1)}
-        onNextWeek={() => setWeekOffset((prev) => Math.min(0, prev + 1))}
-        onOpenEdit={() => setActiveTab("metas")}
-      />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <WeeklyGoalsSection
+          weeklyChartData={weeklyChartData}
+          weeklyGoalHours={userSettings?.weeklyGoalHours || 20}
+          weeklyGoalQuestions={userSettings?.weeklyGoalQuestions || 100}
+          weekOffset={weekOffset}
+          onPrevWeek={() => setWeekOffset((prev) => prev - 1)}
+          onNextWeek={() => setWeekOffset((prev) => Math.min(0, prev + 1))}
+          onOpenEdit={() => setActiveTab("metas")}
+        />
 
-      {/* ========================================================================= */}
-      {/* 8 E 9. GRID: ÚLTIMAS ATIVIDADES E LEMBRETES                              */}
-      {/* ========================================================================= */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* 10. Últimas atividades */}
         <RecentActivitiesSection
           activities={recentActivities}
           onNavigateToHistory={() => setActiveTab("historico")}
         />
+      </div>
 
-        {/* 11. Lembretes */}
+      {/* ========================================================================= */}
+      {/* 9. LEMBRETES                                                              */}
+      {/* ========================================================================= */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <RemindersSection
           reminders={reminders}
           onToggleReminder={toggleReminder}

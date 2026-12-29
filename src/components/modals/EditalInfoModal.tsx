@@ -100,7 +100,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F1F5F9] px-6 py-4 dark:border-[#263447] dark:bg-[#172235]/60">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF8F4] text-[#2BBF8A] dark:bg-[#16362F] dark:text-[#2BBF8A]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF8F4] text-[#22C55E] dark:bg-[#16362F] dark:text-[#22C55E]">
               <FileSpreadsheet className="h-5 w-5" />
             </div>
             <div>
@@ -129,7 +129,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
               <div className="rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-4 dark:border-[#263447] dark:bg-[#172235]/40">
                 <div className="flex items-start justify-between">
                   <div>
-                    <span className="inline-block rounded-full bg-[#EAF8F4] px-2.5 py-0.5 text-[11px] font-bold text-[#2BBF8A] dark:bg-[#16362F] dark:text-[#2BBF8A]">
+                    <span className="inline-block rounded-full bg-[#EAF8F4] px-2.5 py-0.5 text-[11px] font-bold text-[#22C55E] dark:bg-[#16362F] dark:text-[#22C55E]">
                       {targetEdital.banca} • {targetEdital.year}
                     </span>
                     <h3 className="mt-1.5 text-lg font-extrabold text-white dark:text-white">
@@ -262,7 +262,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
                           href={targetEdital.pdfUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1 rounded-lg bg-[#527DFF] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#416CEB]"
+                          className="flex items-center gap-1 rounded-lg bg-[#2ED3A6] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#17B287]"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                           Visualizar PDF
@@ -272,7 +272,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
                           href={targetEdital.linkUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1 rounded-lg bg-[#527DFF] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#416CEB]"
+                          className="flex items-center gap-1 rounded-lg bg-[#2ED3A6] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#17B287]"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                           Abrir Link
@@ -296,7 +296,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
                     <p className="text-xs text-white dark:text-white">
                       Nenhum arquivo PDF anexado ao edital.
                     </p>
-                    <label className="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#EAF8F4] px-3 py-1.5 text-xs font-bold text-[#2BBF8A] hover:bg-[#D7F3EC] dark:bg-[#16362F] dark:text-[#2BBF8A]">
+                    <label className="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#EAF8F4] px-3 py-1.5 text-xs font-bold text-[#22C55E] hover:bg-[#D7F3EC] dark:bg-[#16362F] dark:text-[#22C55E]">
                       <Upload className="h-3.5 w-3.5" />
                       Anexar Edital em PDF
                       <input
@@ -334,7 +334,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
                   <span className="text-[10px] font-bold tracking-wider text-white uppercase">
                     Concluídos
                   </span>
-                  <span className="mt-1 block text-lg font-black text-[#2BBF8A] dark:text-[#2BBF8A]">
+                  <span className="mt-1 block text-lg font-black text-[#22C55E] dark:text-[#22C55E]">
                     {targetEdital.topics.filter((t) => t.isStudied).length} / {targetEdital.topics.length}
                   </span>
                 </div>
@@ -392,7 +392,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   placeholder="Ex: Guarda Civil Municipal de Manaus"
                   required
                 />
@@ -407,7 +407,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
                     type="text"
                     value={organ}
                     onChange={(e) => setOrgan(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                     placeholder="Ex: Prefeitura de Manaus"
                     required
                   />
@@ -421,7 +421,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
                     type="text"
                     value={cargo}
                     onChange={(e) => setCargo(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                     placeholder="Ex: Guarda Civil Municipal"
                   />
                 </div>
@@ -436,7 +436,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
                     type="text"
                     value={banca}
                     onChange={(e) => setBanca(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                     placeholder="Ex: IBFC, Cebraspe, FGV"
                     required
                   />
@@ -450,7 +450,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
                     type="number"
                     value={year}
                     onChange={(e) => setYear(Number(e.target.value))}
-                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   />
                 </div>
 
@@ -464,7 +464,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
                     onChange={(e) =>
                       setVacanciesCount(e.target.value === "" ? "" : Number(e.target.value))
                     }
-                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                     placeholder="Ex: 200"
                   />
                 </div>
@@ -479,7 +479,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
                     type="date"
                     value={publicationDate}
                     onChange={(e) => setPublicationDate(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   />
                 </div>
 
@@ -491,7 +491,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
                     type="date"
                     value={examDate}
                     onChange={(e) => setExamDate(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   />
                 </div>
               </div>
@@ -504,7 +504,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
                   type="url"
                   value={linkUrl}
                   onChange={(e) => setLinkUrl(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   placeholder="https://exemplo.com.br/edital-oficial.pdf"
                 />
               </div>
@@ -517,7 +517,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   placeholder="Anotações sobre pesos mínimos, critérios de desempate, redação..."
                 />
               </div>
@@ -532,7 +532,7 @@ export const EditalInfoModal: React.FC<EditalInfoModalProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#527DFF] px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#416CEB]"
+                  className="rounded-xl bg-[#2ED3A6] px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#17B287]"
                 >
                   Salvar Alterações
                 </button>

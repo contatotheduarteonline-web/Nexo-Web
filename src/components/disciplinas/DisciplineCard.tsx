@@ -127,7 +127,7 @@ export const DisciplineCard: React.FC<DisciplineCardProps> = ({
         <button
           type="button"
           onClick={() => onStartStudy(discipline)}
-          className="flex items-center gap-1.5 rounded-lg bg-[#527DFF]/10 px-3 py-1.5 text-xs font-bold text-[#F4B544] dark:text-[#F4B544] hover:bg-[#527DFF] hover:text-white dark:hover:bg-[#527DFF] dark:hover:text-white transition"
+          className="flex items-center gap-1.5 rounded-lg bg-[#2ED3A6]/10 px-3 py-1.5 text-xs font-bold text-[#F4B544] dark:text-[#F4B544] hover:bg-[#2ED3A6] hover:text-white dark:hover:bg-[#2ED3A6] dark:hover:text-white transition"
         >
           <Play className="h-3 w-3 fill-current" />
           <span>Iniciar Estudo</span>

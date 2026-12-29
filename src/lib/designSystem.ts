@@ -17,7 +17,7 @@ export const NEXO_COLORS = {
   border: "#263447",
   orange: "#F4B544",
   orangeDark: "#D97706",
-  success: "#2BBF8A",
+  success: "#22C55E",
   error: "#F16D75",
   blueSecondary: "#58A6FF",
 } as const;
@@ -40,7 +40,7 @@ export const DS = {
 
   // Buttons (clear single primary action)
   btnPrimary:
-    "inline-flex items-center justify-center gap-2 rounded-xl bg-[#527DFF] px-4 py-2 text-[14px] font-semibold text-white shadow-xs transition hover:bg-[#416CEB] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#527DFF]/50 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:pointer-events-none",
+    "inline-flex items-center justify-center gap-2 rounded-xl bg-[#2ED3A6] px-4 py-2 text-[14px] font-semibold text-white shadow-xs transition hover:bg-[#17B287] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2ED3A6]/50 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:pointer-events-none",
   btnSecondary:
     "inline-flex items-center justify-center gap-2 rounded-xl border border-[#E7EAF0] bg-white px-3.5 py-2 text-[14px] font-medium text-white transition hover:bg-[#F7F8FA] hover:border-[#D9DEE7] dark:border-[#1F2636] dark:bg-[#111520] dark:text-white dark:hover:bg-[#161B28] cursor-pointer disabled:opacity-50 disabled:pointer-events-none",
   btnTertiary:
@@ -48,13 +48,13 @@ export const DS = {
 
   // Inputs
   input:
-    "w-full rounded-xl border border-[#E7EAF0] bg-white px-3 py-2 text-[14px] text-white placeholder-[#667085] transition focus:border-[#7DA2FF] focus:outline-hidden focus:ring-1 focus:ring-[#7DA2FF] dark:border-[#1F2636] dark:bg-[#111520] dark:text-white dark:placeholder-slate-500",
+    "w-full rounded-xl border border-[#E7EAF0] bg-white px-3 py-2 text-[14px] text-white placeholder-[#667085] transition focus:border-[#4AE3B8] focus:outline-hidden focus:ring-1 focus:ring-[#4AE3B8] dark:border-[#1F2636] dark:bg-[#111520] dark:text-white dark:placeholder-slate-500",
 
   // Status Badges (restrained, non-garish)
   badgeSuccess:
-    "inline-flex items-center gap-1 rounded-md bg-[#2BBF8A]/10 px-2 py-0.5 text-[12px] font-medium text-[#2BBF8A] dark:bg-[#2BBF8A]/20 dark:text-[#2DD4BF]",
+    "inline-flex items-center gap-1 rounded-md bg-[#22C55E]/10 px-2 py-0.5 text-[12px] font-medium text-[#22C55E] dark:bg-[#22C55E]/20 dark:text-[#2DD4BF]",
   badgeWarning:
-    "inline-flex items-center gap-1 rounded-md bg-[#527DFF]/10 px-2 py-0.5 text-[12px] font-medium text-[#F4B544] dark:bg-[#527DFF]/20 dark:text-[#F4B544]",
+    "inline-flex items-center gap-1 rounded-md bg-[#2ED3A6]/10 px-2 py-0.5 text-[12px] font-medium text-[#F4B544] dark:bg-[#2ED3A6]/20 dark:text-[#F4B544]",
   badgeNeutral:
     "inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[12px] font-medium text-[#667085] dark:bg-[#172235] dark:text-[#C4CEDB]",
 } as const;

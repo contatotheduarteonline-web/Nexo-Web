@@ -62,7 +62,7 @@ export const CadastroView: React.FC<CadastroViewProps> = ({ onGoToLogin }) => {
   };
 
   return (
-    <div className="flex min-h-screen w-full bg-[#0B1120] text-zinc-100 antialiased selection:bg-[#527DFF]/30 selection:text-[#F4B544]">
+    <div className="flex min-h-screen w-full bg-[#0B1120] text-zinc-100 antialiased selection:bg-[#2ED3A6]/30 selection:text-[#F4B544]">
       {/* Desktop Split Layout: Institutional side */}
       <div className="hidden lg:flex lg:w-1/2 flex-col justify-between border-r border-zinc-800/80 bg-gradient-to-b from-[#121620] via-[#0B1120] to-[#0B1120] p-14 relative overflow-hidden">
         {/* Central Logo & Message */}
@@ -80,13 +80,13 @@ export const CadastroView: React.FC<CadastroViewProps> = ({ onGoToLogin }) => {
 
           <div className="grid grid-cols-1 gap-3 pt-2">
             <div className="flex items-center gap-3 rounded-xl border border-zinc-800/80 bg-zinc-900/60 px-4 py-3 text-xs font-semibold text-zinc-200 shadow-xs">
-              <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#527DFF]/15 text-[#F4B544] border border-[#F4B544]/30">
+              <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#2ED3A6]/15 text-[#F4B544] border border-[#F4B544]/30">
                 <CheckCircle2 className="h-3.5 w-3.5" />
               </div>
               <span>Acesso a ciclos de estudos, editais e simulados</span>
             </div>
             <div className="flex items-center gap-3 rounded-xl border border-zinc-800/80 bg-zinc-900/60 px-4 py-3 text-xs font-semibold text-zinc-200 shadow-xs">
-              <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#527DFF]/15 text-[#F4B544] border border-[#F4B544]/30">
+              <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#2ED3A6]/15 text-[#F4B544] border border-[#F4B544]/30">
                 <CheckCircle2 className="h-3.5 w-3.5" />
               </div>
               <span>Acompanhamento métrico individualizado de desempenho</span>
@@ -152,7 +152,7 @@ export const CadastroView: React.FC<CadastroViewProps> = ({ onGoToLogin }) => {
                     if (error) setError("");
                   }}
                   placeholder="Ex: Carlos Eduardo Silva"
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 py-3 pl-10 pr-4 text-xs text-white placeholder:text-zinc-500 transition focus:border-[#7DA2FF] focus:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-[#7DA2FF]"
+                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 py-3 pl-10 pr-4 text-xs text-white placeholder:text-zinc-500 transition focus:border-[#4AE3B8] focus:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-[#4AE3B8]"
                 />
                 <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
               </div>
@@ -173,7 +173,7 @@ export const CadastroView: React.FC<CadastroViewProps> = ({ onGoToLogin }) => {
                     if (error) setError("");
                   }}
                   placeholder="seu.email@exemplo.com"
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 py-3 pl-10 pr-4 text-xs text-white placeholder:text-zinc-500 transition focus:border-[#7DA2FF] focus:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-[#7DA2FF]"
+                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 py-3 pl-10 pr-4 text-xs text-white placeholder:text-zinc-500 transition focus:border-[#4AE3B8] focus:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-[#4AE3B8]"
                 />
                 <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
               </div>
@@ -195,7 +195,7 @@ export const CadastroView: React.FC<CadastroViewProps> = ({ onGoToLogin }) => {
                       if (error) setError("");
                     }}
                     placeholder="Mínimo 6 caracteres"
-                    className="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 py-3 pl-10 pr-10 text-xs text-white placeholder:text-zinc-500 transition focus:border-[#7DA2FF] focus:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-[#7DA2FF]"
+                    className="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 py-3 pl-10 pr-10 text-xs text-white placeholder:text-zinc-500 transition focus:border-[#4AE3B8] focus:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-[#4AE3B8]"
                   />
                   <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
                   <button
@@ -223,7 +223,7 @@ export const CadastroView: React.FC<CadastroViewProps> = ({ onGoToLogin }) => {
                       if (error) setError("");
                     }}
                     placeholder="Repita a senha"
-                    className="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 py-3 pl-10 pr-4 text-xs text-white placeholder:text-zinc-500 transition focus:border-[#7DA2FF] focus:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-[#7DA2FF]"
+                    className="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 py-3 pl-10 pr-4 text-xs text-white placeholder:text-zinc-500 transition focus:border-[#4AE3B8] focus:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-[#4AE3B8]"
                   />
                   <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
                 </div>

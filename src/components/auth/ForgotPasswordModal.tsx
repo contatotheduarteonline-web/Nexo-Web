@@ -54,7 +54,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-[#27272A] dark:bg-[#0B1120]">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-[#27272A]">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#527DFF]/15 text-[#F4B544] border border-[#F4B544]/30">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2ED3A6]/15 text-[#F4B544] border border-[#F4B544]/30">
               <KeyRound className="h-4 w-4" />
             </div>
             <div>
@@ -101,7 +101,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
                     setError("");
                   }}
                   placeholder="seu.email@exemplo.com"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-xs text-[#09090B] placeholder:text-[#93A2B7] focus:border-[#7DA2FF] focus:bg-white focus:outline-hidden dark:border-[#27272A] dark:bg-[#172235] dark:text-white dark:focus:border-[#7DA2FF]"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-xs text-[#09090B] placeholder:text-[#93A2B7] focus:border-[#4AE3B8] focus:bg-white focus:outline-hidden dark:border-[#27272A] dark:bg-[#172235] dark:text-white dark:focus:border-[#4AE3B8]"
                 />
                 <Mail className="absolute left-3 top-3 h-4 w-4 text-[#93A2B7]" />
               </div>
@@ -130,7 +130,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
         {/* STEP 2: Success Screen */}
         {step === "success" && (
           <div className="mt-5 space-y-4 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#15382F] text-[#2BBF8A] dark:bg-[#2BBF8A]/40 dark:text-[#2BBF8A] shadow-inner">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#10331F] text-[#22C55E] dark:bg-[#22C55E]/40 dark:text-[#22C55E] shadow-inner">
               <CheckCircle2 className="h-8 w-8" />
             </div>
             <h4 className="text-base font-bold text-[#09090B] dark:text-white">
@@ -140,8 +140,8 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
               Enviamos as instruções e o link seguro para <strong>{email}</strong>.<br />
               Acesse sua caixa de entrada (ou pasta de spam) e clique no link para definir sua nova senha.
             </p>
-            <div className="rounded-xl border border-[#2BBF8A]/20 bg-[#2BBF8A]/50 p-3 text-[11px] text-[#2BBF8A] dark:bg-[#2BBF8A]/30 dark:text-[#2BBF8A] text-left flex items-start gap-2">
-              <ShieldCheck className="h-4 w-4 shrink-0 mt-0.5 text-[#2BBF8A] dark:text-[#2BBF8A]" />
+            <div className="rounded-xl border border-[#22C55E]/20 bg-[#22C55E]/50 p-3 text-[11px] text-[#22C55E] dark:bg-[#22C55E]/30 dark:text-[#22C55E] text-left flex items-start gap-2">
+              <ShieldCheck className="h-4 w-4 shrink-0 mt-0.5 text-[#22C55E] dark:text-[#22C55E]" />
               <span>
                 O link expira em algumas horas. Após redefinir a senha, você poderá fazer login normalmente no NEXO com sua nova credencial.
               </span>

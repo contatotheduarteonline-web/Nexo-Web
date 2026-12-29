@@ -123,7 +123,7 @@ export const TopicDetailModal: React.FC<TopicDetailModalProps> = ({
               <span
                 className={`text-base font-bold ${
                   topic.masteryRate >= 75
-                    ? "text-[#2BBF8A] dark:text-[#2BBF8A]"
+                    ? "text-[#22C55E] dark:text-[#22C55E]"
                     : topic.masteryRate >= 50
                     ? "text-[#F4B544] dark:text-[#F4B544]"
                     : "text-[#F16D75]"
@@ -162,7 +162,7 @@ export const TopicDetailModal: React.FC<TopicDetailModalProps> = ({
               onClick={() => toggleTopicStudied(topic.id)}
               className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                 topic.isStudied
-                  ? "bg-[#15382F] text-[#2BBF8A] dark:bg-[#15382F] dark:text-[#2BBF8A]"
+                  ? "bg-[#10331F] text-[#22C55E] dark:bg-[#10331F] dark:text-[#22C55E]"
                   : "border border-slate-200 bg-white text-[#718096] hover:bg-slate-50 dark:bg-[#172235] dark:bg-[#172235] dark:text-[#C4CEDB]"
               }`}
             >
@@ -199,7 +199,7 @@ export const TopicDetailModal: React.FC<TopicDetailModalProps> = ({
                     className="flex items-center justify-between rounded-lg border border-slate-200/80 bg-white p-2.5 text-xs text-[#172235] shadow-2xs dark:bg-[#172235] dark:bg-[#172235] dark:text-[#C4CEDB]"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#527DFF]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#2ED3A6]" />
                       <span>{sub}</span>
                     </div>
                     <button
@@ -220,12 +220,12 @@ export const TopicDetailModal: React.FC<TopicDetailModalProps> = ({
                   value={newSubtopicText}
                   onChange={(e) => setNewSubtopicText(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleAddSubtopic()}
-                  className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-[#0B1120] focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF] focus:outline-hidden dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
+                  className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-[#0B1120] focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] focus:outline-hidden dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
                 />
                 <button
                   type="button"
                   onClick={handleAddSubtopic}
-                  className="flex items-center gap-1 rounded-lg bg-[#527DFF] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#416CEB] cursor-pointer"
+                  className="flex items-center gap-1 rounded-lg bg-[#2ED3A6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#17B287] cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" /> Adicionar
                 </button>
@@ -249,7 +249,7 @@ export const TopicDetailModal: React.FC<TopicDetailModalProps> = ({
               ) : (
                 <button
                   onClick={handleSaveNotes}
-                  className="flex items-center gap-1 rounded-md bg-[#527DFF] px-2.5 py-1 text-xs font-bold text-white hover:bg-[#416CEB] cursor-pointer"
+                  className="flex items-center gap-1 rounded-md bg-[#2ED3A6] px-2.5 py-1 text-xs font-bold text-white hover:bg-[#17B287] cursor-pointer"
                 >
                   Salvar
                 </button>
@@ -263,7 +263,7 @@ export const TopicDetailModal: React.FC<TopicDetailModalProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Ex: Cuidado com a pegadinha da banca sobre prazo prescricional..."
-                  className="w-full rounded-lg border border-slate-200 p-2.5 text-xs text-white focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF] focus:outline-hidden dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
+                  className="w-full rounded-lg border border-slate-200 p-2.5 text-xs text-white focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] focus:outline-hidden dark:bg-[#172235] dark:bg-[#172235] dark:text-white"
                 />
               ) : (
                 <div className="rounded-lg bg-slate-50 p-3 text-xs text-white dark:bg-[#172235]/40 dark:text-white">

@@ -48,7 +48,7 @@ export const CicloView: React.FC = () => {
         </p>
         <button
           onClick={() => setActiveTab("planos")}
-          className="mt-4 rounded-xl bg-[#527DFF] hover:bg-[#416CEB] px-5 py-2.5 text-xs font-bold text-white transition active:scale-98"
+          className="mt-4 rounded-xl bg-[#2ED3A6] hover:bg-[#17B287] px-5 py-2.5 text-xs font-bold text-white transition active:scale-98"
         >
           Ir para Meus Planos
         </button>
@@ -136,7 +136,7 @@ export const CicloView: React.FC = () => {
 
           <button
             onClick={() => setActiveTab("planejamento")}
-            className="flex items-center gap-1.5 rounded-xl bg-[#527DFF] hover:bg-[#416CEB] px-4 py-2 text-xs font-bold text-white shadow-xs"
+            className="flex items-center gap-1.5 rounded-xl bg-[#2ED3A6] hover:bg-[#17B287] px-4 py-2 text-xs font-bold text-white shadow-xs"
           >
             <Sparkles className="h-3.5 w-3.5" />
             <span>Replanejar / Algoritmo</span>
@@ -151,7 +151,7 @@ export const CicloView: React.FC = () => {
             {/* Left: Step Info */}
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#527DFF] text-xs font-black text-white">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2ED3A6] text-xs font-black text-white">
                   {currentIndex + 1}
                 </span>
                 <span className="text-xs font-extrabold uppercase tracking-wider text-[#F4B544] dark:text-[#F4B544]">
@@ -180,7 +180,7 @@ export const CicloView: React.FC = () => {
                   </div>
                   <div className="h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0] dark:bg-[#172235]">
                     <div
-                      className="h-full rounded-full bg-[#527DFF]"
+                      className="h-full rounded-full bg-[#2ED3A6]"
                       style={{ width: `${stepProgressPct}%` }}
                     />
                   </div>
@@ -192,7 +192,7 @@ export const CicloView: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 onClick={() => launchStudySessionForTopic(currentDiscipline.id)}
-                className="flex items-center gap-2 rounded-xl bg-[#527DFF] hover:bg-[#416CEB] px-5 py-3 text-xs font-bold text-white shadow-md shadow-amber-500/20 transition active:scale-98"
+                className="flex items-center gap-2 rounded-xl bg-[#2ED3A6] hover:bg-[#17B287] px-5 py-3 text-xs font-bold text-white shadow-md shadow-amber-500/20 transition active:scale-98"
               >
                 <Play className="h-4 w-4 fill-white" />
                 <span>Iniciar Estudo Agora</span>
@@ -267,7 +267,7 @@ export const CicloView: React.FC = () => {
                     <span
                       className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-black ${
                         isCurrent
-                          ? "bg-[#527DFF] text-white"
+                          ? "bg-[#2ED3A6] text-white"
                           : "bg-[#F1F5F9] text-[#718096] dark:bg-[#0B1120] dark:text-[#93A2B7]"
                       }`}
                     >
@@ -344,7 +344,7 @@ export const CicloView: React.FC = () => {
 
         {/* Add block inline form if editing */}
         {isEditingCycle && (
-          <div className="mt-5 rounded-xl border border-dashed border-[#F4B544]/50 bg-[#F4B544]/30 p-4 dark:border-[#F4B544]/40 dark:bg-[#527DFF]/10">
+          <div className="mt-5 rounded-xl border border-dashed border-[#F4B544]/50 bg-[#F4B544]/30 p-4 dark:border-[#F4B544]/40 dark:bg-[#2ED3A6]/10">
             <h5 className="text-xs font-bold text-[#93A2B7] dark:text-white">
               Adicionar Bloco ao Ciclo
             </h5>
@@ -379,7 +379,7 @@ export const CicloView: React.FC = () => {
                 type="button"
                 onClick={handleAddBlockToCycle}
                 disabled={!selectedDisciplineToAdd}
-                className="flex items-center gap-1.5 rounded-xl bg-[#527DFF] hover:bg-[#416CEB] px-4 py-2 text-xs font-bold text-white disabled:opacity-40"
+                className="flex items-center gap-1.5 rounded-xl bg-[#2ED3A6] hover:bg-[#17B287] px-4 py-2 text-xs font-bold text-white disabled:opacity-40"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Adicionar Bloco

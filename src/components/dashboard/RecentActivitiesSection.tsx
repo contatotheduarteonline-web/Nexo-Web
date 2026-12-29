@@ -9,7 +9,7 @@ interface RecentActivitiesSectionProps {
 }
 
 const PASTEL_FALLBACK = [
-  "#58A6FF", "#2BBF8A", "#8B5CF6", "#EC4899", "#F4B544",
+  "#58A6FF", "#22C55E", "#8B5CF6", "#EC4899", "#F4B544",
   "#06B6D4", "#6366F1", "#D946EF", "#F16D75", "#84CC16",
 ];
 
@@ -49,8 +49,9 @@ export const RecentActivitiesSection: React.FC<RecentActivitiesSectionProps> = (
       className="nx-card p-5 sm:p-6 flex flex-col justify-between"
     >
       <div>
-        <div className="flex items-center justify-between pb-3.5 border-b border-[#263447]">
+        <div className="flex items-center justify-between gap-4 pb-4 border-b border-line">
           <div className="flex items-center gap-2.5">
+            <span className="h-4 w-1 rounded-full bg-warning" />
             <h3 className="font-condensed text-[15px] font-bold text-white">
               HISTÓRICO
             </h3>
@@ -60,22 +61,22 @@ export const RecentActivitiesSection: React.FC<RecentActivitiesSectionProps> = (
             type="button"
             id="btn-historico-completo"
             onClick={onNavigateToHistory}
-            className="text-[13px] font-semibold text-[#F4B544] hover:text-[#D97706] hover:underline flex items-center gap-1 cursor-pointer transition-colors duration-200"
+            className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-[12px] font-semibold text-warning transition-colors duration-200 hover:border-warning/50 hover:bg-warning/10 cursor-pointer"
           >
             <span>Histórico</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="mt-3.5">
+        <div className="mt-4">
           {activities.length === 0 ? (
-            <div className="rounded-xl border border-[#263447] bg-[#1D2B40] py-7 text-center">
-              <p className="text-[13px] text-white">
+            <div className="rounded-xl border border-dashed border-line bg-surface-input py-8 text-center">
+              <p className="text-[13px] text-muted">
                 Nenhuma atividade registrada ainda.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-[#263447] overflow-hidden rounded-xl border border-[#263447] bg-[#1D2B40] shadow-xs">
+            <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface-input">
               {activities.slice(0, 4).map((sess) => {
                 const discColor =
                   disciplineColorMap.get(sess.disciplineId || "") || "#58A6FF";
@@ -90,7 +91,7 @@ export const RecentActivitiesSection: React.FC<RecentActivitiesSectionProps> = (
                   <div
                     key={sess.id}
                     id={`activity-item-${sess.id}`}
-                    className="flex items-center gap-3 px-3 py-2.5 transition hover:bg-[#172235]"
+                    className="flex items-center gap-3 px-3 py-3 transition-colors duration-200 hover:bg-surface-hover/40"
                   >
                     {/* Barra de cor da disciplina */}
                     <div
@@ -100,31 +101,31 @@ export const RecentActivitiesSection: React.FC<RecentActivitiesSectionProps> = (
 
                     {/* Disciplina + tópico */}
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[13px] font-bold uppercase tracking-wide text-white">
+                      <div className="truncate text-[12px] font-bold uppercase tracking-[0.03em] text-body">
                         {sess.disciplineName || "Disciplina"}
                       </div>
-                      <div className="mt-0.5 truncate text-[12px] text-[#93A2B7]">
+                      <div className="mt-0.5 truncate text-[12px] text-muted">
                         {sess.topicName || sess.disciplineName || "Geral"}
                       </div>
                     </div>
 
                     {/* Duração + acertos */}
                     <div className="shrink-0 text-right">
-                      <div className="flex items-center justify-end gap-1.5 text-[12.5px] text-[#93A2B7]">
+                      <div className="flex items-center justify-end gap-1.5 text-[12px] text-muted">
                         <Clock className="h-3.5 w-3.5" />
-                        <span className="num-condensed">
+                        <span className="num-condensed font-semibold text-body">
                           {formatHM(sess.durationMinutes)}
                         </span>
                       </div>
                       {sess.questionsDone ? (
-                        <div className="num-condensed mt-0.5 text-[11px] font-semibold">
-                          <span className="text-[#2BBF8A]">{correct}</span>
-                          <span className="text-[#5B6B80]">/</span>
-                          <span className="text-[#F16D75]">{errors}</span>
-                          <span className="text-[#93A2B7]"> acertos</span>
+                        <div className="num-condensed mt-0.5 text-[11px] font-bold">
+                          <span className="text-success">{correct}</span>
+                          <span className="text-muted">/</span>
+                          <span className="text-error">{errors}</span>
+                          <span className="font-medium text-muted"> acertos</span>
                         </div>
                       ) : (
-                        <div className="mt-0.5 text-[11px] text-[#93A2B7]">
+                        <div className="mt-0.5 text-[11px] text-muted">
                           {sess.modality || "Estudo"}
                         </div>
                       )}

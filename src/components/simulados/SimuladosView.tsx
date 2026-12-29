@@ -38,13 +38,13 @@ function formatHM(minutes: number): string {
 }
 
 function scoreBadgeClass(pct: number): string {
-  if (pct >= 80) return "bg-[#2BBF8A]/15 text-[#2BBF8A]";
+  if (pct >= 80) return "bg-[#22C55E]/15 text-[#22C55E]";
   if (pct >= 60) return "bg-[#F4B544]/25 text-[#F4B544]";
   return "bg-[#F16D75]/15 text-[#F16D75]";
 }
 
 function barColor(pct: number): string {
-  if (pct >= 80) return "#2BBF8A";
+  if (pct >= 80) return "#22C55E";
   if (pct >= 60) return "#F4B544";
   return "#F16D75";
 }
@@ -207,7 +207,7 @@ export const SimuladosView: React.FC = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setIsAddOpen(true)}
-            className="flex items-center gap-1.5 rounded-xl bg-[#527DFF] px-4 py-2 text-[13px] font-bold text-white shadow-xs transition hover:bg-[#416CEB] active:scale-[0.98]"
+            className="flex items-center gap-1.5 rounded-xl bg-[#2ED3A6] px-4 py-2 text-[13px] font-bold text-white shadow-xs transition hover:bg-[#17B287] active:scale-[0.98]"
           >
             <Plus className="h-4 w-4" />
             Novo Simulado
@@ -251,7 +251,7 @@ export const SimuladosView: React.FC = () => {
                 </span>
                 <div className="mt-3 flex items-end justify-between gap-3">
                   <div className="space-y-1 text-[12px] font-semibold">
-                    <span className="block text-[#2BBF8A]">{lastSimulado.totalCorrect} acertos</span>
+                    <span className="block text-[#22C55E]">{lastSimulado.totalCorrect} acertos</span>
                     <span className="block text-[#58A6FF]">{lastSimulado.totalBlank} brancos</span>
                     <span className="block text-[#F16D75]">{lastSimulado.totalWrong} erros</span>
                   </div>
@@ -275,7 +275,7 @@ export const SimuladosView: React.FC = () => {
                   onClick={() => setChartMetric("desempenho")}
                   className={`rounded-md px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.06em] transition cursor-pointer ${
                     chartMetric === "desempenho"
-                      ? "bg-[#527DFF]/15 text-[#527DFF]"
+                      ? "bg-[#2ED3A6]/15 text-[#2ED3A6]"
                       : "border border-[#263447] text-[#93A2B7] hover:text-white"
                   }`}
                 >
@@ -286,7 +286,7 @@ export const SimuladosView: React.FC = () => {
                   onClick={() => setChartMetric("pontuacao")}
                   className={`rounded-md px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.06em] transition cursor-pointer ${
                     chartMetric === "pontuacao"
-                      ? "bg-[#2BBF8A]/15 text-[#2BBF8A]"
+                      ? "bg-[#22C55E]/15 text-[#22C55E]"
                       : "border border-[#263447] text-[#93A2B7] hover:text-white"
                   }`}
                 >
@@ -308,15 +308,15 @@ export const SimuladosView: React.FC = () => {
                   <Line
                     type="monotone"
                     dataKey={chartMetric}
-                    stroke={chartMetric === "desempenho" ? "#8B5CF6" : "#2BBF8A"}
+                    stroke={chartMetric === "desempenho" ? "#8B5CF6" : "#22C55E"}
                     strokeWidth={3}
-                    dot={{ r: 4, fill: chartMetric === "desempenho" ? "#8B5CF6" : "#2BBF8A" }}
+                    dot={{ r: 4, fill: chartMetric === "desempenho" ? "#8B5CF6" : "#22C55E" }}
                     activeDot={{ r: 6 }}
                     label={{
                       position: "top",
                       fontSize: 10,
                       fontWeight: 700,
-                      fill: chartMetric === "desempenho" ? "#8B5CF6" : "#2BBF8A",
+                      fill: chartMetric === "desempenho" ? "#8B5CF6" : "#22C55E",
                     }}
                   />
                 </LineChart>
@@ -336,7 +336,7 @@ export const SimuladosView: React.FC = () => {
           </p>
           <button
             onClick={() => setIsAddOpen(true)}
-            className="mt-4 rounded-xl bg-[#527DFF] px-4 py-2 text-[13px] font-bold text-white shadow-xs hover:bg-[#416CEB]"
+            className="mt-4 rounded-xl bg-[#2ED3A6] px-4 py-2 text-[13px] font-bold text-white shadow-xs hover:bg-[#17B287]"
           >
             Registrar Primeiro Simulado
           </button>
@@ -388,7 +388,7 @@ export const SimuladosView: React.FC = () => {
                     </div>
 
                     {/* Acertos / brancos / erros */}
-                    <div className="num-condensed w-10 text-center text-[13px] font-semibold text-[#2BBF8A]">
+                    <div className="num-condensed w-10 text-center text-[13px] font-semibold text-[#22C55E]">
                       {sim.totalCorrect}
                     </div>
                     <div className="num-condensed hidden w-10 text-center text-[13px] font-semibold text-[#58A6FF] sm:block">
@@ -453,7 +453,7 @@ export const SimuladosView: React.FC = () => {
                               <th className="px-3 py-2 text-left font-semibold uppercase tracking-wider text-[10px]">Disciplina</th>
                               <th className="w-16 px-2 py-2 text-center font-semibold uppercase tracking-wider text-[10px]">Peso</th>
                               <th className="w-16 px-2 py-2 text-center"><PenLine className="mx-auto h-3.5 w-3.5" /></th>
-                              <th className="w-16 px-2 py-2 text-center"><Check className="mx-auto h-3.5 w-3.5 text-[#2BBF8A]" /></th>
+                              <th className="w-16 px-2 py-2 text-center"><Check className="mx-auto h-3.5 w-3.5 text-[#22C55E]" /></th>
                               <th className="w-16 px-2 py-2 text-center"><X className="mx-auto h-3.5 w-3.5 text-[#F16D75]" /></th>
                               <th className="w-16 px-2 py-2 text-center"><Copy className="mx-auto h-3.5 w-3.5" /></th>
                               <th className="w-[140px] px-2 py-2 text-center"><Percent className="mx-auto h-3.5 w-3.5" /></th>
@@ -467,7 +467,7 @@ export const SimuladosView: React.FC = () => {
                                 </td>
                                 <td className="num-condensed px-2 py-2 text-center text-[#93A2B7]">1</td>
                                 <td className="num-condensed px-2 py-2 text-center">{dr.total}</td>
-                                <td className="num-condensed px-2 py-2 text-center font-semibold text-[#2BBF8A]">{dr.correct}</td>
+                                <td className="num-condensed px-2 py-2 text-center font-semibold text-[#22C55E]">{dr.correct}</td>
                                 <td className="num-condensed px-2 py-2 text-center font-semibold text-[#F16D75]">{dr.wrong}</td>
                                 <td className="num-condensed px-2 py-2 text-center font-semibold text-[#58A6FF]">{dr.blank}</td>
                                 <td className="px-2 py-2">
@@ -564,7 +564,7 @@ export const SimuladosView: React.FC = () => {
                       <th className="px-3 py-2 text-left font-semibold uppercase tracking-wider text-[10px]">Disciplina</th>
                       <th className="w-14 px-2 py-2 text-center font-semibold uppercase tracking-wider text-[10px]">Peso</th>
                       <th className="w-16 px-2 py-2 text-center"><PenLine className="mx-auto h-3.5 w-3.5" /></th>
-                      <th className="w-16 px-2 py-2 text-center"><Check className="mx-auto h-3.5 w-3.5 text-[#2BBF8A]" /></th>
+                      <th className="w-16 px-2 py-2 text-center"><Check className="mx-auto h-3.5 w-3.5 text-[#22C55E]" /></th>
                       <th className="w-16 px-2 py-2 text-center"><X className="mx-auto h-3.5 w-3.5 text-[#F16D75]" /></th>
                       <th className="w-16 px-2 py-2 text-center"><Copy className="mx-auto h-3.5 w-3.5 text-[#58A6FF]" /></th>
                       <th className="w-20 px-2 py-2 text-center"><Percent className="mx-auto h-3.5 w-3.5" /></th>
@@ -596,7 +596,7 @@ export const SimuladosView: React.FC = () => {
                               min="0"
                               value={entry.correct}
                               onChange={(e) => handleDisciplineScoreChange(disc.id, "correct", parseInt(e.target.value) || 0)}
-                              className="num-condensed w-full rounded-md border border-[#263447] bg-[#0B1120] p-1 text-center font-bold text-[#2BBF8A]"
+                              className="num-condensed w-full rounded-md border border-[#263447] bg-[#0B1120] p-1 text-center font-bold text-[#22C55E]"
                             />
                           </td>
                           <td className="px-2 py-1.5">
@@ -648,7 +648,7 @@ export const SimuladosView: React.FC = () => {
                       </td>
                       <td className="px-2 py-2" />
                       <td className="num-condensed px-2 py-2 text-center font-bold text-white">{totals.total}</td>
-                      <td className="num-condensed px-2 py-2 text-center font-bold text-[#2BBF8A]">{totals.correct}</td>
+                      <td className="num-condensed px-2 py-2 text-center font-bold text-[#22C55E]">{totals.correct}</td>
                       <td className="num-condensed px-2 py-2 text-center font-bold text-[#F16D75]">{totals.wrong}</td>
                       <td className="num-condensed px-2 py-2 text-center font-bold text-[#58A6FF]">
                         {Math.max(0, totals.total - (totals.correct + totals.wrong))}
@@ -680,7 +680,7 @@ export const SimuladosView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#527DFF] px-4 py-2 font-bold text-white shadow-xs transition hover:bg-[#416CEB] cursor-pointer"
+                  className="rounded-lg bg-[#2ED3A6] px-4 py-2 font-bold text-white shadow-xs transition hover:bg-[#17B287] cursor-pointer"
                 >
                   Salvar
                 </button>

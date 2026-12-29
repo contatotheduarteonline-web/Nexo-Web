@@ -56,7 +56,7 @@ export const EditDisciplineModal: React.FC<EditDisciplineModalProps> = ({
   } = useStudy();
 
   const [name, setName] = useState("");
-  const [color, setColor] = useState("#2BBF8A");
+  const [color, setColor] = useState("#22C55E");
   const [weight, setWeight] = useState<number>(2);
   const [priority, setPriority] = useState<"alta" | "media" | "baixa">("media");
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
@@ -71,7 +71,7 @@ export const EditDisciplineModal: React.FC<EditDisciplineModalProps> = ({
   useEffect(() => {
     if (discipline && isOpen) {
       setName(discipline.name);
-      setColor(discipline.color || "#2BBF8A");
+      setColor(discipline.color || "#22C55E");
       setWeight(discipline.weight || 2);
       setPriority((discipline.priority as any) || "media");
       setIsConfirmingDelete(false);
@@ -288,7 +288,7 @@ export const EditDisciplineModal: React.FC<EditDisciplineModalProps> = ({
                 onChange={(e) => setName(e.target.value)}
                 required
                 placeholder="Ex: Direito Constitucional"
-                className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-bold text-white focus:border-[#7DA2FF] focus:outline-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-bold text-white focus:border-[#4AE3B8] focus:outline-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
               />
             </div>
 
@@ -310,10 +310,10 @@ export const EditDisciplineModal: React.FC<EditDisciplineModalProps> = ({
                           ? activeEdital
                           : editais.find((e) => e.disciplines.some((d) => d.id === discipline.id)) || activeEdital)?.disciplines || []
                       ).filter((d) => d.id !== discipline.id);
-                      const used = otherDisciplines.map((d) => d.color || "#2BBF8A");
+                      const used = otherDisciplines.map((d) => d.color || "#22C55E");
                       setColor(getNextAvailableDisciplineColor(used));
                     }}
-                    className="inline-flex items-center gap-1 text-[10px] font-bold text-[#2BBF8A] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[10px] font-bold text-[#22C55E] hover:underline cursor-pointer"
                   >
                     <Sparkles className="h-3 w-3" />
                     Sugerir única
@@ -359,7 +359,7 @@ export const EditDisciplineModal: React.FC<EditDisciplineModalProps> = ({
                               isTaken
                                 ? "opacity-25 cursor-not-allowed"
                                 : isSelected
-                                ? "scale-115 ring-2 ring-offset-2 ring-[#2BBF8A] dark:ring-offset-zinc-900 shadow-xs cursor-pointer"
+                                ? "scale-115 ring-2 ring-offset-2 ring-[#22C55E] dark:ring-offset-zinc-900 shadow-xs cursor-pointer"
                                 : "hover:scale-110 opacity-90 cursor-pointer"
                             }`}
                           >
@@ -428,7 +428,7 @@ export const EditDisciplineModal: React.FC<EditDisciplineModalProps> = ({
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value as any)}
-                  className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-xs font-bold text-white focus:border-[#7DA2FF] focus:outline-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
+                  className="mt-1.5 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-xs font-bold text-white focus:border-[#4AE3B8] focus:outline-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
                 >
                   <option value="alta">Alta</option>
                   <option value="media">Média</option>
@@ -445,7 +445,7 @@ export const EditDisciplineModal: React.FC<EditDisciplineModalProps> = ({
                     Tópicos ({topicList.length})
                   </label>
                   {topicList.length > 0 && (
-                    <span className="text-[10px] font-semibold bg-[#2BBF8A]/10 text-[#2BBF8A] px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-semibold bg-[#22C55E]/10 text-[#22C55E] px-2 py-0.5 rounded-full">
                       {completedCount} concluídos ({progressPct}%)
                     </span>
                   )}
@@ -453,7 +453,7 @@ export const EditDisciplineModal: React.FC<EditDisciplineModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAddingTopic(true)}
-                  className="flex items-center gap-1 text-xs font-bold text-[#2BBF8A] hover:underline"
+                  className="flex items-center gap-1 text-xs font-bold text-[#22C55E] hover:underline"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>+ Adicionar Tópico</span>
@@ -462,7 +462,7 @@ export const EditDisciplineModal: React.FC<EditDisciplineModalProps> = ({
 
               {/* Add topic inline input */}
               {isAddingTopic && (
-                <div className="mb-3 flex items-center gap-2 rounded-xl border border-[#2BBF8A] bg-[#2BBF8A]/5 p-2 dark:bg-[#2BBF8A]/10">
+                <div className="mb-3 flex items-center gap-2 rounded-xl border border-[#22C55E] bg-[#22C55E]/5 p-2 dark:bg-[#22C55E]/10">
                   <input
                     type="text"
                     value={newTopicInput}
@@ -480,7 +480,7 @@ export const EditDisciplineModal: React.FC<EditDisciplineModalProps> = ({
                   <button
                     type="button"
                     onClick={handleAddNewTopic}
-                    className="rounded-lg bg-[#527DFF] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#416CEB] transition"
+                    className="rounded-lg bg-[#2ED3A6] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#17B287] transition"
                   >
                     Adicionar
                   </button>
@@ -539,13 +539,13 @@ export const EditDisciplineModal: React.FC<EditDisciplineModalProps> = ({
                           onClick={() => toggleTopicStatus(item.id)}
                           className={`p-1 rounded-md transition ${
                             item.isStudied
-                              ? "text-[#2BBF8A] hover:text-[#24634F]"
+                              ? "text-[#22C55E] hover:text-[#1D6B3C]"
                               : "text-white hover:text-white dark:hover:text-white"
                           }`}
                           title={item.isStudied ? "Marcado como concluído (clique para desmarcar)" : "Marcar como concluído"}
                         >
                           {item.isStudied ? (
-                            <CheckCircle2 className="h-4 w-4 fill-[#2BBF8A]/15" />
+                            <CheckCircle2 className="h-4 w-4 fill-[#22C55E]/15" />
                           ) : (
                             <Circle className="h-4 w-4" />
                           )}
@@ -564,12 +564,12 @@ export const EditDisciplineModal: React.FC<EditDisciplineModalProps> = ({
                                 }
                               }}
                               autoFocus
-                              className="w-full rounded-lg border border-[#2BBF8A] bg-zinc-800 px-2 py-1 text-xs text-white"
+                              className="w-full rounded-lg border border-[#22C55E] bg-zinc-800 px-2 py-1 text-xs text-white"
                             />
                             <button
                               type="button"
                               onClick={() => saveEditingTopic(item.id)}
-                              className="rounded p-1 text-[#2BBF8A] hover:bg-[#2BBF8A]/10"
+                              className="rounded p-1 text-[#22C55E] hover:bg-[#22C55E]/10"
                             >
                               <Check className="h-3.5 w-3.5" />
                             </button>
@@ -645,7 +645,7 @@ export const EditDisciplineModal: React.FC<EditDisciplineModalProps> = ({
                     );
                     return otherDisciplines.some((d) => areColorsEqual(d.color || "", color));
                   })()}
-                  className="rounded-xl bg-[#527DFF] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#416CEB] shadow-xs transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="rounded-xl bg-[#2ED3A6] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#17B287] shadow-xs transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   Salvar Alterações
                 </button>

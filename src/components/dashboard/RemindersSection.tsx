@@ -36,8 +36,9 @@ export const RemindersSection: React.FC<RemindersSectionProps> = ({
       className="nx-card p-5 sm:p-6 flex flex-col justify-between"
     >
       <div>
-        <div className="flex items-center justify-between pb-3.5 border-b border-[#263447]">
+        <div className="flex items-center justify-between gap-4 pb-4 border-b border-line">
           <div className="flex items-center gap-2.5">
+            <span className="h-4 w-1 rounded-full bg-warning" />
             <h3 className="font-condensed text-[15px] font-bold text-white">
               LEMBRETES
             </h3>
@@ -47,7 +48,7 @@ export const RemindersSection: React.FC<RemindersSectionProps> = ({
             type="button"
             id="btn-adicionar-lembrete-toggle"
             onClick={() => setIsAddingReminder(!isAddingReminder)}
-            className="text-[13px] font-semibold text-[#F4B544] hover:text-[#D97706] hover:underline flex items-center gap-1 cursor-pointer transition-colors duration-200"
+            className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-[12px] font-semibold text-warning transition-colors duration-200 hover:border-warning/50 hover:bg-warning/10 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Adicionar</span>
@@ -57,7 +58,7 @@ export const RemindersSection: React.FC<RemindersSectionProps> = ({
         {isAddingReminder && (
           <form
             onSubmit={handleSubmit}
-            className="mt-3.5 rounded-xl border border-[#F4B544]/25 bg-[#527DFF]/[0.04] p-3 text-[12px]"
+            className="mt-4 rounded-xl border border-line bg-surface-input p-3 text-[12px]"
           >
             <input
               type="text"
@@ -65,7 +66,7 @@ export const RemindersSection: React.FC<RemindersSectionProps> = ({
               placeholder="Título do lembrete..."
               value={newReminderTitle}
               onChange={(e) => setNewReminderTitle(e.target.value)}
-              className="w-full rounded-lg border border-[#263447] bg-[#111B2D] p-2 text-[12px] text-white placeholder:text-white outline-hidden focus:border-[#7DA2FF] transition-colors duration-200 mb-2"
+              className="mb-2 w-full rounded-lg border border-line bg-surface p-2 text-[12px] text-body placeholder:text-muted outline-hidden transition-colors duration-200 focus:border-brand"
             />
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -73,12 +74,12 @@ export const RemindersSection: React.FC<RemindersSectionProps> = ({
                   type="date"
                   value={newReminderDate}
                   onChange={(e) => setNewReminderDate(e.target.value)}
-                  className="rounded-lg border border-[#263447] bg-[#111B2D] p-1.5 text-[11px] text-white focus:border-[#7DA2FF] transition-colors duration-200"
+                  className="rounded-lg border border-line bg-surface p-1.5 text-[11px] text-body transition-colors duration-200 focus:border-brand"
                 />
                 <select
                   value={newReminderCategory}
                   onChange={(e) => setNewReminderCategory(e.target.value as "INSCRICOES" | "PROVAS" | "PAGAMENTOS")}
-                  className="rounded-lg border border-[#263447] bg-[#111B2D] p-1.5 text-[11px] text-white focus:border-[#7DA2FF] transition-colors duration-200 cursor-pointer"
+                  className="rounded-lg border border-line bg-surface p-1.5 text-[11px] text-body transition-colors duration-200 focus:border-brand cursor-pointer"
                 >
                   <option value="INSCRICOES">Inscrições</option>
                   <option value="PROVAS">Provas</option>
@@ -89,7 +90,7 @@ export const RemindersSection: React.FC<RemindersSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAddingReminder(false)}
-                  className="rounded-lg px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#384154] transition-colors duration-200 cursor-pointer"
+                  className="rounded-lg px-2.5 py-1 text-[11px] font-medium text-muted transition-colors duration-200 hover:bg-surface-hover hover:text-body cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -104,10 +105,10 @@ export const RemindersSection: React.FC<RemindersSectionProps> = ({
           </form>
         )}
 
-        <div className="mt-3.5">
+        <div className="mt-4">
           {reminders.length === 0 ? (
-            <div className="py-7 text-center">
-              <p className="text-[13px] text-white">
+            <div className="rounded-xl border border-dashed border-line bg-surface-input py-8 text-center">
+              <p className="text-[13px] text-muted">
                 Nenhum lembrete cadastrado.
               </p>
             </div>
@@ -118,26 +119,26 @@ export const RemindersSection: React.FC<RemindersSectionProps> = ({
                   key={rem.id}
                   id={`reminder-item-${rem.id}`}
                   onClick={() => onToggleReminder(rem.id)}
-                  className="nx-deep nx-deep-hover flex cursor-pointer items-center justify-between p-3 text-[12px] hover:border-[#F4B544]/40"
+                  className="flex cursor-pointer items-center justify-between gap-2 rounded-xl border border-line bg-surface-input p-3 text-[12px] transition-colors duration-200 hover:border-warning/40 hover:bg-surface-hover/40"
                 >
-                  <div className="flex items-center gap-2.5 min-w-0 pr-2">
+                  <div className="flex min-w-0 items-center gap-2.5 pr-2">
                     <input
                       type="checkbox"
                       checked={rem.completed}
                       onChange={() => onToggleReminder(rem.id)}
-                      className="h-4 w-4 rounded accent-[#F59E0B] focus:ring-[#7DA2FF] shrink-0 cursor-pointer"
+                      className="h-4 w-4 shrink-0 cursor-pointer rounded accent-warning focus:ring-brand"
                     />
                     <span
                       className={`truncate text-[12px] ${
                         rem.completed
-                          ? "text-white line-through"
-                          : "font-semibold text-white"
+                          ? "text-muted line-through"
+                          : "font-semibold text-body"
                       }`}
                     >
                       {rem.title}
                     </span>
                   </div>
-                  <span className="num-condensed text-[11px] font-semibold text-white shrink-0 bg-[#223149] px-2 py-0.5 rounded border border-[#263447]">
+                  <span className="num-condensed shrink-0 rounded-full border border-line bg-surface px-2 py-0.5 text-[11px] font-semibold text-muted">
                     {rem.date}
                   </span>
                 </div>

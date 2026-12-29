@@ -56,7 +56,7 @@ export const Step9Knowledge: React.FC<Step9KnowledgeProps> = ({
                       onClick={() => onChangeLevel(disc.id, lvl.id)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium border text-center transition-all duration-150 cursor-pointer ${
                         isSelected
-                          ? "bg-[#527DFF] border-[#527DFF] text-white font-semibold"
+                          ? "bg-[#2ED3A6] border-[#2ED3A6] text-white font-semibold"
                           : "bg-[#111B2D] border-[#263447] text-[#93A2B7] hover:bg-[#223149] hover:text-white"
                       }`}
                     >

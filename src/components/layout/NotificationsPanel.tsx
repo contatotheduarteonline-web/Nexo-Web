@@ -36,7 +36,7 @@ export const NotificationsPanel: React.FC<NotificationsPanelProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="text-[11px] font-semibold text-[#93A2B7] transition-colors hover:text-[#527DFF] cursor-pointer"
+          className="text-[11px] font-semibold text-[#93A2B7] transition-colors hover:text-[#2ED3A6] cursor-pointer"
         >
           Fechar painel
         </button>
@@ -62,7 +62,7 @@ export const NotificationsPanel: React.FC<NotificationsPanelProps> = ({
                   onClick={() => go("revisoes")}
                   className="mx-1.5 flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2.5 transition-colors hover:bg-[#1D2B40]"
                 >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#F4B544]/25 bg-[#527DFF]/10">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#F4B544]/25 bg-[#2ED3A6]/10">
                     <Clock className="h-3.5 w-3.5 text-[#F4B544]" />
                   </div>
                   <div className="min-w-0 flex-1 text-left">
@@ -129,7 +129,7 @@ export const NotificationsPanel: React.FC<NotificationsPanelProps> = ({
         <button
           type="button"
           onClick={() => go("revisoes")}
-          className="text-[11px] font-semibold text-[#C4CEDB] transition-colors hover:text-[#527DFF] cursor-pointer"
+          className="text-[11px] font-semibold text-[#C4CEDB] transition-colors hover:text-[#2ED3A6] cursor-pointer"
         >
           Ver todas
         </button>

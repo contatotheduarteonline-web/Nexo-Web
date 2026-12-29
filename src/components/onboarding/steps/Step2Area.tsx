@@ -43,8 +43,8 @@ export const Step2Area: React.FC<Step2AreaProps> = ({
               onClick={() => onChange(area)}
               className={`px-4 py-2 rounded-full border text-sm font-medium transition-all duration-150 cursor-pointer ${
                 isSelected
-                  ? "bg-[#527DFF] border-[#527DFF] text-white"
-                  : "bg-[#172235] border-[#263447] text-[#C4CEDB] hover:border-[#527DFF]/60 hover:text-white"
+                  ? "bg-[#2ED3A6] border-[#2ED3A6] text-white"
+                  : "bg-[#172235] border-[#263447] text-[#C4CEDB] hover:border-[#2ED3A6]/60 hover:text-white"
               }`}
             >
               {area}

@@ -32,12 +32,12 @@ export const DisciplineColorPickerModal: React.FC<DisciplineColorPickerModalProp
   onSelectColor,
   onClose,
 }) => {
-  const [selectedColor, setSelectedColor] = useState<string>(currentColor || "#2BBF8A");
-  const [customHex, setCustomHex] = useState<string>(currentColor || "#2BBF8A");
+  const [selectedColor, setSelectedColor] = useState<string>(currentColor || "#22C55E");
+  const [customHex, setCustomHex] = useState<string>(currentColor || "#22C55E");
 
   useEffect(() => {
     if (isOpen) {
-      const clean = normalizeHex(currentColor || "#2BBF8A");
+      const clean = normalizeHex(currentColor || "#22C55E");
       setSelectedColor(clean);
       setCustomHex(clean);
     }
@@ -120,7 +120,7 @@ export const DisciplineColorPickerModal: React.FC<DisciplineColorPickerModalProp
           <button
             type="button"
             onClick={handleSuggestNext}
-            className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#2BBF8A] hover:text-[#1d7e6a] bg-[#2BBF8A]/10 hover:bg-[#2BBF8A]/20 px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#22C55E] hover:text-[#1d7e6a] bg-[#22C55E]/10 hover:bg-[#22C55E]/20 px-2.5 py-1.5 rounded-lg transition cursor-pointer"
             title="Calcular próxima cor única automaticamente"
           >
             <Sparkles className="h-3 w-3" />
@@ -182,7 +182,7 @@ export const DisciplineColorPickerModal: React.FC<DisciplineColorPickerModalProp
                     isTaken
                       ? "opacity-25 cursor-not-allowed grayscale-30"
                       : isCurrent
-                      ? "scale-115 ring-2 ring-offset-2 ring-[#2BBF8A] dark:ring-offset-zinc-900 shadow-md cursor-pointer"
+                      ? "scale-115 ring-2 ring-offset-2 ring-[#22C55E] dark:ring-offset-zinc-900 shadow-md cursor-pointer"
                       : "hover:scale-110 cursor-pointer shadow-2xs opacity-90 hover:opacity-100"
                   }`}
                 >
@@ -236,7 +236,7 @@ export const DisciplineColorPickerModal: React.FC<DisciplineColorPickerModalProp
               type="button"
               disabled={isDuplicate}
               onClick={() => handleApply(selectedColor)}
-              className="rounded-xl bg-[#527DFF] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#416CEB] disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm cursor-pointer"
+              className="rounded-xl bg-[#2ED3A6] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#17B287] disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm cursor-pointer"
             >
               Aplicar Cor
             </button>

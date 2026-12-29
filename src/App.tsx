@@ -6,6 +6,7 @@
 import React, { useState, useEffect } from "react";
 import { ActiveTab } from "./types";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import { StudyProvider, useStudy } from "./context/StudyContext";
 import { LoginView } from "./components/auth/LoginView";
 import { FirstAccessOnboarding } from "./components/onboarding/FirstAccessOnboarding";
@@ -176,7 +177,7 @@ const RootRouter: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#07090E] text-white">
+      <div className="flex h-screen w-full items-center justify-center bg-background text-body">
         <div className="flex flex-col items-center gap-4">
           <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#F4B544] border-t-transparent"></div>
           <p className="text-sm font-medium tracking-wide text-zinc-400">Conectando sessão segura...</p>
@@ -198,8 +199,10 @@ const RootRouter: React.FC = () => {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <RootRouter />
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <RootRouter />
+      </AuthProvider>
+    </ThemeProvider>
   );
 }

@@ -41,7 +41,7 @@ export const Step5Moment: React.FC<Step5MomentProps> = ({
               onClick={() => onChange(opt.id)}
               className={`p-4 sm:p-5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
                 isSelected
-                  ? "bg-[#1A2A4A] border-[#527DFF] shadow-[0_0_18px_rgba(82,125,255,0.18)]"
+                  ? "bg-[#0E3A31] border-[#2ED3A6] shadow-[0_0_18px_rgba(82,125,255,0.18)]"
                   : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
               }`}
             >

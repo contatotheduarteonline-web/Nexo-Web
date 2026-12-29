@@ -54,7 +54,7 @@ export const Step0Welcome: React.FC<Step0WelcomeProps> = ({ onStart, isStarting 
               idx > 0 ? "border-t border-[#1C2940]" : ""
             }`}
           >
-            <span className="w-8 h-8 rounded-full bg-[#1A2A4A] border border-[#3558A0] flex items-center justify-center shrink-0 num-condensed text-sm font-bold text-[#7DA2FF]">
+            <span className="w-8 h-8 rounded-full bg-[#0E3A31] border border-[#1F6B58] flex items-center justify-center shrink-0 num-condensed text-sm font-bold text-[#4AE3B8]">
               {item.number}
             </span>
             <div>
@@ -72,7 +72,7 @@ export const Step0Welcome: React.FC<Step0WelcomeProps> = ({ onStart, isStarting 
           type="button"
           onClick={onStart}
           disabled={isStarting}
-          className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#527DFF] hover:bg-[#FF7A1A] text-white font-semibold text-base transition-all duration-200 shadow-[0_6px_20px_rgba(255,107,0,0.25)] cursor-pointer disabled:opacity-50"
+          className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#2ED3A6] hover:bg-[#FF7A1A] text-white font-semibold text-base transition-all duration-200 shadow-[0_6px_20px_rgba(255,107,0,0.25)] cursor-pointer disabled:opacity-50"
         >
           <span>Começar</span>
           <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />

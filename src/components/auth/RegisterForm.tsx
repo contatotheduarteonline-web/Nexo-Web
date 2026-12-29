@@ -7,7 +7,7 @@ interface RegisterFormProps {
 }
 
 const inputClass =
-  "h-[50px] w-full rounded-xl border border-[#2a2e35] bg-[#111B2D] pl-10 pr-4 text-sm text-white placeholder:text-[#718096]/50 transition-colors focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF]/30 focus:outline-none";
+  "h-[50px] w-full rounded-xl border border-[#2a2e35] bg-[#111B2D] pl-10 pr-4 text-sm text-white placeholder:text-[#718096]/50 transition-colors focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8]/30 focus:outline-none";
 
 /**
  * Registration form rendered in-place inside the login layout
@@ -70,7 +70,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onGoToLogin }) => {
   return (
     <>
       {error && (
-        <div className="mb-6 flex items-start gap-3 rounded-xl border border-[#F4B544]/25 bg-[#527DFF]/10 p-3.5 text-xs text-[#F4B544]">
+        <div className="mb-6 flex items-start gap-3 rounded-xl border border-[#F4B544]/25 bg-[#2ED3A6]/10 p-3.5 text-xs text-[#F4B544]">
           <AlertCircle className="h-4 w-4 shrink-0 text-[#F4B544] mt-0.5" />
           <p className="font-medium text-[#F4B544] leading-relaxed">{error}</p>
         </div>
@@ -178,7 +178,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onGoToLogin }) => {
           <button
             type="submit"
             disabled={isLoading}
-            className="flex h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#527DFF] hover:bg-[#FBBF24] text-sm font-bold text-[#0d0f12] transition-colors duration-150 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+            className="flex h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#2ED3A6] hover:bg-[#FBBF24] text-sm font-bold text-[#0d0f12] transition-colors duration-150 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
           >
             <span>{isLoading ? "Criando conta..." : "Criar Minha Conta"}</span>
             {!isLoading && <ArrowRight className="h-4 w-4" />}

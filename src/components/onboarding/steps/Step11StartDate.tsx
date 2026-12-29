@@ -64,7 +64,7 @@ export const Step11StartDate: React.FC<Step11StartDateProps> = ({
           <div
             className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
               value === "hoje"
-                ? "border-[#F4B544] bg-[#527DFF] text-white"
+                ? "border-[#F4B544] bg-[#2ED3A6] text-white"
                 : "border-zinc-700 bg-zinc-800/40 text-transparent"
             }`}
           >
@@ -94,7 +94,7 @@ export const Step11StartDate: React.FC<Step11StartDateProps> = ({
           <div
             className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
               value === "amanha"
-                ? "border-[#F4B544] bg-[#527DFF] text-white"
+                ? "border-[#F4B544] bg-[#2ED3A6] text-white"
                 : "border-zinc-700 bg-zinc-800/40 text-transparent"
             }`}
           >
@@ -124,7 +124,7 @@ export const Step11StartDate: React.FC<Step11StartDateProps> = ({
           <div
             className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
               value === "custom"
-                ? "border-[#F4B544] bg-[#527DFF] text-white"
+                ? "border-[#F4B544] bg-[#2ED3A6] text-white"
                 : "border-zinc-700 bg-zinc-800/40 text-transparent"
             }`}
           >
@@ -146,7 +146,7 @@ export const Step11StartDate: React.FC<Step11StartDateProps> = ({
               min={todayIso}
               value={customDate}
               onChange={(e) => onChangeCustomDate(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl bg-zinc-800/80 border border-zinc-700/80 text-white focus:outline-none focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF] text-sm"
+              className="w-full px-4 py-3 rounded-xl bg-zinc-800/80 border border-zinc-700/80 text-white focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] text-sm"
               autoFocus
             />
             <CalendarIcon className="absolute right-3.5 top-3.5 w-4 h-4 text-zinc-400 pointer-events-none" />

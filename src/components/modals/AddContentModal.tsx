@@ -33,7 +33,7 @@ export const AddContentModal: React.FC<AddContentModalProps> = ({
 
   // Disciplina Form State
   const [discName, setDiscName] = useState("");
-  const [discColor, setDiscColor] = useState("#2BBF8A");
+  const [discColor, setDiscColor] = useState("#22C55E");
   const [discWeight, setDiscWeight] = useState<1 | 2 | 3>(2);
   const [discPriority, setDiscPriority] = useState<"alta" | "media" | "baixa">("media");
   const [discTargetHours, setDiscTargetHours] = useState<number>(30);
@@ -54,7 +54,7 @@ export const AddContentModal: React.FC<AddContentModalProps> = ({
   const [subtopicText, setSubtopicText] = useState("");
 
   const colors = [
-    "#2BBF8A",
+    "#22C55E",
     "#58A6FF",
     "#8B5CF6",
     "#F4B544",
@@ -62,7 +62,7 @@ export const AddContentModal: React.FC<AddContentModalProps> = ({
     "#EC4899",
     "#06B6D4",
     "#6366F1",
-    "#2BBF8A",
+    "#22C55E",
   ];
 
   if (!isOpen || !activeEdital) return null;
@@ -135,7 +135,7 @@ export const AddContentModal: React.FC<AddContentModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F1F5F9] px-6 py-4 dark:border-[#263447] dark:bg-[#172235]/60">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#527DFF]/15 text-[#F4B544] border border-[#F4B544]/30 dark:bg-[#527DFF]/20">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2ED3A6]/15 text-[#F4B544] border border-[#F4B544]/30 dark:bg-[#2ED3A6]/20">
               <Plus className="h-5 w-5" />
             </div>
             <div>
@@ -245,7 +245,7 @@ export const AddContentModal: React.FC<AddContentModalProps> = ({
                   type="text"
                   value={discName}
                   onChange={(e) => setDiscName(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   placeholder="Ex: Direito Penal Especial"
                   required
                   autoFocus
@@ -263,7 +263,7 @@ export const AddContentModal: React.FC<AddContentModalProps> = ({
                       type="button"
                       onClick={() => setDiscColor(c)}
                       className={`h-7 w-7 rounded-full transition-transform ${
-                        discColor === c ? "scale-115 ring-2 ring-offset-2 ring-[#527DFF] dark:ring-white" : ""
+                        discColor === c ? "scale-115 ring-2 ring-offset-2 ring-[#2ED3A6] dark:ring-white" : ""
                       }`}
                       style={{ backgroundColor: c }}
                     />
@@ -279,7 +279,7 @@ export const AddContentModal: React.FC<AddContentModalProps> = ({
                   <select
                     value={discWeight}
                     onChange={(e) => setDiscWeight(Number(e.target.value) as 1 | 2 | 3)}
-                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#93A2B7] focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#93A2B7] focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   >
                     <option value={1}>Peso 1 (Básico)</option>
                     <option value={2}>Peso 2 (Intermediário)</option>
@@ -294,7 +294,7 @@ export const AddContentModal: React.FC<AddContentModalProps> = ({
                   <select
                     value={discPriority}
                     onChange={(e) => setDiscPriority(e.target.value as any)}
-                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#93A2B7] focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#93A2B7] focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   >
                     <option value="alta">Alta</option>
                     <option value="media">Média</option>
@@ -340,7 +340,7 @@ export const AddContentModal: React.FC<AddContentModalProps> = ({
                 <select
                   value={selectedDiscId}
                   onChange={(e) => setSelectedDiscId(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#93A2B7] focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#93A2B7] focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   required
                 >
                   {activeEdital.disciplines.map((d) => (
@@ -359,7 +359,7 @@ export const AddContentModal: React.FC<AddContentModalProps> = ({
                   type="text"
                   value={topicName}
                   onChange={(e) => setTopicName(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   placeholder="Ex: Teoria Geral dos Direitos Fundamentais"
                   required
                   autoFocus
@@ -374,7 +374,7 @@ export const AddContentModal: React.FC<AddContentModalProps> = ({
                   <select
                     value={topicPriority}
                     onChange={(e) => setTopicPriority(e.target.value as any)}
-                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#93A2B7] focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#93A2B7] focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   >
                     <option value="alta">Alta</option>
                     <option value="media">Média</option>
@@ -389,7 +389,7 @@ export const AddContentModal: React.FC<AddContentModalProps> = ({
                   <select
                     value={topicDifficulty}
                     onChange={(e) => setTopicDifficulty(e.target.value as any)}
-                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#93A2B7] focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#93A2B7] focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   >
                     <option value="facil">Fácil</option>
                     <option value="medio">Médio</option>
@@ -406,7 +406,7 @@ export const AddContentModal: React.FC<AddContentModalProps> = ({
                   rows={3}
                   value={topicSubtopicsRaw}
                   onChange={(e) => setTopicSubtopicsRaw(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs text-[#93A2B7] focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs text-[#93A2B7] focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   placeholder={`Conceito e evolução\nCaracterísticas e eficácia\nTitularidade`}
                 />
               </div>
@@ -448,7 +448,7 @@ export const AddContentModal: React.FC<AddContentModalProps> = ({
                 <select
                   value={selectedTopicId}
                   onChange={(e) => setSelectedTopicId(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#93A2B7] focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#93A2B7] focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   required
                 >
                   {activeEdital.topics.map((t) => {
@@ -470,7 +470,7 @@ export const AddContentModal: React.FC<AddContentModalProps> = ({
                   type="text"
                   value={subtopicText}
                   onChange={(e) => setSubtopicText(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#7DA2FF] focus:ring-1 focus:ring-[#7DA2FF] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#93A2B7] focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] focus:outline-hidden dark:border-[#39475C] dark:bg-[#172235] dark:text-white"
                   placeholder="Ex: Mandado de Segurança Individual e Coletivo"
                   required
                   autoFocus

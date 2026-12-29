@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Logo } from "../brand/Logo";
 import { NotificationsPanel } from "./NotificationsPanel";
+import { ThemeToggle } from "../common/ThemeToggle";
 
 interface HeaderProps {
   onOpenAiModal?: () => void;
@@ -80,6 +81,9 @@ export const Header: React.FC<HeaderProps> = () => {
 
       {/* Lado Direito: Seletor de Tema, Notificações e Perfil do Usuário */}
       <div className="flex items-center gap-2.5">
+        {/* Seletor de Tema (claro/escuro) */}
+        <ThemeToggle />
+
         {/* Notificações Bespoke */}
         <div className="relative" ref={notificationsRef}>
           <button
@@ -94,7 +98,7 @@ export const Header: React.FC<HeaderProps> = () => {
             <Bell className="h-4.5 w-4.5 transition-transform duration-200 group-hover:scale-105" />
             {totalNotifications > 0 && (
               <span className="absolute top-1 right-1 flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#416CEB] opacity-75" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#17B287] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-gradient-to-tr from-[#D97706] to-[#F4B544] ring-2 ring-white dark:ring-[#172235]" />
               </span>
             )}
@@ -144,7 +148,7 @@ export const Header: React.FC<HeaderProps> = () => {
               <div className="border-b border-[#E7EAF0] px-2.5 pb-2.5 pt-2 dark:border-[#1F2636]">
                 <div className="flex items-center gap-2.5">
                   <div className="shrink-0">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#527DFF] text-xs font-bold text-white overflow-hidden">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2ED3A6] text-xs font-bold text-white overflow-hidden">
                       {user?.avatarUrl ? (
                         <img
                           src={user.avatarUrl}

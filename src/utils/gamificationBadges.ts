@@ -156,7 +156,7 @@ export function computeGamificationData(
     rankLevel = 4;
     rankIcon = "target";
     rankTier = "emerald";
-    rankBadgeStyle = "bg-[#2BBF8A] text-[#2BBF8A] border-[#2BBF8A] dark:bg-[#2BBF8A]/40 dark:text-[#2BBF8A] dark:border-[#2BBF8A]";
+    rankBadgeStyle = "bg-[#22C55E] text-[#22C55E] border-[#22C55E] dark:bg-[#22C55E]/40 dark:text-[#22C55E] dark:border-[#22C55E]";
     nextRankName = "Especialização (80%)";
     targetPctForNext = 80;
   } else if (globalProgressPercentage >= 40) {

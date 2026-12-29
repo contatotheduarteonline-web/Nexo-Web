@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/light-theme.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -51,7 +52,7 @@
   :root {
     /* ======================================================================
        NEXO — PALETA SEMÂNTICA OFICIAL (TEMA ÚNICO ESCURO)
-       Azul tecnológico + azul-ardósia + âmbar de destaque.
+       Verde-menta de ação + superfícies azul-ardósia + âmbar de destaque.
        Fonte central de todas as cores da plataforma. Componentes devem
        referenciar estas variáveis (ou as utilidades Tailwind geradas delas,
        ex.: bg-surface, text-muted, border-line) em vez de HEX literais.
@@ -65,7 +66,7 @@
     --surface-input: #111B2D;         /* campos, áreas internas, tracks */
     --surface-input-hover: #182338;   /* hover de áreas internas */
     --surface-hover: #223149;         /* hover de itens e cards */
-    --surface-selected: #1B3154;      /* item selecionado / ativo */
+    --surface-selected: #123B32;      /* item selecionado / ativo */
     --surface-deep: #0D0F12;          /* superfície imersiva (cronômetro) */
 
     /* B. Textos */
@@ -74,18 +75,18 @@
     --text-secondary: #C4CEDB;        /* texto secundário */
     --text-muted: #93A2B7;            /* texto auxiliar / discreto */
     --text-disabled: #718096;         /* texto desabilitado */
-    --text-on-brand: #FFFFFF;         /* texto sobre ações azuis */
-    --link: #527DFF;                  /* links prioritários seguem a ação */
+    --text-on-brand: #FFFFFF;         /* texto sobre ações da marca */
+    --link: #2ED3A6;                  /* links prioritários seguem a ação */
 
     /* C. Marca e ações */
-    --primary: #527DFF;               /* azul tecnológico — ações interativas */
-    --primary-hover: #416CEB;
-    --primary-pressed: #3358C8;
+    --primary: #2ED3A6;               /* verde-menta — ações interativas */
+    --primary-hover: #17B287;
+    --primary-pressed: #109C75;
     --primary-foreground: #FFFFFF;
-    --primary-soft: #1A2A4A;          /* fundo suave da ação */
-    --primary-border: #3558A0;        /* borda de destaque da ação */
-    --focus: #7DA2FF;                 /* indicador de foco */
-    --focus-ring: rgba(125, 162, 255, 0.5);
+    --primary-soft: #0E3A31;          /* fundo suave da ação */
+    --primary-border: #1F6B58;        /* borda de destaque da ação */
+    --focus: #4AE3B8;                 /* indicador de foco */
+    --focus-ring: rgba(74, 227, 184, 0.45);
 
     /* Âmbar da identidade NEXO — destaque, metas e atenção */
     --brand-amber: #F4B544;
@@ -100,9 +101,9 @@
     --divider: #1C2940;               /* divisórias */
 
     /* E. Estados semânticos */
-    --success: #2BBF8A;               /* operações bem-sucedidas, concluído */
-    --success-soft: #15382F;
-    --success-border: #24634F;
+    --success: #22C55E;               /* operações bem-sucedidas, concluído */
+    --success-soft: #10331F;
+    --success-border: #1D6B3C;
     --warning: #F4B544;               /* atenção — tom da marca, função distinta */
     --warning-soft: #342B1C;
     --warning-border: #725629;
@@ -118,9 +119,9 @@
     --neutral-border: #39475C;
 
     /* F. Dados e métricas (mesma métrica = mesma cor em todo módulo) */
-    --data-acertos: #2BBF8A;          /* acertos / concluído — sucesso */
+    --data-acertos: #22C55E;          /* acertos / concluído — sucesso */
     --data-erros: #F16D75;            /* erros / falha — erro */
-    --data-desempenho: #527DFF;       /* desempenho / progresso — família azul */
+    --data-desempenho: #2ED3A6;       /* desempenho / progresso — família da ação */
     --data-metas: #F4B544;            /* metas e marcos — âmbar de destaque */
     --data-info: #58A6FF;             /* métricas informativas — informação */
     --chart-1: #8B5CF6;               /* séries categóricas de gráficos */
@@ -132,6 +133,92 @@
     --secondary: #101827;
     --surface-secondary: #1D2B40;
     --accent-blue: #58A6FF;
+    --brand-amber-light: #FEF3C7;
+  }
+
+  /* ======================================================================
+     TEMA CLARO — mesma paleta semântica, valores claros.
+     Aplicado quando <html class="light"> (ver ThemeContext).
+     O tema escuro continua sendo o padrão em :root acima.
+     ====================================================================== */
+  html.light {
+    color-scheme: light;
+
+    /* A. Fundos e superfícies */
+    --background: #F5F7FB;
+    --background-deep: #EEF2F8;
+    --surface: #FFFFFF;
+    --surface-elevated: #FFFFFF;
+    --surface-input: #F7F9FC;
+    --surface-input-hover: #F1F4F9;
+    --surface-hover: #F1F4F9;
+    --surface-selected: #DCF7EC;
+    --surface-deep: #F1F4F9;
+
+    /* B. Textos */
+    --text-primary: #101828;
+    --text-heading: #344054;
+    --text-secondary: #475467;
+    --text-muted: #667085;
+    --text-disabled: #98A2B3;
+    --text-on-brand: #FFFFFF;
+    --link: #0B8F63;
+
+    /* C. Marca e ações */
+    --primary: #0E9F6E;
+    --primary-hover: #0B8F63;
+    --primary-pressed: #0A7A55;
+    --primary-foreground: #FFFFFF;
+    --primary-soft: #DCF7EC;
+    --primary-border: #A7E3C8;
+    --focus: #0B8F63;
+    --focus-ring: rgba(14, 159, 110, 0.35);
+
+    /* Âmbar da identidade — escurecido para manter contraste no claro */
+    --brand-amber: #B45309;
+    --brand-amber-soft: #FEF3C7;
+    --brand-amber-border: #F5D9A8;
+    --brand-amber-dark: #92400E;
+
+    /* D. Bordas e divisórias */
+    --border: #E4E7EC;
+    --border-strong: #D0D5DD;
+    --border-input: #D9DEE7;
+    --divider: #EAECF0;
+
+    /* E. Estados semânticos */
+    --success: #15803D;
+    --success-soft: #DCFCE7;
+    --success-border: #BBF7D0;
+    --warning: #B45309;
+    --warning-soft: #FEF3C7;
+    --warning-border: #F5D9A8;
+    --danger: #D92D20;
+    --error: #D92D20;
+    --danger-soft: #FDECEE;
+    --danger-border: #F6C6CA;
+    --info: #2563EB;
+    --info-soft: #E8F2FE;
+    --info-border: #B9D4F2;
+    --neutral-state: #667085;
+    --neutral-soft: #F2F4F7;
+    --neutral-border: #D0D5DD;
+
+    /* F. Dados e métricas */
+    --data-acertos: #15803D;
+    --data-erros: #D92D20;
+    --data-desempenho: #0B8F63;
+    --data-metas: #B45309;
+    --data-info: #2563EB;
+    --chart-1: #7C3AED;
+    --chart-2: #0891B2;
+    --chart-3: #DB2777;
+    --chart-4: #EA580C;
+
+    /* Compatibilidade com nomes legados */
+    --secondary: #EEF2F8;
+    --surface-secondary: #FFFFFF;
+    --accent-blue: #2563EB;
     --brand-amber-light: #FEF3C7;
   }
 
@@ -207,7 +294,7 @@
     transform: scale(0.98);
   }
 
-  /* Foco âmbar elegante em campos de formulário */
+  /* Foco da ação em campos de formulário */
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
@@ -215,15 +302,19 @@
     outline-offset: 1px;
   }
 
-  /* Checkboxes e radios nativos seguem o âmbar */
+  /* Checkboxes e radios nativos seguem a cor da ação */
   input[type="checkbox"],
   input[type="radio"] {
     accent-color: var(--primary);
   }
 
-  /* Popup nativo do <select> segue o tema escuro da plataforma */
+  /* Popup nativo do <select> segue o tema aplicado */
   select {
     color-scheme: dark;
+  }
+
+  html.light select {
+    color-scheme: light;
   }
 
   select option,
@@ -233,7 +324,7 @@
   }
 
   ::selection {
-    background: rgba(125, 162, 255, 0.35);
+    background: rgba(46, 211, 166, 0.32);
     color: var(--text-primary);
   }
 }
@@ -246,7 +337,7 @@
   }
 
   /* Botões de ação (fundo da cor primária) recebem sombra muito sutil */
-  button[class*="bg-[#527DFF]"] {
+  button[class*="bg-[#2ED3A6]"] {
     box-shadow: 0 1px 2px rgba(19, 36, 82, 0.5);
   }
 }
