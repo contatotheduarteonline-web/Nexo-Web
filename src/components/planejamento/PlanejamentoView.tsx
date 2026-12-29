@@ -37,6 +37,8 @@ const MONTHS_LONG = [
 const dateToStr = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
+type WeekDayKey = WeeklyScheduleBlock["day"];
+
 export const PlanejamentoViewContent: React.FC = () => {
   // =========================================================================
   // 1. ALL HOOKS CALLED AT THE VERY TOP (RULES OF HOOKS COMPLIANCE)
@@ -69,6 +71,10 @@ export const PlanejamentoViewContent: React.FC = () => {
 
   // Right sidebar (calendar + week distribution) visibility
   const [showCalendarSidebar, setShowCalendarSidebar] = useState(true);
+
+  // Arrastar bloco da grade semanal para outro dia
+  const [draggingBlockId, setDraggingBlockId] = useState<string | null>(null);
+  const [dragOverDay, setDragOverDay] = useState<WeekDayKey | null>(null);
 
   // Add block modal state
   const [isAddBlockModalOpen, setIsAddBlockModalOpen] = useState(false);
@@ -288,6 +294,27 @@ export const PlanejamentoViewContent: React.FC = () => {
       if (editingBlock?.id === blockId) setEditingBlock(null);
     },
     [activePlan, weeklySchedule, updateStudyPlan, editingBlock]
+  );
+
+  // Move um bloco da grade para outro dia (arrastar e soltar)
+  const handleMoveBlockToDay = useCallback(
+    (blockId: string, targetDay: WeekDayKey) => {
+      if (!activePlan) return;
+      const block = (weeklySchedule || []).find((b) => b.id === blockId);
+      if (!block || block.day === targetDay) return;
+
+      const targetDayBlocks = (weeklySchedule || []).filter(
+        (b) => b.day === targetDay && b.id !== blockId
+      );
+      const updated = (weeklySchedule || []).map((b) =>
+        b.id === blockId
+          ? { ...b, day: targetDay, order: targetDayBlocks.length + 1 }
+          : b
+      );
+
+      updateStudyPlan(activePlan.id, { weeklySchedule: updated });
+    },
+    [activePlan, weeklySchedule, updateStudyPlan]
   );
 
   const handleRestartCycle = useCallback(() => {
@@ -858,8 +885,27 @@ export const PlanejamentoViewContent: React.FC = () => {
                     return (
                       <div
                         key={day.key}
+                        onDragOver={(e) => {
+                          if (!draggingBlockId || beforePlanStart || !showPlanejamento) return;
+                          e.preventDefault();
+                          e.dataTransfer.dropEffect = "move";
+                          setDragOverDay(day.key);
+                        }}
+                        onDragLeave={() =>
+                          setDragOverDay((prev) => (prev === day.key ? null : prev))
+                        }
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          const blockId = e.dataTransfer.getData("text/plain") || draggingBlockId;
+                          setDragOverDay(null);
+                          setDraggingBlockId(null);
+                          if (!blockId || beforePlanStart || !showPlanejamento) return;
+                          handleMoveBlockToDay(blockId, day.key);
+                        }}
                         className={`flex min-h-[420px] flex-col rounded-2xl border p-1.5 transition ${
-                          day.isToday
+                          dragOverDay === day.key && draggingBlockId
+                            ? "border-[#527DFF] ring-2 ring-[#527DFF]/40"
+                            : day.isToday
                             ? "border-[#F4B544]/60 bg-white dark:bg-[#1D2B40]"
                             : "border-slate-200/80 bg-white dark:border-[#263447] dark:bg-[#1E2430]"
                         }`}
@@ -929,8 +975,21 @@ export const PlanejamentoViewContent: React.FC = () => {
                             return (
                               <div
                                 key={block.id}
+                                draggable
+                                title="Arraste para outro dia"
+                                onDragStart={(e) => {
+                                  setDraggingBlockId(block.id);
+                                  e.dataTransfer.effectAllowed = "move";
+                                  e.dataTransfer.setData("text/plain", block.id);
+                                }}
+                                onDragEnd={() => {
+                                  setDraggingBlockId(null);
+                                  setDragOverDay(null);
+                                }}
                                 onClick={() => handleOpenEditBlock(block)}
-                                className={`group relative cursor-pointer rounded-xl border p-2.5 transition-all hover:-translate-y-0.5 hover:shadow-md ${palette.bg} ${palette.border}`}
+                                className={`group relative cursor-grab rounded-xl border p-2.5 transition-all hover:-translate-y-0.5 hover:shadow-md active:cursor-grabbing ${palette.bg} ${palette.border} ${
+                                  draggingBlockId === block.id ? "opacity-40" : ""
+                                }`}
                               >
                                 <p className="text-[10px] font-bold leading-tight line-clamp-2 text-[#0B1120] dark:text-white">
                                   {disc?.name || "Disciplina"}
@@ -985,7 +1044,11 @@ export const PlanejamentoViewContent: React.FC = () => {
                               className="flex w-full flex-1 cursor-pointer flex-col items-center justify-start gap-3 rounded-xl px-1 py-4 text-[#93A2B7] transition hover:bg-slate-50 dark:text-[#718096] dark:hover:bg-[#101827]"
                               title="Adicionar bloco"
                             >
-                              <span className="text-[10px] font-semibold">Nada planejado</span>
+                              <span className="text-[10px] font-semibold">
+                                {dragOverDay === day.key && draggingBlockId
+                                  ? "Soltar aqui"
+                                  : "Nada planejado"}
+                              </span>
                               <Plus className="h-4 w-4" />
                             </button>
                           )}
