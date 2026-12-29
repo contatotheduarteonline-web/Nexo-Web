@@ -6,6 +6,7 @@ import {
   formatShortDate,
   formatDurationClock,
   getSessionLocalDate,
+  getReviewDueYmd,
   groupReviewsByDate,
 } from "../revisoes/reviewHelpers";
 
@@ -57,14 +58,20 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
     return map;
   }, [studySessions]);
 
-  const groups = useMemo(() => groupReviewsByDate(pendingReviews), [pendingReviews]);
+  // O card mostra apenas as revisões do dia.
+  const todayReviews = useMemo(
+    () => pendingReviews.filter((review) => getReviewDueYmd(review) === todayStr),
+    [pendingReviews, todayStr]
+  );
+
+  const groups = useMemo(() => groupReviewsByDate(todayReviews), [todayReviews]);
   const visibleGroups = groups.slice(0, 3);
 
   return (
     <section id="section-revisoes" className="nx-card p-5 flex flex-col">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[#263447] pb-3">
-        <span className="text-[12px] font-bold uppercase tracking-widest text-[#93A2B7]">Revisões</span>
+        <span className="text-[12px] font-bold uppercase tracking-widest text-[#93A2B7]">Revisões do dia</span>
         <button
           type="button"
           id="btn-abrir-modulo-revisoes"
@@ -78,22 +85,17 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
 
       {/* Grupos cronológicos */}
       <div className="mt-3 flex-1 overflow-y-auto">
-        {pendingReviews.length === 0 ? (
-          <p className="py-8 text-center text-xs text-[#93A2B7]">
-            Nenhuma revisão pendente — tudo em dia!
-          </p>
+        {todayReviews.length === 0 ? (
+          <div className="flex flex-col items-center py-8 text-center">
+            <p className="text-[13px] font-bold text-white">Tudo em dia!</p>
+            <p className="mt-1 text-xs text-[#93A2B7]">Você não tem revisões agendadas para hoje.</p>
+          </div>
         ) : (
           <div className="space-y-4">
             {visibleGroups.map(([dateKey, reviews]) => (
               <div key={dateKey}>
                 <div className="flex items-center gap-3">
-                  {dateKey === todayStr ? (
-                    <span className="text-base font-extrabold uppercase tracking-wide text-white">Hoje</span>
-                  ) : (
-                    <span className="text-[13px] font-bold text-white">
-                      {formatShortDate(dateKey)}
-                    </span>
-                  )}
+                  <span className="text-base font-extrabold uppercase tracking-wide text-white">Hoje</span>
                   <div className="h-0.5 flex-1 rounded bg-[#527DFF]/40" />
                 </div>
 
