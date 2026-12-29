@@ -832,15 +832,21 @@ export const PlanejamentoViewContent: React.FC = () => {
               <div className="overflow-x-auto">
                 <div className="grid min-w-[560px] grid-cols-7 gap-2">
                   {(weekDays || []).map((day) => {
-                    const dayBlocks = showPlanejamento
-                      ? (weeklySchedule || [])
-                          .filter((b) => b.day === day.key)
-                          .sort((a, b) => (a.order || 0) - (b.order || 0))
-                      : [];
+                    // Dias anteriores ao início do planejamento ficam vazios
+                    const beforePlanStart =
+                      !!activePlan?.startDate && dateToStr(day.date) < activePlan.startDate;
 
-                    const dayReviews = showRevisoes
-                      ? reviewItems.filter((r) => r.dueDate === dateToStr(day.date))
-                      : [];
+                    const dayBlocks =
+                      showPlanejamento && !beforePlanStart
+                        ? (weeklySchedule || [])
+                            .filter((b) => b.day === day.key)
+                            .sort((a, b) => (a.order || 0) - (b.order || 0))
+                        : [];
+
+                    const dayReviews =
+                      showRevisoes && !beforePlanStart
+                        ? reviewItems.filter((r) => r.dueDate === dateToStr(day.date))
+                        : [];
                     const dayPlannedMinutes = dayBlocks.reduce(
                       (acc, block) => acc + (block.targetMinutes || 0),
                       0
@@ -890,7 +896,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                                 className={`w-full cursor-pointer rounded-xl border p-2 text-left transition hover:shadow-md ${reviewPalette.bg} ${reviewPalette.border}`}
                               >
                                 <div className="flex items-center justify-between">
-                                  <span className={`text-[9px] font-black uppercase ${reviewPalette.text}`}>
+                                  <span className="text-[9px] font-black uppercase text-[#0B1120] dark:text-white">
                                     Revisão
                                   </span>
                                   <span
@@ -899,19 +905,14 @@ export const PlanejamentoViewContent: React.FC = () => {
                                     {r.stage}
                                   </span>
                                 </div>
-                                <p className={`mt-1 line-clamp-3 text-[9px] font-bold leading-tight ${reviewPalette.text}`}>
+                                <p className="mt-1 line-clamp-3 text-[9px] font-bold leading-tight text-[#0B1120] dark:text-white">
                                   {r.disciplineName}
                                 </p>
                               </button>
                             );
                           })}
                           {dayReviews.length > 2 && (
-                            <p
-                              className={`text-center text-[9px] font-bold ${
-                                disciplineColorMap.get(dayReviews[0]?.disciplineId)?.palette?.text ||
-                                "text-[#93A2B7]"
-                              }`}
-                            >
+                            <p className="text-center text-[9px] font-bold text-[#0B1120] dark:text-white">
                               +{dayReviews.length - 2} revisões
                             </p>
                           )}
@@ -931,12 +932,10 @@ export const PlanejamentoViewContent: React.FC = () => {
                                 onClick={() => handleOpenEditBlock(block)}
                                 className={`group relative cursor-pointer rounded-xl border p-2.5 transition-all hover:-translate-y-0.5 hover:shadow-md ${palette.bg} ${palette.border}`}
                               >
-                                <p className={`text-[10px] font-bold leading-tight line-clamp-2 ${palette.text}`}>
+                                <p className="text-[10px] font-bold leading-tight line-clamp-2 text-[#0B1120] dark:text-white">
                                   {disc?.name || "Disciplina"}
                                 </p>
-                                <span
-                                  className={`mt-1 flex items-center gap-1 num-condensed text-[9px] font-semibold ${palette.text} opacity-80`}
-                                >
+                                <span className="mt-1 flex items-center gap-1 num-condensed text-[9px] font-semibold text-[#0B1120] opacity-80 dark:text-white">
                                   <Clock className="h-2.5 w-2.5" />
                                   {formatDurationRef(block.targetMinutes)}
                                 </span>
@@ -949,9 +948,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                                   );
                                   if (!topic) return null;
                                   return (
-                                    <p
-                                      className={`mt-1 line-clamp-2 text-[9px] leading-snug ${palette.text} opacity-75`}
-                                    >
+                                    <p className="mt-1 line-clamp-2 text-[9px] leading-snug text-[#0B1120] opacity-75 dark:text-white">
                                       {topic.name}
                                     </p>
                                   );
@@ -981,7 +978,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                             );
                           })}
 
-                          {showPlanejamento && (dayBlocks || []).length === 0 && dayReviews.length === 0 && (
+                          {showPlanejamento && !beforePlanStart && (dayBlocks || []).length === 0 && dayReviews.length === 0 && (
                             <button
                               type="button"
                               onClick={() => openAddBlockModal(day.key)}
@@ -994,7 +991,8 @@ export const PlanejamentoViewContent: React.FC = () => {
                           )}
                         </div>
 
-                        {/* Add button */}
+                        {/* Add button (não aparece nos dias anteriores ao início) */}
+                        {!beforePlanStart && (
                         <button
                           type="button"
                           onClick={() => openAddBlockModal(day.key)}
@@ -1003,6 +1001,7 @@ export const PlanejamentoViewContent: React.FC = () => {
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
+                        )}
                       </div>
                     );
                   })}
