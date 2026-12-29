@@ -17,6 +17,7 @@ import {
   RotateCw,
   RefreshCw,
   Sliders,
+  PanelRight,
 } from "lucide-react";
 import {
   PASTEL_COLORS,
@@ -66,6 +67,9 @@ export const PlanejamentoViewContent: React.FC = () => {
   const [selectedCalendarDate, setSelectedCalendarDate] = useState<Date>(new Date());
   const [weekOffset, setWeekOffset] = useState<number>(0);
 
+  // Right sidebar (calendar + week distribution) visibility
+  const [showCalendarSidebar, setShowCalendarSidebar] = useState(true);
+
   // Add block modal state
   const [isAddBlockModalOpen, setIsAddBlockModalOpen] = useState(false);
   const [addDay, setAddDay] = useState<"dom" | "seg" | "ter" | "qua" | "qui" | "sex" | "sab">("seg");
@@ -104,6 +108,26 @@ export const PlanejamentoViewContent: React.FC = () => {
     });
     return map;
   }, [disciplines]);
+
+  // Week distribution: planned minutes per discipline (right sidebar)
+  const weeklyDistribution = useMemo(() => {
+    const totals = new Map<string, number>();
+    (weeklySchedule || []).forEach((block) => {
+      totals.set(
+        block.disciplineId,
+        (totals.get(block.disciplineId) || 0) + (block.targetMinutes || 0)
+      );
+    });
+    return Array.from(totals.entries())
+      .map(([disciplineId, minutes]) => ({
+        disciplineId,
+        name: (disciplines || []).find((d) => d.id === disciplineId)?.name || "Disciplina",
+        minutes,
+        barColor:
+          disciplineColorMap.get(disciplineId)?.palette?.barBg || PASTEL_COLORS[0],
+      }))
+      .sort((a, b) => b.minutes - a.minutes);
+  }, [weeklySchedule, disciplines, disciplineColorMap]);
 
   const totalCycleMinutes = useMemo(
     () => (cycleSteps || []).reduce((acc, step) => acc + (step?.targetMinutes || 0), 0),
@@ -580,11 +604,16 @@ export const PlanejamentoViewContent: React.FC = () => {
       {/* ========================================================================= */}
       {!isCycleMode && (
         <>
-          <div className="space-y-4 animate-in fade-in duration-200">
-            {/* Calendário compacto + agendas, acima do quadro */}
+          <div className="flex flex-col gap-4 animate-in fade-in duration-200 lg:flex-row lg:items-start">
+            {/* Coluna direita: calendário compacto, agendas e distribuição da semana */}
+            <aside
+              className={`order-last w-full shrink-0 space-y-4 lg:w-[248px] ${
+                showCalendarSidebar ? "" : "hidden"
+              }`}
+            >
             <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-[#263447] dark:bg-[#1D2B40]">
-              <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
-                <div className="w-full shrink-0 lg:w-[248px]">
+              <div className="flex flex-col gap-4">
+                <div className="w-full">
                 {/* Month navigator */}
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:bg-[#172235]">
                   <button
@@ -654,18 +683,18 @@ export const PlanejamentoViewContent: React.FC = () => {
 
                 </div>
 
-                {/* Minhas agendas */}
-                <div className="flex-1 border-t border-slate-100 pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0 dark:border-[#263447]">
+                {/* Mostrar no planejamento */}
+                <div className="border-t border-slate-100 pt-4 dark:border-[#263447]">
                   <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#93A2B7] dark:text-[#718096]">
-                    Minhas Agendas
+                    Mostrar no planejamento
                   </h4>
-                  <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2.5">
+                  <div className="mt-3 space-y-2">
                     {[
                       { label: "REVISÕES", state: showRevisoes, set: setShowRevisoes, dot: "bg-[#2BBF8A]" },
                       { label: "HISTÓRICO", state: showHistorico, set: setShowHistorico, dot: "bg-[#58A6FF]" },
                       { label: "PLANEJAMENTO", state: showPlanejamento, set: setShowPlanejamento, dot: "bg-[#F4B544]" },
                     ].map((item) => (
-                      <label key={item.label} className="flex cursor-pointer items-center gap-2">
+                      <label key={item.label} className="flex cursor-pointer items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <span className={`h-2.5 w-2.5 rounded-full ${item.dot}`} />
                           <span className="text-xs font-bold text-[#718096] dark:text-white">
@@ -685,8 +714,44 @@ export const PlanejamentoViewContent: React.FC = () => {
               </div>
             </div>
 
+            {/* Distribuição da semana */}
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-[#263447] dark:bg-[#1D2B40]">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 dark:border-[#263447]">
+                <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#93A2B7] dark:text-[#718096]">
+                  Distribuição da semana
+                </h4>
+                <span className="num-condensed text-xs font-bold text-[#0B1120] dark:text-white">
+                  {formatDurationRef(weekPlannedMinutes)}
+                </span>
+              </div>
+
+              {weeklyDistribution.length === 0 ? (
+                <p className="mt-3 text-[11px] text-[#93A2B7] dark:text-[#718096]">
+                  Nada planejado ainda nesta semana.
+                </p>
+              ) : (
+                <div className="mt-2.5 space-y-2">
+                  {weeklyDistribution.map((row) => (
+                    <div key={row.disciplineId} className="flex items-center gap-2">
+                      <span
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: row.barColor }}
+                      />
+                      <span className="min-w-0 flex-1 truncate text-[11px] font-semibold text-[#718096] dark:text-[#C4CEDB]">
+                        {row.name}
+                      </span>
+                      <span className="num-condensed shrink-0 text-[11px] font-bold text-[#0B1120] dark:text-white">
+                        {formatDurationRef(row.minutes)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+            </aside>
+
             {/* Main: week nav bar + 7-day grid */}
-            <div className="space-y-4">
+            <div className="min-w-0 flex-1 space-y-4">
               {/* Navigation bar */}
               <div className="flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-5 py-3 shadow-sm dark:border-[#263447] dark:bg-[#1D2B40]">
                 <div className="flex items-center gap-2">
@@ -749,12 +814,23 @@ export const PlanejamentoViewContent: React.FC = () => {
                     <RefreshCw className="h-3.5 w-3.5" />
                     <span>Replanejar</span>
                   </button>
+
+                  {/* Esconde/mostra a barra de calendário e a distribuição da semana */}
+                  <button
+                    type="button"
+                    onClick={() => setShowCalendarSidebar((prev) => !prev)}
+                    className="rounded-xl border border-slate-200 p-2 text-[#718096] transition hover:bg-slate-50 dark:border-[#263447] dark:bg-[#172235] dark:text-white dark:hover:bg-[#172235]"
+                    title={showCalendarSidebar ? "Ocultar calendário" : "Mostrar calendário"}
+                    aria-pressed={showCalendarSidebar}
+                  >
+                    <PanelRight className="h-4 w-4" />
+                  </button>
                 </div>
               </div>
 
               {/* 7-day timetable grid */}
               <div className="overflow-x-auto">
-                <div className="grid min-w-[840px] grid-cols-7 gap-2">
+                <div className="grid min-w-[560px] grid-cols-7 gap-2">
                   {(weekDays || []).map((day) => {
                     const dayBlocks = showPlanejamento
                       ? (weeklySchedule || [])
