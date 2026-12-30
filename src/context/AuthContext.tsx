@@ -13,9 +13,9 @@ import {
   saveUserProfileToFirestore,
   getUserProfileFromFirestore,
   saveUserOnboardingState,
-  checkUserLegacyStatus,
 } from "../lib/firestoreService";
 import { sanitizeFirestorePayload } from "../lib/firestoreUtils";
+import { resolveOnboardingState } from "../lib/onboardingAccess";
 import { UserProfile, UserRole, OnboardingData, UserOnboardingState } from "../types";
 
 export type AuthStatus = "loading" | "authenticated" | "unauthenticated";
@@ -75,22 +75,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       let finalProfile: UserProfile;
       if (remoteProfile) {
-        let onboardingState = remoteProfile.onboarding;
-
-        // If onboarding state is not defined yet on existing profile (legacy user)
-        if (!onboardingState) {
-          const isLegacy =
-            remoteProfile.onboardingCompleted === true ||
-            (await checkUserLegacyStatus(uid));
-
-          onboardingState = {
-            completed: isLegacy,
-            currentStep: remoteProfile.onboardingStep ?? (isLegacy ? 8 : 0),
-            version: 1,
-            startedAt: remoteProfile.createdAt || new Date().toISOString(),
-            completedAt: isLegacy ? remoteProfile.onboardingCompletedAt || remoteProfile.createdAt || new Date().toISOString() : null,
-          };
-        }
+        const onboardingState = await resolveOnboardingState(uid, remoteProfile, {
+          isNewSignup: explicitIsNewUser,
+        });
 
         finalProfile = {
           ...remoteProfile,
@@ -105,14 +92,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         };
       } else {
         // Brand new user without Firestore document
-        const isLegacyCheck = explicitIsNewUser ? false : await checkUserLegacyStatus(uid);
-        const onboardingState: UserOnboardingState = {
-          completed: isLegacyCheck,
-          currentStep: 0,
-          version: 1,
-          startedAt: new Date().toISOString(),
-          completedAt: isLegacyCheck ? new Date().toISOString() : null,
-        };
+        const onboardingState = await resolveOnboardingState(uid, fallback, {
+          isNewSignup: explicitIsNewUser,
+        });
 
         finalProfile = {
           ...fallback,
@@ -155,42 +137,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           }
         } catch {}
 
-        if (!initialProfile) {
+        // O perfil em cache pode estar desatualizado (ex.: onboarding aberto por engano),
+        // então o estado é resolvido novamente sempre que o onboarding não consta concluído.
+        if (!initialProfile || initialProfile.onboarding?.completed === false) {
           const remoteDoc = await getUserProfileFromFirestore(fbUser.uid).catch(() => null);
-          let onboardingState: UserOnboardingState;
-
-          if (remoteDoc?.onboarding) {
-            onboardingState = remoteDoc.onboarding;
-          } else if (remoteDoc) {
-            const isLegacy =
-              remoteDoc.onboardingCompleted === true ||
-              (await checkUserLegacyStatus(fbUser.uid));
-
-            onboardingState = {
-              completed: isLegacy,
-              currentStep: remoteDoc.onboardingStep ?? (isLegacy ? 8 : 0),
-              version: 1,
-              startedAt: remoteDoc.createdAt || new Date().toISOString(),
-              completedAt: isLegacy ? remoteDoc.onboardingCompletedAt || remoteDoc.createdAt || new Date().toISOString() : null,
-            };
-          } else {
-            onboardingState = {
-              completed: false,
-              currentStep: 0,
-              version: 1,
-              startedAt: new Date().toISOString(),
-              completedAt: null,
-            };
-          }
+          const onboardingState = await resolveOnboardingState(fbUser.uid, remoteDoc);
 
           initialProfile = {
             id: fbUser.uid,
-            name: remoteDoc?.name || fbUser.displayName || email.split("@")[0] || "Aluno",
+            name: remoteDoc?.name || initialProfile?.name || fbUser.displayName || email.split("@")[0] || "Aluno",
             email,
-            avatarUrl: remoteDoc?.avatarUrl || fbUser.photoURL || undefined,
+            avatarUrl: remoteDoc?.avatarUrl || initialProfile?.avatarUrl || fbUser.photoURL || undefined,
             loginMethod: fbUser.providerData.some((p) => p.providerId === "google.com") ? "google" : "email",
-            role: remoteDoc?.role || "aluno_vip",
-            createdAt: remoteDoc?.createdAt || new Date().toISOString(),
+            role: remoteDoc?.role || initialProfile?.role || "aluno_vip",
+            createdAt: remoteDoc?.createdAt || initialProfile?.createdAt || new Date().toISOString(),
             lastLoginAt: new Date().toISOString(),
             onboarding: onboardingState,
             onboardingCompleted: onboardingState.completed,
@@ -256,31 +216,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       console.log("[AUTH] Usuário logado:", fbUser.email, "UID:", fbUser.uid);
 
       const existingDoc = await getUserProfileFromFirestore(fbUser.uid).catch(() => null);
-      let onboardingState: UserOnboardingState;
-
-      if (existingDoc?.onboarding) {
-        onboardingState = existingDoc.onboarding;
-      } else if (existingDoc) {
-        const isLegacy =
-          existingDoc.onboardingCompleted === true ||
-          (await checkUserLegacyStatus(fbUser.uid));
-
-        onboardingState = {
-          completed: isLegacy,
-          currentStep: existingDoc.onboardingStep ?? (isLegacy ? 8 : 0),
-          version: 1,
-          startedAt: existingDoc.createdAt || new Date().toISOString(),
-          completedAt: isLegacy ? (existingDoc.onboardingCompletedAt || existingDoc.createdAt || new Date().toISOString()) : null,
-        };
-      } else {
-        onboardingState = {
-          completed: false,
-          currentStep: 0,
-          version: 1,
-          startedAt: new Date().toISOString(),
-          completedAt: null,
-        };
-      }
+      const onboardingState = await resolveOnboardingState(fbUser.uid, existingDoc);
 
       const profile: UserProfile = {
         id: fbUser.uid,
@@ -349,32 +285,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       // Check existing profile in Firestore before initializing user session
       const existingDoc = await getUserProfileFromFirestore(googleUser.uid).catch(() => null);
-      let onboardingState: UserOnboardingState;
-
-      if (existingDoc?.onboarding) {
-        onboardingState = existingDoc.onboarding;
-      } else if (existingDoc) {
-        const isLegacy =
-          existingDoc.onboardingCompleted === true ||
-          (await checkUserLegacyStatus(googleUser.uid));
-
-        onboardingState = {
-          completed: isLegacy,
-          currentStep: existingDoc.onboardingStep ?? (isLegacy ? 8 : 0),
-          version: 1,
-          startedAt: existingDoc.createdAt || new Date().toISOString(),
-          completedAt: isLegacy ? (existingDoc.onboardingCompletedAt || existingDoc.createdAt || new Date().toISOString()) : null,
-        };
-      } else {
-        // First access Google user!
-        onboardingState = {
-          completed: false,
-          currentStep: 0,
-          version: 1,
-          startedAt: new Date().toISOString(),
-          completedAt: null,
-        };
-      }
+      const onboardingState = await resolveOnboardingState(googleUser.uid, existingDoc);
 
       const profile: UserProfile = {
         id: googleUser.uid,
