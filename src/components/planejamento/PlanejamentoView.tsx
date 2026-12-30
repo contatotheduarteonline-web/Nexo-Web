@@ -4,6 +4,11 @@ import { RegistroEstudoModal } from "../revisoes/RegistroEstudoModal";
 import { PlanejamentoWizard } from "./PlanejamentoWizard";
 import { ErrorBoundary } from "../layout/ErrorBoundary";
 import { ScheduledReview, WeeklyScheduleBlock } from "../../types";
+import {
+  getReviewDueYmd,
+  getReviewSessionAssociations,
+  isPendingReview,
+} from "../revisoes/reviewHelpers";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import {
   Play,
@@ -52,6 +57,7 @@ export const PlanejamentoViewContent: React.FC = () => {
     startTimer,
     setTimerConfig,
     scheduledReviews,
+    studySessions,
   } = useStudy();
 
   const [isEditingWizard, setIsEditingWizard] = useState(false);
@@ -95,7 +101,20 @@ export const PlanejamentoViewContent: React.FC = () => {
   const topics = activeEdital?.topics || [];
   const cycleSteps = activePlan?.cycle || [];
   const weeklySchedule = activePlan?.weeklySchedule || [];
-  const reviewItems = (scheduledReviews || []).filter((r) => !r.completed);
+  // Revisões mostradas no quadro semanal: as mesmas que a aba "Programadas"
+  // de Revisões lista — pendentes (não concluídas/ignoradas, sem sessão de
+  // revisão registrada) e do plano ativo. Antes o quadro trazia revisões de
+  // outros planos e concluídas, aparecendo em dias sem tempo planejado.
+  const reviewItems = useMemo(() => {
+    const scoped = (scheduledReviews || []).filter(
+      (r) => (!activeEdital || r.editalId === activeEdital.id) && isPendingReview(r)
+    );
+    const { completedReviewIds } = getReviewSessionAssociations(
+      scoped,
+      (studySessions || []).filter((s) => !activeEdital || s.editalId === activeEdital.id)
+    );
+    return scoped.filter((r) => !completedReviewIds.has(r.id));
+  }, [scheduledReviews, studySessions, activeEdital]);
   const completedCycles = activePlan?.completedCycles || 0;
   const currentIndex = Math.min(
     Math.max(0, activePlan?.currentCycleIndex || 0),
@@ -872,7 +891,7 @@ export const PlanejamentoViewContent: React.FC = () => {
 
                     const dayReviews =
                       showRevisoes && !beforePlanStart
-                        ? reviewItems.filter((r) => r.dueDate === dateToStr(day.date))
+                        ? reviewItems.filter((r) => getReviewDueYmd(r) === dateToStr(day.date))
                         : [];
                     const dayPlannedMinutes = dayBlocks.reduce(
                       (acc, block) => acc + (block.targetMinutes || 0),

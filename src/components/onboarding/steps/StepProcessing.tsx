@@ -46,7 +46,7 @@ export const StepProcessing: React.FC<StepProcessingProps> = ({
       disciplinesCount === 1 ? "disciplina" : "disciplinas"
     }`,
     "Priorizando o que você menos domina",
-    "Distribuindo os estudos na sua semana",
+    "Salvando sua rotina de estudos",
     "Definindo suas metas semanais",
     "Conferindo os últimos detalhes",
   ];

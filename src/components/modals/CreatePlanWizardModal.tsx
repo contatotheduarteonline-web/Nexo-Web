@@ -1318,12 +1318,9 @@ export const CreatePlanWizardModal: React.FC<CreatePlanWizardModalProps> = ({
         updateAvailable: false,
         organizationType: "ciclo",
         planningMode: "CYCLE",
-        cycle: newDisciplines.map((d, idx) => ({
-          id: `step-${idx + 1}`,
-          disciplineId: d.id,
-          targetMinutes: d.weight === 3 ? 90 : 60,
-          order: idx + 1,
-        })),
+        // O planejamento (ciclo e grade semanal) é montado pelo próprio usuário
+        // na aba Planejamento — o plano nasce sem blocos automáticos.
+        cycle: [],
         currentCycleIndex: 0,
         currentStepElapsedMinutes: 0,
         completedCycles: 0,
