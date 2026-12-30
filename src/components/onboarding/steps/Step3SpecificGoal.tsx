@@ -151,7 +151,7 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
         <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
           Qual concurso e cargo?
         </h2>
-        <p className="mt-2 text-sm text-zinc-400">
+        <p className="mt-2 text-sm text-[#93A2B7]">
           Com o edital, já trazemos todas as disciplinas cobradas para o seu cargo.
         </p>
       </div>
@@ -164,18 +164,18 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
           onClick={() => onChangeGoalKnown(true)}
           className={`flex items-center justify-between p-4 sm:p-5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
             knowsSpecificGoal === true
-              ? "bg-zinc-800/90 border-[#2ED3A6] shadow-[0_0_18px_rgba(82,125,255,0.18)]"
-              : "bg-zinc-900/60 border-zinc-800/80 hover:bg-zinc-800/50 hover:border-zinc-700"
+              ? "bg-[#0E3A31] border-[#2ED3A6] shadow-[0_0_18px_rgba(46,211,166,0.18)]"
+              : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
           }`}
         >
-          <span className={`text-base sm:text-lg font-medium ${knowsSpecificGoal === true ? "text-white font-semibold" : "text-zinc-200"}`}>
+          <span className={`text-base sm:text-lg font-medium ${knowsSpecificGoal === true ? "text-white font-semibold" : "text-[#C4CEDB]"}`}>
             Sim, já sei
           </span>
           <div
             className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
               knowsSpecificGoal === true
                 ? "border-[#2ED3A6] bg-[#2ED3A6] text-white"
-                : "border-zinc-700 bg-zinc-800/40 text-transparent"
+                : "border-[#39475C] bg-transparent text-transparent"
             }`}
           >
             <Check className="w-3.5 h-3.5" />
@@ -188,18 +188,18 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
           onClick={() => onChangeGoalKnown(false)}
           className={`flex items-center justify-between p-4 sm:p-5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
             knowsSpecificGoal === false
-              ? "bg-zinc-800/90 border-[#2ED3A6] shadow-[0_0_18px_rgba(82,125,255,0.18)]"
-              : "bg-zinc-900/60 border-zinc-800/80 hover:bg-zinc-800/50 hover:border-zinc-700"
+              ? "bg-[#0E3A31] border-[#2ED3A6] shadow-[0_0_18px_rgba(46,211,166,0.18)]"
+              : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
           }`}
         >
-          <span className={`text-base sm:text-lg font-medium ${knowsSpecificGoal === false ? "text-white font-semibold" : "text-zinc-200"}`}>
+          <span className={`text-base sm:text-lg font-medium ${knowsSpecificGoal === false ? "text-white font-semibold" : "text-[#C4CEDB]"}`}>
             Ainda estou decidindo
           </span>
           <div
             className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
               knowsSpecificGoal === false
                 ? "border-[#2ED3A6] bg-[#2ED3A6] text-white"
-                : "border-zinc-700 bg-zinc-800/40 text-transparent"
+                : "border-[#39475C] bg-transparent text-transparent"
             }`}
           >
             <Check className="w-3.5 h-3.5" />
@@ -218,14 +218,14 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Busque pelo órgão, sigla ou cargo"
-              className="w-full h-[52px] px-4 pl-11 rounded-xl bg-zinc-800/80 border border-zinc-700/80 text-white placeholder-zinc-500 focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8]/40 transition-colors text-sm"
+              className="w-full h-[52px] px-4 pl-11 rounded-xl bg-[#111B2D] border border-[#2A3A52] text-white placeholder-[#718096] focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8]/40 transition-colors text-sm"
             />
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-zinc-500 pointer-events-none" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-[#718096] pointer-events-none" />
           </div>
 
           {/* "Não é nenhum desses?" row */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-xl bg-zinc-900/70 border border-zinc-800 px-4 py-3">
-            <span className="text-sm text-zinc-400">Não é nenhum desses?</span>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-xl bg-[#172235] border border-[#263447] px-4 py-3">
+            <span className="text-sm text-[#93A2B7]">Não é nenhum desses?</span>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <button
                 type="button"
@@ -233,7 +233,7 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
                 className={`inline-flex items-center justify-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                   showManual
                     ? "border-[#2ED3A6] bg-[#2ED3A6]/15 text-white"
-                    : "border-zinc-700 bg-zinc-800/80 text-zinc-200 hover:border-[#2ED3A6]/60 hover:text-white"
+                    : "border-[#39475C] bg-[#111B2D] text-[#C4CEDB] hover:border-[#2ED3A6]/60 hover:text-white"
                 }`}
               >
                 <PencilLine className="h-3.5 w-3.5" />
@@ -252,9 +252,9 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
 
           {/* Manual input fields (Órgão, Cargo, Banca) */}
           {showManual && (
-            <div className="space-y-4 p-5 rounded-2xl bg-zinc-900/80 border border-zinc-800 transition-all duration-200">
+            <div className="space-y-4 p-5 rounded-2xl bg-[#172235] border border-[#263447] transition-all duration-200">
               <div>
-                <label htmlFor="input-onboarding-organ" className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+                <label htmlFor="input-onboarding-organ" className="block text-xs font-semibold text-[#C4CEDB] uppercase tracking-wider mb-2">
                   Órgão / Concurso
                 </label>
                 <input
@@ -266,13 +266,13 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
                     if (e.target.value) onChangeCatalogSelection(undefined, undefined);
                   }}
                   placeholder="Ex: Órgão ou instituição desejada..."
-                  className="w-full px-4 py-3 rounded-xl bg-zinc-800/80 border border-zinc-700/80 text-white placeholder-zinc-500 focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] transition-colors text-sm"
+                  className="w-full px-4 py-3 rounded-xl bg-[#111B2D] border border-[#2A3A52] text-white placeholder-[#718096] focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] transition-colors text-sm"
                   autoFocus
                 />
               </div>
 
               <div>
-                <label htmlFor="input-onboarding-cargo" className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+                <label htmlFor="input-onboarding-cargo" className="block text-xs font-semibold text-[#C4CEDB] uppercase tracking-wider mb-2">
                   Cargo
                 </label>
                 <input
@@ -281,16 +281,16 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
                   value={cargo}
                   onChange={(e) => onChangeCargo(e.target.value)}
                   placeholder="Ex: Cargo ou função pretendida..."
-                  className="w-full px-4 py-3 rounded-xl bg-zinc-800/80 border border-zinc-700/80 text-white placeholder-zinc-500 focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] transition-colors text-sm"
+                  className="w-full px-4 py-3 rounded-xl bg-[#111B2D] border border-[#2A3A52] text-white placeholder-[#718096] focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] transition-colors text-sm"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label htmlFor="input-onboarding-banca" className="text-xs font-semibold text-zinc-300 uppercase tracking-wider">
+                  <label htmlFor="input-onboarding-banca" className="text-xs font-semibold text-[#C4CEDB] uppercase tracking-wider">
                     Banca
                   </label>
-                  <span className="text-[11px] text-zinc-500">Opcional</span>
+                  <span className="text-[11px] text-[#718096]">Opcional</span>
                 </div>
                 <input
                   id="input-onboarding-banca"
@@ -298,7 +298,7 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
                   value={banca}
                   onChange={(e) => onChangeBanca(e.target.value)}
                   placeholder="Ex: Cebraspe, FGV, FCC, Vunesp, etc."
-                  className="w-full px-4 py-3 rounded-xl bg-zinc-800/80 border border-zinc-700/80 text-white placeholder-zinc-500 focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] transition-colors text-sm"
+                  className="w-full px-4 py-3 rounded-xl bg-[#111B2D] border border-[#2A3A52] text-white placeholder-[#718096] focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] transition-colors text-sm"
                 />
               </div>
             </div>
@@ -307,13 +307,13 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
           {/* Catalog Cards */}
           <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1 scrollbar-thin">
             {isLoadingCatalog && serverEditais.length === 0 && catalogEditais.length === 0 ? (
-              <div className="p-6 rounded-xl bg-zinc-900/60 border border-zinc-800 text-center text-sm text-zinc-400">
+              <div className="p-6 rounded-xl bg-[#172235] border border-[#263447] text-center text-sm text-[#93A2B7]">
                 Carregando catálogo de editais...
               </div>
             ) : filteredGroups.length === 0 ? (
-              <div className="p-6 rounded-xl bg-zinc-900/60 border border-zinc-800 text-center">
-                <p className="text-sm text-zinc-300 font-semibold">Nenhum edital encontrado{searchQuery ? ` para "${searchQuery}"` : ""}.</p>
-                <p className="text-xs text-zinc-500 mt-1">
+              <div className="p-6 rounded-xl bg-[#172235] border border-[#263447] text-center">
+                <p className="text-sm text-[#C4CEDB] font-semibold">Nenhum edital encontrado{searchQuery ? ` para "${searchQuery}"` : ""}.</p>
+                <p className="text-xs text-[#718096] mt-1">
                   O catálogo não encontrou seu edital. Você pode preencher os dados manualmente para montar seu plano.
                 </p>
               </div>
@@ -321,7 +321,7 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
               filteredGroups.map((group) => (
                 <div
                   key={group.key}
-                  className="rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-zinc-700 transition-colors overflow-hidden"
+                  className="rounded-2xl bg-[#172235] border border-[#263447] hover:border-[#39475C] transition-colors overflow-hidden"
                 >
                   {/* Org Header: logo + institution */}
                   <div className="flex items-center gap-3.5 px-4 pt-4 pb-2">
@@ -329,12 +329,12 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
                       <img
                         src={group.logoUrl}
                         alt={group.institution}
-                        className="h-12 w-12 shrink-0 rounded-xl object-contain bg-white/5 border border-zinc-800"
+                        className="h-12 w-12 shrink-0 rounded-xl object-contain bg-[#111B2D] border border-[#263447]"
                         draggable={false}
                       />
                     ) : (
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#2ED3A6]/15 border border-[#2ED3A6]/30">
-                        <span className="text-base font-black text-[#F4B544]">
+                        <span className="text-base font-black text-[#2ED3A6]">
                           {group.institution.charAt(0).toUpperCase()}
                         </span>
                       </div>
@@ -343,7 +343,7 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
                       <h3 className="text-base font-bold text-white truncate">
                         {group.institution}
                       </h3>
-                      <p className="text-xs text-zinc-500 mt-0.5">
+                      <p className="text-xs text-[#718096] mt-0.5">
                         {group.entries.length} {group.entries.length === 1 ? "cargo disponível" : "cargos disponíveis"}
                       </p>
                     </div>
@@ -364,14 +364,14 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
                           className={`group flex w-full items-center justify-between rounded-lg px-2.5 py-2.5 text-left transition-colors cursor-pointer ${
                             isSelected
                               ? "bg-[#2ED3A6]/15 border border-[#2ED3A6]/60"
-                              : "border border-transparent hover:bg-zinc-800/70"
+                              : "border border-transparent hover:bg-[#223149]"
                           }`}
                         >
                           <div className="min-w-0">
-                            <span className={`block text-sm font-medium truncate ${isSelected ? "text-white font-semibold" : "text-zinc-100 group-hover:text-white"}`}>
+                            <span className={`block text-sm font-medium truncate ${isSelected ? "text-white font-semibold" : "text-[#F5F7FB] group-hover:text-white"}`}>
                               {entry.cargoName}
                             </span>
-                            <span className="block text-[11px] text-zinc-500 mt-0.5 truncate">
+                            <span className="block text-[11px] text-[#718096] mt-0.5 truncate">
                               {entry.meta}
                             </span>
                           </div>
@@ -380,7 +380,7 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
                               <Check className="h-3.5 w-3.5" />
                             </span>
                           ) : (
-                            <ArrowRight className="h-4 w-4 shrink-0 text-zinc-600 group-hover:text-[#4AE3B8] transition-colors" />
+                            <ArrowRight className="h-4 w-4 shrink-0 text-[#718096] group-hover:text-[#4AE3B8] transition-colors" />
                           )}
                         </button>
                       );

@@ -5,6 +5,7 @@ import { useStudy } from "../../context/StudyContext";
 import { OnboardingProgress } from "./OnboardingProgress";
 import { OnboardingGroupFooter } from "./OnboardingGroupFooter";
 import { OnboardingWatermarkBackground } from "./OnboardingWatermarkBackground";
+import { Logo } from "../brand/Logo";
 import {
   OnboardingDraft,
   ObjectiveType,
@@ -715,29 +716,19 @@ export const FirstAccessOnboarding: React.FC = () => {
       >
         {/* Left: Back button or Logo */}
         <div className="flex items-center gap-3">
+          <Logo variant="compact" size="sm" showWordmark />
+
           {currentStep > 0 && !isProcessing && (
             <button
               type="button"
               id="btn-onboarding-back"
               onClick={handleBack}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2ED3A6] hover:bg-[#FF7A1A] text-white font-semibold text-sm transition-all duration-200 cursor-pointer shadow-[0_6px_20px_rgba(255,107,0,0.25)]"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#263447] bg-[#172235] text-[#C4CEDB] hover:border-[#39475C] hover:text-white font-semibold text-sm transition-all duration-200 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Voltar</span>
             </button>
           )}
-
-          <div className="flex items-center gap-2">
-            <img
-              src="/nexo-logo.png"
-              alt="NEXO"
-              className="w-7 h-7 rounded-lg object-cover"
-              draggable={false}
-            />
-            <span className="text-base font-bold tracking-tight text-white">
-              NEXO
-            </span>
-          </div>
         </div>
 
         {/* Right: Sair da conta */}
@@ -746,7 +737,7 @@ export const FirstAccessOnboarding: React.FC = () => {
             id="btn-onboarding-logout"
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2ED3A6] hover:bg-[#FF7A1A] text-white font-semibold text-sm transition-all duration-200 cursor-pointer shadow-[0_6px_20px_rgba(255,107,0,0.25)]"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#263447] text-[#93A2B7] hover:border-[#39475C] hover:text-white font-semibold text-sm transition-all duration-200 cursor-pointer"
             title="Sair da sua conta"
           >
             <LogOut className="w-4 h-4" />

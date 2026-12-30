@@ -72,7 +72,7 @@ export const Step0Welcome: React.FC<Step0WelcomeProps> = ({ onStart, isStarting 
           type="button"
           onClick={onStart}
           disabled={isStarting}
-          className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#2ED3A6] hover:bg-[#FF7A1A] text-white font-semibold text-base transition-all duration-200 shadow-[0_6px_20px_rgba(255,107,0,0.25)] cursor-pointer disabled:opacity-50"
+          className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#2ED3A6] hover:bg-[#17B287] text-white font-semibold text-base transition-all duration-200 shadow-[0_6px_20px_rgba(46,211,166,0.25)] cursor-pointer disabled:opacity-50"
         >
           <span>Começar</span>
           <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />

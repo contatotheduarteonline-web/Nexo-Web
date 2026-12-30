@@ -37,6 +37,12 @@ const weightToNumber = (lvl?: DisciplineWeightLevel) =>
 const knowledgeToNumber = (lvl?: KnowledgeLevel) =>
   Math.max(1, KNOWLEDGE_OPTIONS.indexOf(lvl || "nunca_estudei") + 1);
 
+/** Preenchimento do slider na cor da ação (escala 1–5). */
+const sliderFill = (value: number) => {
+  const pct = ((value - 1) / 4) * 100;
+  return `linear-gradient(to right, var(--primary) 0%, var(--primary) ${pct}%, var(--surface-hover) ${pct}%, var(--surface-hover) 100%)`;
+};
+
 /**
  * Etapa de pesos do onboarding — replica o layout de relevância do
  * Planejamento (sliders de Importância + Conhecimento por disciplina,
@@ -100,7 +106,7 @@ export const Step8bWeights: React.FC<Step8bWeightsProps> = ({
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#93A2B7]">
                           Importância
                         </span>
-                        <span className="num-condensed text-sm font-bold text-[#F4B544]">
+                        <span className="num-condensed text-sm font-bold text-[#2ED3A6]">
                           ({importance})
                         </span>
                       </div>
@@ -113,7 +119,8 @@ export const Step8bWeights: React.FC<Step8bWeightsProps> = ({
                         onChange={(e) =>
                           onChangeLevel(disc.id, WEIGHT_OPTIONS[Number(e.target.value) - 1])
                         }
-                        className="mt-1.5 w-full cursor-pointer accent-[#F4B544]"
+                        style={{ background: sliderFill(importance) }}
+                        className="mt-1.5 w-full"
                       />
                     </div>
                     <div>
@@ -121,7 +128,7 @@ export const Step8bWeights: React.FC<Step8bWeightsProps> = ({
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#93A2B7]">
                           Conhecimento
                         </span>
-                        <span className="num-condensed text-sm font-bold text-[#F4B544]">
+                        <span className="num-condensed text-sm font-bold text-[#2ED3A6]">
                           ({knowledge})
                         </span>
                       </div>
@@ -137,7 +144,8 @@ export const Step8bWeights: React.FC<Step8bWeightsProps> = ({
                             KNOWLEDGE_OPTIONS[Number(e.target.value) - 1]
                           )
                         }
-                        className="mt-1.5 w-full cursor-pointer accent-[#F4B544]"
+                        style={{ background: sliderFill(knowledge) }}
+                        className="mt-1.5 w-full"
                       />
                     </div>
                   </div>
