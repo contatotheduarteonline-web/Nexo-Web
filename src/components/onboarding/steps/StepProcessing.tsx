@@ -58,25 +58,17 @@ export const StepProcessing: React.FC<StepProcessingProps> = ({
   return (
     <div
       id="onboarding-processing-screen"
-      className="flex flex-col items-center justify-center text-center max-w-md mx-auto px-4 py-16"
+      className="mx-auto flex w-full max-w-[460px] flex-col items-center justify-center px-4 py-12 text-center"
     >
-      {/* Circular progress ring */}
-      <div className="relative w-24 h-24 mb-8">
-        <svg viewBox="0 0 80 80" className="w-24 h-24 -rotate-90">
+      <div className="relative mb-6 h-24 w-24">
+        <svg viewBox="0 0 80 80" className="h-24 w-24 -rotate-90">
+          <circle cx="40" cy="40" r={RADIUS} fill="none" stroke="var(--border)" strokeWidth="6" />
           <circle
             cx="40"
             cy="40"
             r={RADIUS}
             fill="none"
-            stroke="#1C2940"
-            strokeWidth="6"
-          />
-          <circle
-            cx="40"
-            cy="40"
-            r={RADIUS}
-            fill="none"
-            stroke="#22C55E"
+            stroke="var(--primary)"
             strokeWidth="6"
             strokeLinecap="round"
             strokeDasharray={CIRCUMFERENCE}
@@ -84,46 +76,36 @@ export const StepProcessing: React.FC<StepProcessingProps> = ({
             className="transition-all duration-700 ease-out"
           />
         </svg>
-        <span className="absolute inset-0 flex items-center justify-center text-xl font-bold text-white num-condensed">
+        <span className="num-condensed absolute inset-0 flex items-center justify-center text-lg font-bold text-body">
           {percent}%
         </span>
       </div>
 
-      {/* Clean Heading */}
-      <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2 tracking-tight">
-        Montando seu plano
-      </h2>
-      <p className="text-[#93A2B7] text-sm mb-8">
-        {allDone
-          ? "Tudo pronto!"
-          : "Isso leva alguns segundos — montando tudo com cuidado."}
+      <h2 className="mb-1 text-lg font-bold tracking-tight text-body">Montando seu plano</h2>
+      <p className="mb-6 text-xs text-muted">
+        {allDone ? "Tudo pronto!" : "Isso leva alguns segundos — montando tudo com cuidado."}
       </p>
 
-      {/* Checklist */}
-      <div className="w-full max-w-sm space-y-3 text-left">
+      <div className="w-full max-w-sm space-y-2.5 text-left">
         {items.map((label, idx) => {
           const done = allDone || idx < stage;
           const active = !allDone && idx === stage;
           return (
-            <div key={label} className="flex items-center gap-3">
+            <div key={label} className="flex items-center gap-2.5">
               <span
-                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors duration-300 ${
+                className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-300 ${
                   done
-                    ? "border-[#22C55E] bg-[#22C55E]/15 text-[#22C55E]"
+                    ? "border-success bg-success/15 text-success"
                     : active
-                    ? "border-[#22C55E] text-transparent animate-pulse"
-                    : "border-[#263447] text-transparent"
+                    ? "animate-pulse border-brand text-transparent"
+                    : "border-line text-transparent"
                 }`}
               >
-                <Check className="w-3 h-3" />
+                <Check className="h-2.5 w-2.5" />
               </span>
               <span
-                className={`text-sm font-medium transition-colors duration-300 ${
-                  done
-                    ? "text-white"
-                    : active
-                    ? "text-[#C4CEDB]"
-                    : "text-[#5B6B82]"
+                className={`text-xs transition-colors duration-300 ${
+                  done ? "font-semibold text-body" : active ? "text-subtle" : "text-muted"
                 }`}
               >
                 {label}

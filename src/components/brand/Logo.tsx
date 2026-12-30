@@ -43,12 +43,13 @@ export const Logo: React.FC<LogoProps> = ({
     hero: "text-5xl sm:text-6xl",
   };
 
+  // O wordmark acompanha o tema: escuro sobre superfícies claras, claro no tema escuro.
   const textColor =
     themeMode === "dark"
       ? "text-white"
       : themeMode === "light"
-      ? "text-white"
-      : "text-white dark:text-white";
+      ? "text-[#101828]"
+      : "text-body";
 
   const BrandIcon: React.FC<{ sizeClass: string }> = ({ sizeClass }) => (
     <img
@@ -61,7 +62,7 @@ export const Logo: React.FC<LogoProps> = ({
 
   const Wordmark: React.FC<{ sizeClass: string }> = ({ sizeClass }) => (
     <span className={`font-black uppercase leading-none tracking-[0.14em] ${sizeClass} ${textColor}`}>
-      NEXO<span className="text-[#F4B544]">.</span>
+      NEXO<span className="text-[var(--brand-amber)]">.</span>
     </span>
   );
 

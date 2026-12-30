@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
-import { ArrowLeft, LogOut } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useStudy } from "../../context/StudyContext";
 import { OnboardingProgress } from "./OnboardingProgress";
-import { OnboardingGroupFooter } from "./OnboardingGroupFooter";
 import { OnboardingWatermarkBackground } from "./OnboardingWatermarkBackground";
 import { Logo } from "../brand/Logo";
 import {
@@ -698,13 +697,47 @@ export const FirstAccessOnboarding: React.FC = () => {
 
   const handleBack = () => {
     if (currentStep <= 0) return;
+    // Sem disciplinas para pesar, a etapa de pesos não tem conteúdo.
+    if (currentStep === 8 && weightDisciplines.length === 0) {
+      goToStep(6);
+      return;
+    }
     goToStep(currentStep - 1);
+  };
+
+  // CTA do cabeçalho: a mesma navegação das etapas, exibida no topo como no Planejamento.
+  const canAdvanceByStep: Record<number, boolean> = {
+    0: true,
+    1: canContinueObjetivo,
+    2: canContinueConcurso,
+    3: !!draft.preparationMoment,
+    4: canContinueRotina,
+    5: canContinueDisponibilidade,
+    6: true,
+    7: true,
+    8: canContinueInicio,
+  };
+  const canAdvance = canAdvanceByStep[currentStep] ?? true;
+  const nextLabel =
+    currentStep === 0 ? "Começar" : currentStep === 8 ? "Criar meu plano" : "Salvar e continuar";
+
+  const handleContinue = () => {
+    if (!canAdvance) return;
+    if (currentStep === 6) {
+      goToStep(weightDisciplines.length > 0 ? 7 : 8);
+      return;
+    }
+    if (currentStep === 8) {
+      handleCreatePlan();
+      return;
+    }
+    goToStep(currentStep + 1);
   };
 
   return (
     <div
       id="first-access-onboarding-screen"
-      className="relative w-full min-h-screen bg-[#0B1120] text-white flex flex-col font-sans overflow-x-hidden"
+      className="relative w-full min-h-screen bg-background text-body flex flex-col font-sans overflow-x-hidden"
     >
       {/* Watermark decorative layer (opacity 5-8%, pointer-events-none) */}
       <OnboardingWatermarkBackground />
@@ -712,36 +745,47 @@ export const FirstAccessOnboarding: React.FC = () => {
       {/* Top Header Bar */}
       <header
         id="onboarding-header"
-        className="relative z-20 w-full flex items-center justify-between px-4 sm:px-8 py-4 border-b border-[#1C2940]"
+        className="relative z-20 w-full flex items-center justify-between gap-3 px-4 sm:px-6 py-3"
       >
-        {/* Left: Back button or Logo */}
-        <div className="flex items-center gap-3">
-          <Logo variant="compact" size="sm" showWordmark />
-
+        {/* Left: Voltar, Sair e a logo oficial */}
+        <div className="flex items-center gap-1.5">
           {currentStep > 0 && !isProcessing && (
             <button
               type="button"
               id="btn-onboarding-back"
               onClick={handleBack}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#263447] bg-[#172235] text-[#C4CEDB] hover:border-[#39475C] hover:text-white font-semibold text-sm transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-line bg-surface text-subtle hover:border-line-strong hover:text-body font-semibold text-[11px] transition-colors cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-3.5 h-3.5" />
               <span>Voltar</span>
             </button>
           )}
+
+          {!isProcessing && (
+            <button
+              id="btn-onboarding-logout"
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center px-2 py-1.5 rounded-lg text-subtle hover:bg-surface-hover hover:text-body font-semibold text-[11px] transition-colors cursor-pointer"
+              title="Sair da sua conta"
+            >
+              <span>Sair</span>
+            </button>
+          )}
+
+          <Logo variant="compact" size="sm" showWordmark className="ml-1" />
         </div>
 
-        {/* Right: Sair da conta */}
-        {!isProcessing && (
+        {/* Right: avançar */}
+        {!isProcessing && currentStep > 0 && (
           <button
-            id="btn-onboarding-logout"
+            id="btn-onboarding-continue"
             type="button"
-            onClick={handleLogout}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#263447] text-[#93A2B7] hover:border-[#39475C] hover:text-white font-semibold text-sm transition-all duration-200 cursor-pointer"
-            title="Sair da sua conta"
+            onClick={handleContinue}
+            disabled={!canAdvance}
+            className="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-brand hover:bg-brand-hover disabled:bg-surface-hover disabled:text-muted disabled:cursor-not-allowed text-on-brand font-bold text-[11px] transition-colors cursor-pointer"
           >
-            <LogOut className="w-4 h-4" />
-            <span className="hidden sm:inline">Sair da conta</span>
+            <span>{nextLabel}</span>
           </button>
         )}
       </header>
@@ -750,7 +794,7 @@ export const FirstAccessOnboarding: React.FC = () => {
       <OnboardingProgress currentStep={currentStep} />
 
       {/* Question Container (One section per screen) */}
-      <main className="relative z-10 flex-1 flex flex-col justify-center items-center w-full px-4 py-6 sm:py-10">
+      <main className="relative z-10 flex-1 flex flex-col items-center w-full px-4 py-6">
         {isProcessing ? (
           <StepProcessing
             planName={draft.cargo?.trim() || draft.organ?.trim() || "seu objetivo"}
@@ -759,7 +803,7 @@ export const FirstAccessOnboarding: React.FC = () => {
             onFinished={handleProcessingFinished}
           />
         ) : (
-          <div className="w-full max-w-3xl mx-auto">
+          <div className="w-full max-w-[460px]">
             {currentStep === 0 && (
               <Step0Welcome onStart={() => goToStep(1)} />
             )}
@@ -772,17 +816,13 @@ export const FirstAccessOnboarding: React.FC = () => {
                   onChange={(obj: ObjectiveType) => updateDraft({ objective: obj })}
                 />
                 {draft.objective === "Concurso Público" && (
-                  <div className="mt-8 pt-6 border-t border-[#1C2940]">
+                  <div className="mt-5 pt-5 border-t border-line">
                     <Step2Area
                       value={draft.area}
                       onChange={(area: ConcursoArea) => updateDraft({ area })}
                     />
                   </div>
                 )}
-                <OnboardingGroupFooter
-                  onNext={() => goToStep(2)}
-                  disabled={!canContinueObjetivo}
-                />
               </>
             )}
 
@@ -805,7 +845,7 @@ export const FirstAccessOnboarding: React.FC = () => {
                   }
                   onNext={() => {}}
                 />
-                <div className="mt-8 pt-6 border-t border-[#1C2940]">
+                <div className="mt-5 pt-5 border-t border-line">
                   <Step4ExamDate
                     knowsExamDate={draft.knowsExamDate}
                     examDate={draft.examDate}
@@ -813,10 +853,6 @@ export const FirstAccessOnboarding: React.FC = () => {
                     onChangeExamDate={(date: string) => updateDraft({ examDate: date })}
                   />
                 </div>
-                <OnboardingGroupFooter
-                  onNext={() => goToStep(3)}
-                  disabled={!canContinueConcurso}
-                />
               </>
             )}
 
@@ -828,17 +864,13 @@ export const FirstAccessOnboarding: React.FC = () => {
                   onChange={(mom: PreparationMoment) => updateDraft({ preparationMoment: mom })}
                 />
                 {showMomentDisciplines && (
-                  <div className="mt-8 pt-6 border-t border-[#1C2940]">
+                  <div className="mt-5 pt-5 border-t border-line">
                     <Step9Knowledge
                       disciplines={momentDisciplines}
                       onChangeLevel={handleUpdateKnowledgeLevel}
                     />
                   </div>
                 )}
-                <OnboardingGroupFooter
-                  onNext={() => goToStep(4)}
-                  disabled={!draft.preparationMoment}
-                />
               </>
             )}
 
@@ -849,16 +881,12 @@ export const FirstAccessOnboarding: React.FC = () => {
                   value={draft.routineType}
                   onChange={(rout: RoutineType) => updateDraft({ routineType: rout })}
                 />
-                <div className="mt-8 pt-6 border-t border-[#1C2940]">
+                <div className="mt-5 pt-5 border-t border-line">
                   <Step10Organization
                     value={draft.organization}
                     onChange={(org: OrganizationPreference) => updateDraft({ organization: org })}
                   />
                 </div>
-                <OnboardingGroupFooter
-                  onNext={() => goToStep(5)}
-                  disabled={!canContinueRotina}
-                />
               </>
             )}
 
@@ -868,10 +896,6 @@ export const FirstAccessOnboarding: React.FC = () => {
                 <Step7Availability
                   value={draft.availability || DEFAULT_AVAILABILITY}
                   onChange={(avail: WeeklyAvailability) => updateDraft({ availability: avail })}
-                />
-                <OnboardingGroupFooter
-                  onNext={() => goToStep(6)}
-                  disabled={!canContinueDisponibilidade}
                 />
               </>
             )}
@@ -886,27 +910,19 @@ export const FirstAccessOnboarding: React.FC = () => {
                   onAddDiscipline={handleAddDiscipline}
                   onRemoveDiscipline={handleRemoveDiscipline}
                 />
-                <OnboardingGroupFooter
-                  onNext={() =>
-                    goToStep(weightDisciplines.length > 0 ? 7 : 8)
-                  }
-                />
               </>
             )}
 
             {/* 6. Prioridades — etapa 2: pesos (mesmo segmento na barra) */}
             {currentStep === 7 && (
               <>
-                {weightDisciplines.length > 0 && (
-                  <Step8bWeights
-                    disciplines={weightDisciplines}
-                    skipped={draft.weightsSkipped}
-                    onChangeLevel={handleUpdateWeightLevel}
-                    onChangeKnowledgeLevel={handleUpdateKnowledgeLevel}
-                    onSkip={handleSkipWeights}
-                  />
-                )}
-                <OnboardingGroupFooter onNext={() => goToStep(8)} />
+                <Step8bWeights
+                  disciplines={weightDisciplines}
+                  skipped={draft.weightsSkipped}
+                  onChangeLevel={handleUpdateWeightLevel}
+                  onChangeKnowledgeLevel={handleUpdateKnowledgeLevel}
+                  onSkip={handleSkipWeights}
+                />
               </>
             )}
 
@@ -918,12 +934,6 @@ export const FirstAccessOnboarding: React.FC = () => {
                   customDate={draft.customStartDate}
                   onChangeOption={(opt: StartDateOption) => updateDraft({ startDateOption: opt })}
                   onChangeCustomDate={(date: string) => updateDraft({ customStartDate: date })}
-                />
-                <OnboardingGroupFooter
-                  onNext={handleCreatePlan}
-                  disabled={!canContinueInicio}
-                  label="Criar meu plano"
-                  isLoading={isProcessing}
                 />
               </>
             )}

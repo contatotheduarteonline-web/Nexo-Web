@@ -1,74 +1,58 @@
-import React from "react";
-import { DisciplineDraftItem, KnowledgeLevel } from "../types";
+import React, { useMemo } from "react";
+import { DisciplineDraftItem, DisciplineWeightLevel, KnowledgeLevel } from "../types";
+import { RatingStep } from "../../planejamento/wizard/RatingStep";
+import { KNOWLEDGE_LABELS } from "../../planejamento/wizard/types";
+import { knowledgeToNumber, numberToKnowledge } from "../scales";
+import { StepHeading } from "../ui";
 
 interface Step9KnowledgeProps {
   disciplines: DisciplineDraftItem[];
   onChangeLevel: (disciplineId: string, level: KnowledgeLevel) => void;
 }
 
-const LEVEL_OPTIONS: { id: KnowledgeLevel; label: string }[] = [
-  { id: "nunca_estudei", label: "Nunca estudei" },
-  { id: "pouco", label: "Pouco" },
-  { id: "intermediario", label: "Intermediário" },
-  { id: "bom", label: "Bom" },
-  { id: "muito_bom", label: "Muito bom" },
-];
-
+/**
+ * Conhecimento por disciplina — mesma tabela de 5 níveis usada na etapa
+ * "Conhecimento" do Planejamento.
+ */
 export const Step9Knowledge: React.FC<Step9KnowledgeProps> = ({
   disciplines,
   onChangeLevel,
 }) => {
+  const rows = useMemo(
+    () =>
+      disciplines.map((disc, index) => ({
+        id: disc.id,
+        name: disc.name,
+        index,
+        suggested: false,
+      })),
+    [disciplines]
+  );
+
+  const values = useMemo(
+    () =>
+      Object.fromEntries(
+        disciplines.map((disc) => [disc.id, knowledgeToNumber(disc.knowledgeLevel)])
+      ) as Record<string, number>,
+    [disciplines]
+  );
+
   return (
     <div id="step-9-knowledge" className="w-full">
-      {/* Section header */}
-      <div className="flex items-center justify-between gap-3 mb-3">
-        <p className="text-sm font-bold text-white">
-          Marque onde você está em cada disciplina
-        </p>
-        <span className="text-xs text-[#718096] hidden sm:block">
-          Opcional — dá para marcar depois
-        </span>
-      </div>
+      <StepHeading
+        title="Marque onde você está em cada disciplina"
+        subtitle="Opcional — dá para marcar depois."
+      />
 
-      {/* Disciplines List */}
-      <div className="rounded-2xl border border-[#263447] bg-[#172235] overflow-hidden">
-        {disciplines.map((disc, idx) => {
-          const currentLevel = disc.knowledgeLevel || "nunca_estudei";
-          return (
-            <div
-              key={disc.id}
-              className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-5 py-3.5 ${
-                idx > 0 ? "border-t border-[#1C2940]" : ""
-              }`}
-            >
-              <span className="text-sm font-semibold text-white truncate">
-                {disc.name}
-              </span>
-
-              {/* Levels pills */}
-              <div className="flex flex-wrap gap-1.5 shrink-0">
-                {LEVEL_OPTIONS.map((lvl) => {
-                  const isSelected = currentLevel === lvl.id;
-                  return (
-                    <button
-                      key={lvl.id}
-                      type="button"
-                      onClick={() => onChangeLevel(disc.id, lvl.id)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium border text-center transition-all duration-150 cursor-pointer ${
-                        isSelected
-                          ? "bg-[#2ED3A6] border-[#2ED3A6] text-white font-semibold"
-                          : "bg-[#111B2D] border-[#263447] text-[#93A2B7] hover:bg-[#223149] hover:text-white"
-                      }`}
-                    >
-                      {lvl.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+      <RatingStep
+        disciplines={rows}
+        values={values}
+        onChange={(disciplineId, value) =>
+          onChangeLevel(disciplineId, numberToKnowledge(value))
+        }
+        labels={KNOWLEDGE_LABELS}
+        groupLabel="Quanto você já conhece de cada disciplina"
+      />
     </div>
   );
 };

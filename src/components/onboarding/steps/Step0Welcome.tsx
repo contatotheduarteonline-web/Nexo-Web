@@ -1,5 +1,6 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
+import { Panel } from "../ui";
 
 interface Step0WelcomeProps {
   onStart: () => void;
@@ -26,58 +27,48 @@ const PREVIEW_ITEMS = [
 
 export const Step0Welcome: React.FC<Step0WelcomeProps> = ({ onStart, isStarting = false }) => {
   return (
-    <div
-      id="step-0-welcome"
-      className="w-full max-w-xl mx-auto px-4 py-8 sm:py-12"
-    >
-      {/* Eyebrow */}
-      <p className="text-xs font-bold tracking-widest uppercase text-[#F4B544] mb-5">
+    <div id="step-0-welcome" className="w-full">
+      <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--brand-amber)]">
         Bem-vindo ao NEXO
       </p>
 
-      {/* Main Title */}
-      <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4 leading-[1.15]">
-        Vamos montar seu plano de estudos, do seu jeito
+      <h1 className="mb-2 text-2xl font-bold leading-tight tracking-tight text-body">
+        Vamos montar seu plano de estudos
       </h1>
 
-      {/* Description */}
-      <p className="text-[#93A2B7] text-base leading-relaxed mb-8">
+      <p className="mb-5 text-xs leading-relaxed text-muted">
         Leva cerca de 3 minutos. A cada resposta, você vê o seu plano tomando forma.
       </p>
 
-      {/* Preview card */}
-      <div className="rounded-2xl border border-[#263447] bg-[#172235] overflow-hidden mb-8">
+      <Panel className="mb-5 overflow-hidden">
         {PREVIEW_ITEMS.map((item, idx) => (
           <div
             key={item.number}
-            className={`flex items-start gap-4 px-5 py-4 ${
-              idx > 0 ? "border-t border-[#1C2940]" : ""
-            }`}
+            className={`flex items-start gap-3 px-4 py-3 ${idx > 0 ? "border-t border-divider" : ""}`}
           >
-            <span className="w-8 h-8 rounded-full bg-[#0E3A31] border border-[#1F6B58] flex items-center justify-center shrink-0 num-condensed text-sm font-bold text-[#4AE3B8]">
+            <span className="num-condensed flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-brand bg-brand-soft text-[11px] font-bold text-brand">
               {item.number}
             </span>
-            <div>
-              <p className="text-sm sm:text-base font-semibold text-white">{item.title}</p>
-              <p className="text-xs sm:text-sm text-[#93A2B7] mt-0.5">{item.description}</p>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-body">{item.title}</p>
+              <p className="mt-0.5 text-[11px] text-muted">{item.description}</p>
             </div>
           </div>
         ))}
-      </div>
+      </Panel>
 
-      {/* CTA Button */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
         <button
           id="btn-onboarding-start"
           type="button"
           onClick={onStart}
           disabled={isStarting}
-          className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#2ED3A6] hover:bg-[#17B287] text-white font-semibold text-base transition-all duration-200 shadow-[0_6px_20px_rgba(46,211,166,0.25)] cursor-pointer disabled:opacity-50"
+          className="group inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-xs font-bold text-on-brand transition-colors hover:bg-brand-hover disabled:opacity-50"
         >
           <span>Começar</span>
-          <ArrowRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
         </button>
-        <span className="text-xs text-[#718096]">Você pode ajustar tudo depois</span>
+        <span className="text-[11px] text-muted">Você pode ajustar tudo depois</span>
       </div>
     </div>
   );

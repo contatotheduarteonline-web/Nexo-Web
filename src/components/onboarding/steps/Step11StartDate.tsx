@@ -1,6 +1,7 @@
 import React from "react";
 import { StartDateOption } from "../types";
 import { Check, Calendar as CalendarIcon } from "lucide-react";
+import { StepHeading, inputClass } from "../ui";
 
 interface Step11StartDateProps {
   value?: StartDateOption;
@@ -26,117 +27,66 @@ export const Step11StartDate: React.FC<Step11StartDateProps> = ({
   const tomorrowFormatted = formatDisplay(tomorrow);
   const todayIso = today.toISOString().split("T")[0];
 
-  const canContinue =
-    value === "hoje" ||
-    value === "amanha" ||
-    (value === "custom" && customDate.trim().length > 0);
+  const options: { id: StartDateOption; title: string; description: string }[] = [
+    { id: "hoje", title: "Hoje", description: todayFormatted },
+    { id: "amanha", title: "Amanhã", description: tomorrowFormatted },
+    {
+      id: "custom",
+      title: "Escolher outra data",
+      description: "Definir uma data futura personalizada",
+    },
+  ];
 
   return (
     <div id="step-11-start-date" className="w-full">
-      {/* Question Header */}
-      <div className="mb-6">
-        <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
-          Quando você quer começar?
-        </h2>
+      <StepHeading title="Quando você quer começar?" />
+
+      <div className="space-y-2.5">
+        {options.map((opt) => {
+          const isSelected = value === opt.id;
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              id={
+                opt.id === "hoje"
+                  ? "btn-start-today"
+                  : opt.id === "amanha"
+                  ? "btn-start-tomorrow"
+                  : "btn-start-custom"
+              }
+              aria-pressed={isSelected}
+              onClick={() => onChangeOption(opt.id)}
+              className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-3.5 py-3 text-left transition-colors ${
+                isSelected
+                  ? "border-brand bg-brand-soft"
+                  : "border-line bg-surface hover:border-line-strong"
+              }`}
+            >
+              <span className="min-w-0">
+                <span className="block text-xs font-semibold text-body">{opt.title}</span>
+                <span className="mt-0.5 block text-[11px] capitalize text-muted">
+                  {opt.description}
+                </span>
+              </span>
+              <span
+                className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                  isSelected ? "border-brand bg-brand text-on-brand" : "border-line-strong"
+                }`}
+              >
+                {isSelected && <Check className="h-2.5 w-2.5" />}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Options Stack */}
-      <div className="space-y-3.5 mb-6">
-        {/* Hoje */}
-        <button
-          type="button"
-          id="btn-start-today"
-          onClick={() => onChangeOption("hoje")}
-          className={`w-full flex items-center justify-between p-5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
-            value === "hoje"
-              ? "bg-[#0E3A31] border-[#2ED3A6] shadow-[0_0_18px_rgba(46,211,166,0.18)]"
-              : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
-          }`}
-        >
-          <div>
-            <div className={`text-base font-semibold ${value === "hoje" ? "text-white" : "text-[#C4CEDB]"}`}>
-              Hoje
-            </div>
-            <div className="text-xs text-[#93A2B7] mt-0.5 capitalize">
-              {todayFormatted}
-            </div>
-          </div>
-          <div
-            className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
-              value === "hoje"
-                ? "border-[#2ED3A6] bg-[#2ED3A6] text-white"
-                : "border-[#39475C] bg-transparent text-transparent"
-            }`}
-          >
-            <Check className="w-3 h-3" />
-          </div>
-        </button>
-
-        {/* Amanhã */}
-        <button
-          type="button"
-          id="btn-start-tomorrow"
-          onClick={() => onChangeOption("amanha")}
-          className={`w-full flex items-center justify-between p-5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
-            value === "amanha"
-              ? "bg-[#0E3A31] border-[#2ED3A6] shadow-[0_0_18px_rgba(46,211,166,0.18)]"
-              : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
-          }`}
-        >
-          <div>
-            <div className={`text-base font-semibold ${value === "amanha" ? "text-white" : "text-[#C4CEDB]"}`}>
-              Amanhã
-            </div>
-            <div className="text-xs text-[#93A2B7] mt-0.5 capitalize">
-              {tomorrowFormatted}
-            </div>
-          </div>
-          <div
-            className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
-              value === "amanha"
-                ? "border-[#2ED3A6] bg-[#2ED3A6] text-white"
-                : "border-[#39475C] bg-transparent text-transparent"
-            }`}
-          >
-            <Check className="w-3 h-3" />
-          </div>
-        </button>
-
-        {/* Escolher outra data */}
-        <button
-          type="button"
-          id="btn-start-custom"
-          onClick={() => onChangeOption("custom")}
-          className={`w-full flex items-center justify-between p-5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
-            value === "custom"
-              ? "bg-[#0E3A31] border-[#2ED3A6] shadow-[0_0_18px_rgba(46,211,166,0.18)]"
-              : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
-          }`}
-        >
-          <div>
-            <div className={`text-base font-semibold ${value === "custom" ? "text-white" : "text-[#C4CEDB]"}`}>
-              Escolher outra data
-            </div>
-            <div className="text-xs text-[#93A2B7] mt-0.5">
-              Definir uma data futura personalizada
-            </div>
-          </div>
-          <div
-            className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
-              value === "custom"
-                ? "border-[#2ED3A6] bg-[#2ED3A6] text-white"
-                : "border-[#39475C] bg-transparent text-transparent"
-            }`}
-          >
-            <Check className="w-3 h-3" />
-          </div>
-        </button>
-      </div>
-
-      {/* Date input if custom */}
       {value === "custom" && (
-        <div className="mb-8 p-5 rounded-2xl bg-[#172235] border border-[#263447] transition-all duration-200">
-          <label htmlFor="input-start-date-custom" className="block text-xs font-semibold text-[#C4CEDB] uppercase tracking-wider mb-2">
+        <div className="mt-3">
+          <label
+            htmlFor="input-start-date-custom"
+            className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-muted"
+          >
             Data de início
           </label>
           <div className="relative">
@@ -146,14 +96,13 @@ export const Step11StartDate: React.FC<Step11StartDateProps> = ({
               min={todayIso}
               value={customDate}
               onChange={(e) => onChangeCustomDate(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl bg-[#111B2D] border border-[#2A3A52] text-white focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] text-sm"
+              className={`${inputClass} pr-9`}
               autoFocus
             />
-            <CalendarIcon className="absolute right-3.5 top-3.5 w-4 h-4 text-[#93A2B7] pointer-events-none" />
+            <CalendarIcon className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" />
           </div>
         </div>
       )}
-
     </div>
   );
 };

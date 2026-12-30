@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { DisciplineDraftItem } from "../types";
-import { Plus, X } from "lucide-react";
+import { Check, Plus, X } from "lucide-react";
+import { Panel, StepHeading, inputClass } from "../ui";
 
 interface CatalogDisciplineOption {
   id: string;
@@ -48,33 +49,25 @@ export const Step8Disciplines: React.FC<Step8DisciplinesProps> = ({
 
   return (
     <div id="step-8-disciplines" className="w-full">
-      {/* Question Header */}
-      <div className="mb-5">
-        <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
-          Com quais disciplinas você quer começar?
-        </h2>
-        <p className="text-sm text-[#93A2B7] mt-2">
-          Escolha as disciplinas que entram no seu plano agora.
-        </p>
-      </div>
+      <StepHeading
+        title="Com quais disciplinas você quer começar?"
+        subtitle="Escolha as disciplinas que entram no seu plano agora."
+      />
 
-      {/* Selection counter */}
-      <div className="mb-5 px-4 py-2.5 rounded-xl bg-[#111B2D] border border-[#263447] text-sm text-[#93A2B7]">
-        <span className="font-bold text-white num-condensed">{selectedCount}</span>{" "}
-        de{" "}
-        <span className="font-bold text-white num-condensed">
+      <div className="mb-3 rounded-xl border border-line bg-surface-input px-3.5 py-2 text-xs text-muted">
+        <span className="num-condensed font-bold text-body">{selectedCount}</span> de{" "}
+        <span className="num-condensed font-bold text-body">
           {catalogDisciplines.length + customDisciplines.length}
         </span>{" "}
         selecionadas
       </div>
 
-      {/* Catalog disciplines */}
       {catalogDisciplines.length > 0 && (
-        <div className="mb-6">
-          <p className="text-[11px] font-bold text-[#93A2B7] uppercase tracking-wider mb-3">
+        <div className="mb-3">
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted">
             Disciplinas do edital
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {catalogDisciplines.map((disc) => {
               const isSelected = selectedIds.has(disc.id);
               return (
@@ -82,35 +75,33 @@ export const Step8Disciplines: React.FC<Step8DisciplinesProps> = ({
                   key={disc.id}
                   type="button"
                   id={`discipline-card-${disc.id}`}
+                  aria-pressed={isSelected}
                   onClick={() => onToggleCatalogDiscipline(disc)}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
+                  className={`flex cursor-pointer items-center gap-2 rounded-xl border px-2.5 py-2.5 text-left transition-colors ${
                     isSelected
-                      ? "bg-[#0E3A31] border-[#2ED3A6]"
-                      : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
+                      ? "border-brand bg-brand-soft"
+                      : "border-line bg-surface hover:border-line-strong"
                   }`}
                 >
                   <span
-                    className={`w-4.5 h-4.5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
-                      isSelected
-                        ? "bg-[#2ED3A6] border-[#2ED3A6] text-white"
-                        : "border-[#39475C] bg-transparent"
-                    }`}
-                  >
-                    {isSelected ? (
-                      <svg viewBox="0 0 12 12" className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M2 6l3 3 5-6" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    ) : null}
-                  </span>
-                  <span className={`w-2 h-2 rounded-full shrink-0 ${disc.recommended ? "" : "opacity-60"}`} style={{ backgroundColor: disc.color }} />
-                  <span className={`text-sm font-medium truncate ${isSelected ? "text-white" : "text-[#C4CEDB]"}`}>
+                    className="h-2 w-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: disc.color }}
+                  />
+                  <span className="min-w-0 flex-1 truncate text-xs font-semibold text-body">
                     {disc.name}
                   </span>
                   {disc.recommended && (
-                    <span className="ml-auto shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#342B1C] text-[#F4B544] border border-[#725629]">
+                    <span className="shrink-0 rounded bg-success/15 px-1.5 py-0.5 text-[9px] font-bold text-success">
                       Recomendada
                     </span>
                   )}
+                  <span
+                    className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
+                      isSelected ? "border-brand bg-brand text-on-brand" : "border-line-strong"
+                    }`}
+                  >
+                    {isSelected && <Check className="h-3 w-3" />}
+                  </span>
                 </button>
               );
             })}
@@ -118,8 +109,7 @@ export const Step8Disciplines: React.FC<Step8DisciplinesProps> = ({
         </div>
       )}
 
-      {/* Manual additions */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-[#172235] border border-[#263447] space-y-4">
+      <Panel className="space-y-3 p-3.5">
         <div className="flex gap-2">
           <input
             id="input-new-discipline"
@@ -127,48 +117,52 @@ export const Step8Disciplines: React.FC<Step8DisciplinesProps> = ({
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder={catalogDisciplines.length > 0 ? "Adicionar outra disciplina manualmente..." : "Nome da disciplina (ex: Português, Direito Constitucional...)"}
-            className="flex-1 px-4 py-2.5 rounded-xl bg-[#111B2D] border border-[#2A3A52] text-white placeholder-[#718096] focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8]/40 text-sm"
+            placeholder={
+              catalogDisciplines.length > 0
+                ? "Adicionar outra disciplina manualmente..."
+                : "Nome da disciplina (ex: Português, Direito Constitucional...)"
+            }
+            className={inputClass}
           />
           <button
             type="button"
             id="btn-add-discipline"
             onClick={handleAdd}
             disabled={!inputValue.trim()}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2ED3A6] hover:bg-[#17B287] disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors cursor-pointer shrink-0"
+            className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-on-brand transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-surface-hover disabled:text-muted"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="h-3.5 w-3.5" />
             <span>Adicionar</span>
           </button>
         </div>
 
         {customDisciplines.length > 0 ? (
-          <div className="flex flex-wrap gap-2 max-h-48 overflow-y-auto pr-1">
+          <div className="flex max-h-40 flex-wrap gap-2 overflow-y-auto pr-1">
             {customDisciplines.map((disc) => (
               <span
                 key={disc.id}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#111B2D] border border-[#2A3A52] text-white text-sm font-medium"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-input px-2.5 py-1.5 text-xs font-medium text-body"
               >
                 <span>{disc.name}</span>
                 <button
                   type="button"
                   onClick={() => onRemoveDiscipline(disc.id)}
-                  className="text-[#93A2B7] hover:text-[#F16D75] p-0.5 rounded transition-colors cursor-pointer"
+                  className="cursor-pointer rounded p-0.5 text-muted transition-colors hover:text-error"
                   title="Remover matéria"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="h-3 w-3" />
                 </button>
               </span>
             ))}
           </div>
         ) : (
-          <p className="text-xs text-[#718096] italic">
+          <p className="text-[11px] italic text-muted">
             {catalogDisciplines.length > 0
               ? "Você também pode adicionar disciplinas extras manualmente."
               : "Selecione um edital na etapa Concurso ou adicione as disciplinas manualmente."}
           </p>
         )}
-      </div>
+      </Panel>
     </div>
   );
 };

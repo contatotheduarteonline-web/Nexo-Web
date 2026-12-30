@@ -1,6 +1,7 @@
 import React from "react";
 import { OrganizationPreference } from "../types";
 import { Check, Compass, Calendar, Sparkles } from "lucide-react";
+import { StepLabel } from "../ui";
 
 interface Step10OrganizationProps {
   value?: OrganizationPreference;
@@ -36,11 +37,9 @@ export const Step10Organization: React.FC<Step10OrganizationProps> = ({
 }) => {
   return (
     <div id="step-10-organization" className="w-full">
-      {/* Section label */}
-      <p className="text-sm font-bold text-white mb-3">Como você prefere organizar os estudos?</p>
+      <StepLabel>Como você prefere organizar os estudos?</StepLabel>
 
-      {/* Two format cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-3">
+      <div className="mb-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {ORG_CARDS.map((card) => {
           const Icon = card.icon;
           const isSelected = value === card.id;
@@ -49,35 +48,33 @@ export const Step10Organization: React.FC<Step10OrganizationProps> = ({
               key={card.id}
               type="button"
               id={`btn-org-${card.id}`}
+              aria-pressed={isSelected}
               onClick={() => onChange(card.id)}
-              className={`p-4 sm:p-5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
+              className={`cursor-pointer rounded-xl border p-3.5 text-left transition-colors ${
                 isSelected
-                  ? "bg-[#0E3A31] border-[#2ED3A6] shadow-[0_0_18px_rgba(46,211,166,0.18)]"
-                  : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
+                  ? "border-brand bg-brand-soft"
+                  : "border-line bg-surface hover:border-line-strong"
               }`}
             >
               <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className={`text-base font-semibold ${isSelected ? "text-white" : "text-[#C4CEDB]"}`}>
-                    {card.title}
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-body">
+                    <Icon className={`h-3.5 w-3.5 ${isSelected ? "text-brand" : "text-muted"}`} />
+                    <span className="truncate">{card.title}</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-[#93A2B7] mt-1 leading-relaxed">
-                    {card.description}
-                  </p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-muted">{card.description}</p>
                 </div>
-                <div
-                  className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-1 transition-colors ${
-                    isSelected ? "border-[#2ED3A6] bg-[#2ED3A6] text-white" : "border-[#39475C] bg-transparent"
+                <span
+                  className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                    isSelected ? "border-brand bg-brand text-on-brand" : "border-line-strong"
                   }`}
                 >
-                  <Check className={`w-3 h-3 ${isSelected ? "opacity-100" : "opacity-0"}`} />
-                </div>
+                  {isSelected && <Check className="h-2.5 w-2.5" />}
+                </span>
               </div>
               <span
-                className={`inline-block mt-3 px-2.5 py-1 rounded-md text-[11px] font-semibold ${
-                  isSelected
-                    ? "bg-[#2ED3A6]/20 text-[#4AE3B8]"
-                    : "bg-[#111B2D] text-[#93A2B7]"
+                className={`mt-2.5 inline-block rounded-md px-2 py-0.5 text-[10px] font-semibold ${
+                  isSelected ? "bg-brand text-on-brand" : "bg-surface-input text-muted"
                 }`}
               >
                 {card.tag}
@@ -87,29 +84,31 @@ export const Step10Organization: React.FC<Step10OrganizationProps> = ({
         })}
       </div>
 
-      {/* Ainda não sei */}
       <button
         type="button"
         id="btn-org-indeciso"
+        aria-pressed={value === "indeciso"}
         onClick={() => onChange("indeciso")}
-        className={`w-full flex items-center justify-between p-4 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
+        className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-colors ${
           value === "indeciso"
-            ? "bg-[#0E3A31] border-[#2ED3A6]"
-            : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
+            ? "border-brand bg-brand-soft"
+            : "border-line bg-surface hover:border-line-strong"
         }`}
       >
-        <span className="flex items-center gap-3">
-          <Sparkles className={`w-4 h-4 ${value === "indeciso" ? "text-[#F4B544]" : "text-[#718096]"}`} />
-          <span className={`text-sm font-medium ${value === "indeciso" ? "text-white font-semibold" : "text-[#C4CEDB]"}`}>
-            Ainda não sei
-          </span>
+        <span className="flex items-center gap-2">
+          <Sparkles
+            className={`h-3.5 w-3.5 ${
+              value === "indeciso" ? "text-[var(--brand-amber)]" : "text-muted"
+            }`}
+          />
+          <span className="text-xs font-semibold text-body">Ainda não sei</span>
         </span>
-        <span className="text-xs text-[#718096]">
-          O NEXO começa com uma configuração básica, que você poderá alterar.
+        <span className="text-right text-[10px] text-muted">
+          Começamos com uma configuração básica, que você poderá alterar.
         </span>
       </button>
 
-      <p className="mt-3 text-xs text-[#718096]">Dá para trocar de formato a qualquer momento.</p>
+      <p className="mt-2.5 text-[11px] text-muted">Dá para trocar de formato a qualquer momento.</p>
     </div>
   );
 };

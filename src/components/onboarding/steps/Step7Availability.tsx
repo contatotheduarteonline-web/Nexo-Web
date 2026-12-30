@@ -1,6 +1,7 @@
 import React from "react";
 import { WeeklyAvailability } from "../types";
 import { Info, Minus, Plus } from "lucide-react";
+import { Panel, StepHeading } from "../ui";
 
 interface Step7AvailabilityProps {
   value: WeeklyAvailability;
@@ -73,69 +74,59 @@ export const Step7Availability: React.FC<Step7AvailabilityProps> = ({
 
   return (
     <div id="step-7-availability" className="w-full">
-      {/* Question Header */}
-      <div className="mb-6">
-        <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
-          Quais dias e quanto tempo em cada um?
-        </h2>
-        <p className="text-sm text-[#93A2B7] mt-2 max-w-xl">
-          Seja realista: um plano que cabe na sua semana rende mais do que um
-          plano ideal.
+      <StepHeading
+        title="Quais dias e quanto tempo em cada um?"
+        subtitle="Seja realista: um plano que cabe na sua semana rende mais do que um plano ideal."
+      />
+
+      <div className="mb-3 flex items-start gap-2.5 rounded-xl border border-[var(--info-border)] bg-[var(--info-soft)] p-3">
+        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--info)]" />
+        <p className="text-[11px] leading-relaxed text-subtle">
+          Quem trabalha em período integral costuma render de 2 a 3h por dia útil e de 3 a 5h nos
+          fins de semana.
         </p>
       </div>
 
-      {/* Info callout */}
-      <div className="mb-5 flex items-start gap-3 rounded-xl border border-[var(--info-border)] bg-[var(--info-soft)] p-4">
-        <Info className="w-4.5 h-4.5 text-[var(--info)] shrink-0 mt-0.5" />
-        <p className="text-[13px] leading-relaxed text-[#C4CEDB]">
-          Quem trabalha em período integral costuma render de 2 a 3h por dia
-          útil e de 3 a 5h nos fins de semana.
-        </p>
-      </div>
-
-      {/* Days List */}
-      <div className="rounded-2xl border border-[#263447] bg-[#172235] overflow-hidden mb-8">
+      <Panel className="overflow-hidden">
         {DAYS_META.map(({ key, label }, index) => {
           const day = value[key];
           return (
             <div
               key={key}
-              className={`flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 transition-colors ${
-                index > 0 ? "border-t border-[#1C2940]" : ""
-              } ${day.enabled ? "bg-[#172235]" : "bg-[#101827]"}`}
+              className={`flex items-center justify-between gap-3 px-3.5 py-2.5 transition-colors ${
+                index > 0 ? "border-t border-divider" : ""
+              }`}
             >
-              {/* Day switch + label */}
               <button
                 type="button"
                 id={`toggle-day-${key}`}
                 onClick={() => handleToggleDay(key)}
-                className="flex items-center gap-3 cursor-pointer group shrink-0"
+                className="group flex shrink-0 cursor-pointer items-center gap-2.5"
               >
                 <span
-                  className={`relative w-10 h-6 rounded-full transition-colors ${
+                  className={`relative h-5 w-9 rounded-full transition-colors ${
                     day.enabled
-                      ? "bg-[#2ED3A6]"
-                      : "bg-[#111B2D] border border-[#39475C] group-hover:border-[#2ED3A6]/60"
+                      ? "bg-brand"
+                      : "border border-line-strong bg-surface-input group-hover:border-brand"
                   }`}
                 >
                   <span
-                    className={`absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white shadow transition-all ${
-                      day.enabled ? "left-[calc(100%-1.25rem)]" : "left-1"
+                    className={`absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full shadow transition-all ${
+                      day.enabled ? "left-[calc(100%-1.1rem)] bg-on-brand" : "left-0.5 bg-muted"
                     }`}
                   />
                 </span>
                 <span
-                  className={`text-sm font-semibold transition-colors ${
-                    day.enabled ? "text-white" : "text-[#718096]"
+                  className={`text-xs font-semibold transition-colors ${
+                    day.enabled ? "text-body" : "text-muted"
                   }`}
                 >
                   {label}
                 </span>
               </button>
 
-              {/* Time stepper */}
               <div
-                className={`flex items-center rounded-xl border border-[#263447] bg-[#111B2D] px-1.5 py-1.5 ${
+                className={`flex items-center rounded-lg border border-line bg-surface-input px-1 py-1 ${
                   day.enabled ? "" : "opacity-50"
                 }`}
               >
@@ -144,12 +135,12 @@ export const Step7Availability: React.FC<Step7AvailabilityProps> = ({
                   id={`step-down-${key}`}
                   onClick={() => handleAdjustDayTime(key, -1)}
                   disabled={!day.enabled}
-                  className="w-8 h-8 flex items-center justify-center rounded-lg text-[#93A2B7] hover:text-white hover:bg-[#223149] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-subtle transition-colors hover:bg-surface-hover hover:text-body disabled:cursor-not-allowed disabled:opacity-40"
                   aria-label={`Diminuir tempo de ${label}`}
                 >
-                  <Minus className="w-4 h-4" />
+                  <Minus className="h-3.5 w-3.5" />
                 </button>
-                <span className="w-20 text-center text-sm font-bold text-white font-mono">
+                <span className="num-condensed w-16 text-center text-xs font-bold text-body">
                   {formatTime(day.hours, day.minutes)}
                 </span>
                 <button
@@ -157,23 +148,20 @@ export const Step7Availability: React.FC<Step7AvailabilityProps> = ({
                   id={`step-up-${key}`}
                   onClick={() => handleAdjustDayTime(key, 1)}
                   disabled={!day.enabled}
-                  className="w-8 h-8 flex items-center justify-center rounded-lg text-[#93A2B7] hover:text-white hover:bg-[#223149] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-subtle transition-colors hover:bg-surface-hover hover:text-body disabled:cursor-not-allowed disabled:opacity-40"
                   aria-label={`Aumentar tempo de ${label}`}
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
           );
         })}
-      </div>
+      </Panel>
 
-      {/* Weekly total */}
-      <p className="text-sm text-[#93A2B7]">
+      <p className="mt-3 text-xs text-muted">
         Total:{" "}
-        <span className="num-condensed font-bold text-[#F4B544]">
-          {formattedWeekly}
-        </span>{" "}
+        <span className="num-condensed font-bold text-[var(--data-metas)]">{formattedWeekly}</span>{" "}
         por semana
       </p>
     </div>
