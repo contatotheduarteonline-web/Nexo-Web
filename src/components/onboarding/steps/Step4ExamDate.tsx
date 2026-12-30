@@ -1,5 +1,6 @@
 import React from "react";
 import { Calendar as CalendarIcon } from "lucide-react";
+import { Chip, StepLabel, inputClass } from "../ui";
 
 interface Step4ExamDateProps {
   knowsExamDate?: boolean;
@@ -18,41 +19,31 @@ export const Step4ExamDate: React.FC<Step4ExamDateProps> = ({
 
   return (
     <div id="step-4-exam-date" className="w-full">
-      {/* Section label */}
-      <p className="text-sm font-bold text-white mb-3">Você já sabe a data da prova?</p>
+      <StepLabel>Você já sabe a data da prova?</StepLabel>
 
-      {/* Choice Chips */}
-      <div className="flex flex-wrap gap-2.5 mb-3">
-        <button
-          type="button"
+      <div className="flex flex-wrap gap-2">
+        <Chip
           id="btn-examdate-yes"
+          selected={knowsExamDate === true}
           onClick={() => onChangeExamDateKnown(true)}
-          className={`px-4 py-2 rounded-full border text-sm font-medium transition-all duration-150 cursor-pointer ${
-            knowsExamDate === true
-              ? "bg-[#2ED3A6] border-[#2ED3A6] text-white"
-              : "bg-[#172235] border-[#263447] text-[#C4CEDB] hover:border-[#2ED3A6]/60 hover:text-white"
-          }`}
         >
           Sim, já sei
-        </button>
-        <button
-          type="button"
+        </Chip>
+        <Chip
           id="btn-examdate-no"
+          selected={knowsExamDate === false}
           onClick={() => onChangeExamDateKnown(false)}
-          className={`px-4 py-2 rounded-full border text-sm font-medium transition-all duration-150 cursor-pointer ${
-            knowsExamDate === false
-              ? "bg-[#2ED3A6] border-[#2ED3A6] text-white"
-              : "bg-[#172235] border-[#263447] text-[#C4CEDB] hover:border-[#2ED3A6]/60 hover:text-white"
-          }`}
         >
           Ainda não
-        </button>
+        </Chip>
       </div>
 
-      {/* Date Selector - ONLY shown if YES */}
       {knowsExamDate === true && (
-        <div className="mb-3 p-4 rounded-xl bg-[#111B2D] border border-[#263447]">
-          <label htmlFor="input-onboarding-exam-date" className="block text-xs font-semibold text-[#C4CEDB] uppercase tracking-wider mb-2">
+        <div className="mt-3">
+          <label
+            htmlFor="input-onboarding-exam-date"
+            className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-muted"
+          >
             Data prevista da prova
           </label>
           <div className="relative">
@@ -62,18 +53,12 @@ export const Step4ExamDate: React.FC<Step4ExamDateProps> = ({
               min={todayStr}
               value={examDate}
               onChange={(e) => onChangeExamDate(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl bg-[#172235] border border-[#2A3A52] text-white focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8]/40 transition-colors text-sm"
+              className={`${inputClass} pr-9`}
               autoFocus
             />
-            <CalendarIcon className="absolute right-3.5 top-3.5 w-4 h-4 text-[#718096] pointer-events-none" />
+            <CalendarIcon className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" />
           </div>
         </div>
-      )}
-
-      {knowsExamDate === false && (
-        <p className="text-xs text-[#718096]">
-          Sem problema. Quando o edital sair, é só adicionar a data dentro do NEXO.
-        </p>
       )}
     </div>
   );

@@ -1,7 +1,7 @@
 import React from "react";
 
 interface OnboardingProgressProps {
-  currentStep: number; // 0 = welcome, 1..7 = steps (4 e 5 = Rotina em duas etapas)
+  currentStep: number; // 0 = welcome, 1..8 = etapas (4/5 = Rotina, 6/7 = Prioridades)
 }
 
 const SECTIONS = ["Objetivo", "Concurso", "Momento", "Rotina", "Prioridades", "Início"];
@@ -20,32 +20,26 @@ export const OnboardingProgress: React.FC<OnboardingProgressProps> = ({
   return (
     <div
       id="onboarding-progress-bar-container"
-      className="relative z-10 w-full max-w-3xl mx-auto px-4 sm:px-8 pt-6"
+      className="relative z-10 mx-auto w-full max-w-[460px] px-4"
     >
-      <div className="grid grid-cols-6 gap-2">
+      <div className="flex items-stretch border-b border-line">
         {SECTIONS.map((label, idx) => {
           const seg = idx + 1;
           const done = section > seg;
           const active = section === seg;
           return (
-            <div key={label} className="flex flex-col gap-1.5 min-w-0">
-              <div
-                className={`h-1 rounded-full transition-colors duration-300 ${
-                  done || active ? "bg-[#2ED3A6]" : "bg-[#263447]"
-                }`}
-              />
-              <span
-                className={`text-[11px] leading-none truncate ${
-                  done
-                    ? "text-[#C4CEDB]"
-                    : active
-                    ? "text-white font-semibold"
-                    : "text-[#718096]"
-                }`}
-              >
-                {label}
-              </span>
-            </div>
+            <span
+              key={label}
+              className={`-mb-px flex-1 border-b-2 pb-2 text-center text-[11px] leading-none transition-colors ${
+                active
+                  ? "border-brand font-semibold text-body"
+                  : done
+                  ? "border-transparent text-subtle"
+                  : "border-transparent text-muted"
+              }`}
+            >
+              {label}
+            </span>
           );
         })}
       </div>

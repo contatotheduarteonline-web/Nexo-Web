@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { ArrowRight, Check, Search, PencilLine, FilePlus2 } from "lucide-react";
+import { ArrowRight, Check, Search, PencilLine } from "lucide-react";
 import { useStudy } from "../../../context/StudyContext";
 import {
   fetchPublishedEditaisFromServer,
   PublishedEditalSnapshot,
 } from "../../../lib/serverCatalogService";
+import { ChoiceCard, Panel, StepHeading, inputClass } from "../ui";
 
 interface Step3SpecificGoalProps {
   knowsSpecificGoal?: boolean;
@@ -139,122 +140,76 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
     onNext();
   };
 
-  // If user says "Sim, já sei", they should at least provide organ or cargo to continue, or if "Ainda estou decidindo", they can proceed immediately.
-  const canContinue =
-    knowsSpecificGoal === false ||
-    (knowsSpecificGoal === true && (organ.trim().length > 0 || cargo.trim().length > 0));
-
   return (
     <div id="step-3-specific-goal" className="w-full">
-      {/* Question Header */}
-      <div className="mb-6 sm:mb-8 text-left">
-        <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
-          Qual concurso e cargo?
-        </h2>
-        <p className="mt-2 text-sm text-[#93A2B7]">
-          Com o edital, já trazemos todas as disciplinas cobradas para o seu cargo.
-        </p>
-      </div>
+      <StepHeading
+        title="Qual concurso e cargo?"
+        subtitle="Com o edital, já trazemos todas as disciplinas cobradas para o seu cargo."
+      />
 
-      {/* Two Simple Choice Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
-        <button
-          type="button"
+      {/* Escolha: já sei / ainda estou decidindo */}
+      <div className="grid grid-cols-2 gap-2.5">
+        <ChoiceCard
           id="btn-goal-yes"
+          selected={knowsSpecificGoal === true}
           onClick={() => onChangeGoalKnown(true)}
-          className={`flex items-center justify-between p-4 sm:p-5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
-            knowsSpecificGoal === true
-              ? "bg-[#0E3A31] border-[#2ED3A6] shadow-[0_0_18px_rgba(46,211,166,0.18)]"
-              : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
-          }`}
-        >
-          <span className={`text-base sm:text-lg font-medium ${knowsSpecificGoal === true ? "text-white font-semibold" : "text-[#C4CEDB]"}`}>
-            Sim, já sei
-          </span>
-          <div
-            className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
-              knowsSpecificGoal === true
-                ? "border-[#2ED3A6] bg-[#2ED3A6] text-white"
-                : "border-[#39475C] bg-transparent text-transparent"
-            }`}
-          >
-            <Check className="w-3.5 h-3.5" />
-          </div>
-        </button>
-
-        <button
-          type="button"
+          label="Sim, já sei"
+        />
+        <ChoiceCard
           id="btn-goal-deciding"
+          selected={knowsSpecificGoal === false}
           onClick={() => onChangeGoalKnown(false)}
-          className={`flex items-center justify-between p-4 sm:p-5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
-            knowsSpecificGoal === false
-              ? "bg-[#0E3A31] border-[#2ED3A6] shadow-[0_0_18px_rgba(46,211,166,0.18)]"
-              : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
-          }`}
-        >
-          <span className={`text-base sm:text-lg font-medium ${knowsSpecificGoal === false ? "text-white font-semibold" : "text-[#C4CEDB]"}`}>
-            Ainda estou decidindo
-          </span>
-          <div
-            className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
-              knowsSpecificGoal === false
-                ? "border-[#2ED3A6] bg-[#2ED3A6] text-white"
-                : "border-[#39475C] bg-transparent text-transparent"
-            }`}
-          >
-            <Check className="w-3.5 h-3.5" />
-          </div>
-        </button>
+          label="Ainda estou decidindo"
+        />
       </div>
 
-      {/* Catalog Browser — ONLY shown if YES */}
+      {/* Catálogo — somente quando o concurso já é conhecido */}
       {knowsSpecificGoal === true && (
-        <div className="space-y-4 mb-8">
-          {/* Search */}
+        <div className="mt-3 space-y-2.5">
           <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" />
             <input
               id="input-catalog-search"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Busque pelo órgão, sigla ou cargo"
-              className="w-full h-[52px] px-4 pl-11 rounded-xl bg-[#111B2D] border border-[#2A3A52] text-white placeholder-[#718096] focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8]/40 transition-colors text-sm"
+              className={`${inputClass} pl-9`}
             />
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-[#718096] pointer-events-none" />
           </div>
 
-          {/* "Não é nenhum desses?" row */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-xl bg-[#172235] border border-[#263447] px-4 py-3">
-            <span className="text-sm text-[#93A2B7]">Não é nenhum desses?</span>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          {/* Atalhos para quem não encontra o edital */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-onb-strong-border bg-onb-strong px-3.5 py-2.5">
+            <span className="text-[11px] text-onb-strong-fg/60">Não sei por onde começar?</span>
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
+                id="btn-manual-disciplines"
                 onClick={() => setShowManual((v) => !v)}
-                className={`inline-flex items-center justify-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                  showManual
-                    ? "border-[#2ED3A6] bg-[#2ED3A6]/15 text-white"
-                    : "border-[#39475C] bg-[#111B2D] text-[#C4CEDB] hover:border-[#2ED3A6]/60 hover:text-white"
-                }`}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#101828] transition-opacity hover:opacity-90"
               >
-                <PencilLine className="h-3.5 w-3.5" />
+                <PencilLine className="h-3 w-3" />
                 <span>Montar com as minhas disciplinas</span>
               </button>
               <button
                 type="button"
+                id="btn-manual-plan"
                 onClick={() => setShowManual(true)}
-                className="inline-flex items-center justify-center gap-1.5 px-1 py-2 text-xs font-semibold text-[#4AE3B8] hover:text-white transition-colors cursor-pointer"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-brand px-2.5 py-1.5 text-[11px] font-semibold text-brand transition-colors hover:bg-brand/10"
               >
-                <FilePlus2 className="h-3.5 w-3.5" />
-                <span>Cadastrar manualmente</span>
+                <span>Criar planejamento personalizado</span>
               </button>
             </div>
           </div>
 
-          {/* Manual input fields (Órgão, Cargo, Banca) */}
+          {/* Dados manuais (órgão, cargo e banca) */}
           {showManual && (
-            <div className="space-y-4 p-5 rounded-2xl bg-[#172235] border border-[#263447] transition-all duration-200">
+            <Panel className="space-y-3 p-3.5">
               <div>
-                <label htmlFor="input-onboarding-organ" className="block text-xs font-semibold text-[#C4CEDB] uppercase tracking-wider mb-2">
+                <label
+                  htmlFor="input-onboarding-organ"
+                  className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-muted"
+                >
                   Órgão / Concurso
                 </label>
                 <input
@@ -266,13 +221,16 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
                     if (e.target.value) onChangeCatalogSelection(undefined, undefined);
                   }}
                   placeholder="Ex: Órgão ou instituição desejada..."
-                  className="w-full px-4 py-3 rounded-xl bg-[#111B2D] border border-[#2A3A52] text-white placeholder-[#718096] focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] transition-colors text-sm"
+                  className={inputClass}
                   autoFocus
                 />
               </div>
 
               <div>
-                <label htmlFor="input-onboarding-cargo" className="block text-xs font-semibold text-[#C4CEDB] uppercase tracking-wider mb-2">
+                <label
+                  htmlFor="input-onboarding-cargo"
+                  className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-muted"
+                >
                   Cargo
                 </label>
                 <input
@@ -281,16 +239,19 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
                   value={cargo}
                   onChange={(e) => onChangeCargo(e.target.value)}
                   placeholder="Ex: Cargo ou função pretendida..."
-                  className="w-full px-4 py-3 rounded-xl bg-[#111B2D] border border-[#2A3A52] text-white placeholder-[#718096] focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] transition-colors text-sm"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label htmlFor="input-onboarding-banca" className="text-xs font-semibold text-[#C4CEDB] uppercase tracking-wider">
+                <div className="mb-1.5 flex items-center justify-between">
+                  <label
+                    htmlFor="input-onboarding-banca"
+                    className="text-[10px] font-semibold uppercase tracking-wider text-muted"
+                  >
                     Banca
                   </label>
-                  <span className="text-[11px] text-[#718096]">Opcional</span>
+                  <span className="text-[10px] text-muted">Opcional</span>
                 </div>
                 <input
                   id="input-onboarding-banca"
@@ -298,59 +259,57 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
                   value={banca}
                   onChange={(e) => onChangeBanca(e.target.value)}
                   placeholder="Ex: Cebraspe, FGV, FCC, Vunesp, etc."
-                  className="w-full px-4 py-3 rounded-xl bg-[#111B2D] border border-[#2A3A52] text-white placeholder-[#718096] focus:outline-none focus:border-[#4AE3B8] focus:ring-1 focus:ring-[#4AE3B8] transition-colors text-sm"
+                  className={inputClass}
                 />
               </div>
-            </div>
+            </Panel>
           )}
 
-          {/* Catalog Cards */}
-          <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1 scrollbar-thin">
+          {/* Lista de concursos do catálogo */}
+          <div className="max-h-[360px] space-y-2.5 overflow-y-auto pr-1">
             {isLoadingCatalog && serverEditais.length === 0 && catalogEditais.length === 0 ? (
-              <div className="p-6 rounded-xl bg-[#172235] border border-[#263447] text-center text-sm text-[#93A2B7]">
+              <Panel className="p-5 text-center text-xs text-muted">
                 Carregando catálogo de editais...
-              </div>
+              </Panel>
             ) : filteredGroups.length === 0 ? (
-              <div className="p-6 rounded-xl bg-[#172235] border border-[#263447] text-center">
-                <p className="text-sm text-[#C4CEDB] font-semibold">Nenhum edital encontrado{searchQuery ? ` para "${searchQuery}"` : ""}.</p>
-                <p className="text-xs text-[#718096] mt-1">
-                  O catálogo não encontrou seu edital. Você pode preencher os dados manualmente para montar seu plano.
+              <Panel className="p-5 text-center">
+                <p className="text-xs font-semibold text-body">
+                  Nenhum edital encontrado{searchQuery ? ` para "${searchQuery}"` : ""}.
                 </p>
-              </div>
+                <p className="mt-1 text-[11px] text-muted">
+                  Você pode montar o plano com as suas disciplinas.
+                </p>
+              </Panel>
             ) : (
               filteredGroups.map((group) => (
-                <div
-                  key={group.key}
-                  className="rounded-2xl bg-[#172235] border border-[#263447] hover:border-[#39475C] transition-colors overflow-hidden"
-                >
-                  {/* Org Header: logo + institution */}
-                  <div className="flex items-center gap-3.5 px-4 pt-4 pb-2">
+                <Panel key={group.key} className="p-3.5">
+                  {/* Órgão: logo + nome */}
+                  <div className="flex items-center gap-2.5">
                     {group.logoUrl ? (
                       <img
                         src={group.logoUrl}
                         alt={group.institution}
-                        className="h-12 w-12 shrink-0 rounded-xl object-contain bg-[#111B2D] border border-[#263447]"
+                        className="h-7 w-7 shrink-0 rounded-md border border-line object-contain bg-surface-input"
                         draggable={false}
                       />
                     ) : (
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#2ED3A6]/15 border border-[#2ED3A6]/30">
-                        <span className="text-base font-black text-[#2ED3A6]">
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-brand bg-brand-soft">
+                        <span className="text-[11px] font-black text-brand">
                           {group.institution.charAt(0).toUpperCase()}
                         </span>
                       </div>
                     )}
                     <div className="min-w-0">
-                      <h3 className="text-base font-bold text-white truncate">
-                        {group.institution}
-                      </h3>
-                      <p className="text-xs text-[#718096] mt-0.5">
-                        {group.entries.length} {group.entries.length === 1 ? "cargo disponível" : "cargos disponíveis"}
+                      <h3 className="truncate text-xs font-bold text-body">{group.institution}</h3>
+                      <p className="text-[10px] text-muted">
+                        {group.entries.length}{" "}
+                        {group.entries.length === 1 ? "cargo disponível" : "cargos disponíveis"}
                       </p>
                     </div>
                   </div>
 
-                  {/* Cargo rows */}
-                  <div className="px-2 pb-2">
+                  {/* Cargos */}
+                  <div className="mt-1.5 divide-y divide-divider">
                     {group.entries.map((entry, idx) => {
                       const isSelected =
                         entry.edital.id === selectedEditalId &&
@@ -361,38 +320,31 @@ export const Step3SpecificGoal: React.FC<Step3SpecificGoalProps> = ({
                           type="button"
                           aria-pressed={isSelected}
                           onClick={() => handleSelectCargo(group, entry)}
-                          className={`group flex w-full items-center justify-between rounded-lg px-2.5 py-2.5 text-left transition-colors cursor-pointer ${
-                            isSelected
-                              ? "bg-[#2ED3A6]/15 border border-[#2ED3A6]/60"
-                              : "border border-transparent hover:bg-[#223149]"
-                          }`}
+                          className="group flex w-full cursor-pointer items-center justify-between gap-2 py-2 text-left transition-colors"
                         >
-                          <div className="min-w-0">
-                            <span className={`block text-sm font-medium truncate ${isSelected ? "text-white font-semibold" : "text-[#F5F7FB] group-hover:text-white"}`}>
+                          <span className="min-w-0">
+                            <span className="block truncate text-xs font-semibold text-body group-hover:text-brand">
                               {entry.cargoName}
                             </span>
-                            <span className="block text-[11px] text-[#718096] mt-0.5 truncate">
+                            <span className="block truncate text-[10px] text-muted">
                               {entry.meta}
                             </span>
-                          </div>
+                          </span>
                           {isSelected ? (
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2ED3A6] text-white">
-                              <Check className="h-3.5 w-3.5" />
-                            </span>
+                            <Check className="h-3.5 w-3.5 shrink-0 text-brand" />
                           ) : (
-                            <ArrowRight className="h-4 w-4 shrink-0 text-[#718096] group-hover:text-[#4AE3B8] transition-colors" />
+                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted transition-colors group-hover:text-brand" />
                           )}
                         </button>
                       );
                     })}
                   </div>
-                </div>
+                </Panel>
               ))
             )}
           </div>
         </div>
       )}
-
     </div>
   );
 };

@@ -41,6 +41,12 @@
   --color-data-desempenho: var(--data-desempenho);
   --color-data-metas: var(--data-metas);
   --color-data-info: var(--data-info);
+  --color-onb-strong: var(--onb-strong-bg);
+  --color-onb-strong-border: var(--onb-strong-border);
+  --color-onb-strong-fg: var(--onb-strong-fg);
+  --color-onb-selected: var(--onb-selected-bg);
+  --color-onb-selected-border: var(--onb-selected-border);
+  --color-onb-selected-fg: var(--onb-selected-fg);
 }
 
 @theme {
@@ -129,6 +135,14 @@
     --chart-3: #EC4899;
     --chart-4: #FF7A1A;
 
+    /* G. Seleção forte — card escolhido e barra de atalhos (onboarding) */
+    --onb-strong-bg: #172235;
+    --onb-strong-border: #263447;
+    --onb-strong-fg: #F5F7FB;
+    --onb-selected-bg: #123B32;
+    --onb-selected-border: #1F6B58;
+    --onb-selected-fg: #F5F7FB;
+
     /* Compatibilidade com nomes legados */
     --secondary: #101827;
     --surface-secondary: #1D2B40;
@@ -214,6 +228,14 @@
     --chart-2: #0891B2;
     --chart-3: #DB2777;
     --chart-4: #EA580C;
+
+    /* G. Seleção forte — card escolhido e barra de atalhos (onboarding) */
+    --onb-strong-bg: #1E2A3B;
+    --onb-strong-border: #1E2A3B;
+    --onb-strong-fg: #FFFFFF;
+    --onb-selected-bg: #1E2A3B;
+    --onb-selected-border: #1E2A3B;
+    --onb-selected-fg: #FFFFFF;
 
     /* Compatibilidade com nomes legados */
     --secondary: #EEF2F8;

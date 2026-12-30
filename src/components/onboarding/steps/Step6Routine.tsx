@@ -1,5 +1,6 @@
 import React from "react";
 import { RoutineType } from "../types";
+import { StepLabel } from "../ui";
 
 interface Step6RoutineProps {
   value?: RoutineType;
@@ -20,13 +21,9 @@ export const Step6Routine: React.FC<Step6RoutineProps> = ({
 }) => {
   return (
     <div id="step-6-routine" className="w-full">
-      {/* Section label */}
-      <p className="text-sm font-bold text-white mb-3">
-        Você trabalha ou tem outra atividade além dos estudos?
-      </p>
+      <StepLabel>Você trabalha ou tem outra atividade além dos estudos?</StepLabel>
 
-      {/* Routine Options (radio rows) */}
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         {ROUTINE_OPTIONS.map((opt) => {
           const isSelected = value === opt;
           return (
@@ -34,25 +31,28 @@ export const Step6Routine: React.FC<Step6RoutineProps> = ({
               key={opt}
               type="button"
               id={`routine-card-${opt.toLowerCase().replace(/\s+/g, "-")}`}
+              aria-pressed={isSelected}
               onClick={() => onChange(opt)}
-              className={`w-full flex items-center gap-3 p-4 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
+              className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-colors ${
                 isSelected
-                  ? "bg-[#0E3A31] border-[#2ED3A6]"
-                  : "bg-[#172235] border-[#263447] hover:bg-[#223149] hover:border-[#39475C]"
+                  ? "border-brand bg-brand-soft"
+                  : "border-line bg-surface hover:border-line-strong"
               }`}
             >
               <span
-                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
-                  isSelected ? "border-[#2ED3A6]" : "border-[#39475C]"
+                className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
+                  isSelected ? "border-brand" : "border-line-strong"
                 }`}
               >
                 <span
-                  className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                    isSelected ? "bg-[#2ED3A6]" : "bg-transparent"
+                  className={`h-2 w-2 rounded-full transition-colors ${
+                    isSelected ? "bg-brand" : "bg-transparent"
                   }`}
                 />
               </span>
-              <span className={`text-sm sm:text-base font-medium ${isSelected ? "text-white font-semibold" : "text-[#C4CEDB]"}`}>
+              <span
+                className={`text-xs font-semibold ${isSelected ? "text-body" : "text-subtle"}`}
+              >
                 {opt}
               </span>
             </button>

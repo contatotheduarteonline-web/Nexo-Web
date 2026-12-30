@@ -1,5 +1,6 @@
 import React from "react";
 import { ConcursoArea } from "../types";
+import { Chip, StepLabel } from "../ui";
 
 interface Step2AreaProps {
   value?: ConcursoArea;
@@ -28,29 +29,19 @@ export const Step2Area: React.FC<Step2AreaProps> = ({
 }) => {
   return (
     <div id="step-2-area" className="w-full">
-      {/* Section label */}
-      <p className="text-sm font-bold text-white mb-3">E qual a área?</p>
+      <StepLabel>E qual a área?</StepLabel>
 
-      {/* Chips */}
-      <div className="flex flex-wrap gap-2.5">
-        {AREA_OPTIONS.map((area) => {
-          const isSelected = value === area;
-          return (
-            <button
-              key={area}
-              type="button"
-              id={`area-chip-${area.toLowerCase().replace(/\s+/g, "-")}`}
-              onClick={() => onChange(area)}
-              className={`px-4 py-2 rounded-full border text-sm font-medium transition-all duration-150 cursor-pointer ${
-                isSelected
-                  ? "bg-[#2ED3A6] border-[#2ED3A6] text-white"
-                  : "bg-[#172235] border-[#263447] text-[#C4CEDB] hover:border-[#2ED3A6]/60 hover:text-white"
-              }`}
-            >
-              {area}
-            </button>
-          );
-        })}
+      <div className="flex flex-wrap gap-2">
+        {AREA_OPTIONS.map((area) => (
+          <Chip
+            key={area}
+            id={`area-chip-${area.toLowerCase().replace(/\s+/g, "-")}`}
+            selected={value === area}
+            onClick={() => onChange(area)}
+          >
+            {area}
+          </Chip>
+        ))}
       </div>
     </div>
   );
