@@ -173,9 +173,12 @@ const AuthenticatedApp: React.FC = () => {
 };
 
 const RootRouter: React.FC = () => {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, authStatus } = useAuth();
 
-  if (isLoading) {
+  // A tela de carregamento pertence só à resolução inicial da sessão.
+  // Durante uma tentativa de login (isLoading) a LoginView precisa continuar
+  // montada, senão o formulário reinicia e a mensagem de erro desaparece.
+  if (authStatus === "loading") {
     return (
       <div className="flex h-screen w-full items-center justify-center bg-background text-body">
         <div className="flex flex-col items-center gap-4">
