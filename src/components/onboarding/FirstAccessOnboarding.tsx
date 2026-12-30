@@ -574,6 +574,9 @@ export const FirstAccessOnboarding: React.FC = () => {
         }
       });
 
+      // Sem disciplinas não existe plano: não cria edital nem plano vazios.
+      if (newDisciplines.length === 0) return;
+
       // Linhagem e logo do edital do catálogo selecionado (quando houver)
       const catalogEdital = draft.catalogEditalId
         ? allCatalogEditais.find((e) => e.id === draft.catalogEditalId)
