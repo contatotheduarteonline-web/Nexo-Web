@@ -12,6 +12,15 @@ interface RatingStepProps {
   groupLabel: string;
 }
 
+/**
+ * Grade da tabela: o nome da disciplina mantém espaço legível e, em
+ * contêineres estreitos (onboarding), as colunas de nível dividem o
+ * espaço restante para os rótulos não se sobreporem.
+ */
+const RATING_GRID =
+  "grid grid-cols-[minmax(0,1fr)_repeat(5,minmax(0,74px))] gap-1 px-3 " +
+  "@max-[560px]:grid-cols-[minmax(0,2.2fr)_repeat(5,minmax(0,1fr))] @max-[560px]:px-2.5";
+
 /** Tabela de 5 níveis usada nas etapas de Conhecimento e Peso na prova. */
 export const RatingStep: React.FC<RatingStepProps> = ({
   disciplines,
@@ -26,14 +35,16 @@ export const RatingStep: React.FC<RatingStepProps> = ({
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-surface">
+    <div className="@container rounded-2xl border border-line bg-surface">
       {showHeaders && (
-        <div className="grid grid-cols-[minmax(0,1fr)_repeat(5,minmax(0,74px))] items-end gap-1 border-b border-line px-3 py-2">
-          <span className="text-[10px] font-bold uppercase tracking-wide text-muted">Disciplina</span>
+        <div className={`${RATING_GRID} items-end border-b border-line py-2`}>
+          <span className="min-w-0 truncate text-[10px] font-bold uppercase tracking-wide text-muted">
+            Disciplina
+          </span>
           {labels.map((label) => (
             <span
               key={label}
-              className="text-center text-[10px] font-semibold leading-tight text-muted"
+              className="min-w-0 break-words text-center text-[10px] font-semibold leading-tight text-muted"
             >
               {label}
             </span>
@@ -45,16 +56,15 @@ export const RatingStep: React.FC<RatingStepProps> = ({
         {disciplines.map((disc) => {
           const value = values[disc.id] ?? 3;
           return (
-            <div
-              key={disc.id}
-              className="grid grid-cols-[minmax(0,1fr)_repeat(5,minmax(0,74px))] items-center gap-1 px-3 py-2.5"
-            >
+            <div key={disc.id} className={`${RATING_GRID} items-center py-2.5`}>
               <span className="flex min-w-0 items-center gap-2">
                 <span
                   className="h-4 w-1 shrink-0 rounded-full"
                   style={{ backgroundColor: PASTEL_COLORS[disc.index % PASTEL_COLORS.length] }}
                 />
-                <span className="truncate text-xs font-semibold text-body">{disc.name}</span>
+                <span className="min-w-0 break-words text-xs font-semibold leading-snug text-body">
+                  {disc.name}
+                </span>
               </span>
 
               {labels.map((label, index) => {

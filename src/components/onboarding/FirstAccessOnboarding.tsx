@@ -721,6 +721,11 @@ export const FirstAccessOnboarding: React.FC = () => {
   const nextLabel =
     currentStep === 0 ? "Começar" : currentStep === 8 ? "Criar meu plano" : "Salvar e continuar";
 
+  // A tabela de conhecimento/pesos precisa de mais largura que as perguntas
+  // de escolha — sem isso o nome da disciplina fica cortado.
+  const showRatingTable =
+    currentStep === 7 || (currentStep === 3 && showMomentDisciplines);
+
   const handleContinue = () => {
     if (!canAdvance) return;
     if (currentStep === 6) {
@@ -803,7 +808,7 @@ export const FirstAccessOnboarding: React.FC = () => {
             onFinished={handleProcessingFinished}
           />
         ) : (
-          <div className="w-full max-w-[460px]">
+          <div className={`w-full ${showRatingTable ? "max-w-[560px]" : "max-w-[460px]"}`}>
             {currentStep === 0 && (
               <Step0Welcome onStart={() => goToStep(1)} />
             )}
