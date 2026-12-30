@@ -152,7 +152,7 @@ export const Step12Summary: React.FC<Step12SummaryProps> = ({
           id="btn-create-my-plan"
           onClick={onCreatePlan}
           disabled={isCreating}
-          className="w-full sm:w-auto min-w-[260px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-[#2ED3A6] hover:bg-[#FF7A1A] active:bg-[#E05300] disabled:opacity-50 text-white font-semibold text-base transition-all duration-200 cursor-pointer shadow-[0_8px_24px_rgba(255,107,0,0.35)]"
+          className="w-full sm:w-auto min-w-[260px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-[#2ED3A6] hover:bg-[#17B287] active:bg-[#109C75] disabled:opacity-50 text-white font-semibold text-base transition-all duration-200 cursor-pointer shadow-[0_8px_24px_rgba(46,211,166,0.35)]"
         >
           <span>Criar meu plano</span>
           <ArrowRight className="w-5 h-5" />

@@ -308,6 +308,34 @@
     accent-color: var(--primary);
   }
 
+  /* Sliders (importância/conhecimento) seguem o tema: trilho neutro e polegar na cor da ação */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: var(--surface-hover);
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 9999px;
+    background-color: var(--primary);
+    border: 2px solid var(--surface);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+    border: 2px solid var(--surface);
+    border-radius: 9999px;
+    background-color: var(--primary);
+  }
+
   /* Popup nativo do <select> segue o tema aplicado */
   select {
     color-scheme: dark;

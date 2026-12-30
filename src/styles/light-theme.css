@@ -131,6 +131,7 @@ html.light [class~="hover:bg-[#1D2B40]"]:hover,
 html.light [class~="hover:bg-[#111B2D]"]:hover { background-color: #f1f4f9; }
 html.light [class~="hover:bg-[#384154]"]:hover,
 html.light [class~="hover:bg-zinc-800"]:hover { background-color: #f2f4f7; }
+html.light [class~="hover:bg-[#17B287]"]:hover { background-color: #0b8f63; }
 html.light [class~="hover:bg-[#342B1C]"]:hover { background-color: #fef3c7; }
 html.light [class~="hover:text-[#1d7e6a]"]:hover,
 html.light [class~="hover:text-[#1D6B3C]"]:hover,
